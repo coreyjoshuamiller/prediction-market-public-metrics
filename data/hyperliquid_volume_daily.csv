@@ -446,23 +446,23 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-11-29,Anthropic,Equities,15m,Strike,3102.0,1694.45,2.43
 2026-11-29,Anthropic,Equities,1d,Strike,6098.0,3022.87,1.92
 2026-11-29,Anthropic,Equities,1h,Strike,82.0,40.52,0.12
-2026-11-29,BTC,Crypto,15m,Strike,75180.0,37366.31,85.64
-2026-11-29,BTC,Crypto,1d,Strike,72703.0,19717.93,77.61
+2026-11-29,BTC,Crypto,15m,Strike,79881.0,39879.6,92.06
+2026-11-29,BTC,Crypto,1d,Strike,74283.0,20736.12,77.96
 2026-11-29,BTC,Crypto,1h,Strike,1029.0,641.22,1.26
-2026-11-29,BTC,Crypto,4h,Strike,359.0,143.02,0.76
-2026-11-29,BTC,Crypto,5m,Strike,39137.0,21751.17,50.45
-2026-11-29,ETH,Crypto,15m,Strike,23852.0,12657.03,31.25
-2026-11-29,ETH,Crypto,1d,Strike,5848.0,1174.2,13.75
-2026-11-29,Gold,Commodities,1d,Strike,38908.0,21981.29,12.72
-2026-11-29,HYPE,Crypto,15m,Strike,26360.0,13350.42,34.09
+2026-11-29,BTC,Crypto,4h,Strike,588.0,371.96,1.08
+2026-11-29,BTC,Crypto,5m,Strike,41676.0,23342.08,53.67
+2026-11-29,ETH,Crypto,15m,Strike,26885.0,14786.79,35.39
+2026-11-29,ETH,Crypto,1d,Strike,5921.0,1218.96,13.77
+2026-11-29,Gold,Commodities,1d,Strike,39061.0,22116.18,12.72
+2026-11-29,HYPE,Crypto,15m,Strike,28746.0,15050.06,37.05
 2026-11-29,HYPE,Crypto,1d,Strike,1566.0,695.97,5.45
 2026-11-29,MU,Equities,1d,Strike,7990.0,6270.41,0.3
 2026-11-29,NVDA,Equities,1d,Strike,5611.0,3872.55,1.52
 2026-11-29,S&P 500,Equities,1d,Strike,2904.0,2112.46,0.4
 2026-11-29,SKHY,Equities,1d,Strike,9045.0,5021.3,3.61
 2026-11-29,SNDK,Equities,1d,Strike,7711.0,5642.99,1.2
-2026-11-29,SOL,Crypto,1d,Strike,10965.0,2445.37,13.6
+2026-11-29,SOL,Crypto,1d,Strike,11015.0,2484.55,13.6
 2026-11-29,SPCX,Equities,1d,Strike,16978.0,12701.7,2.94
-2026-11-29,Silver,Commodities,1d,Strike,17905.0,9973.93,4.01
-2026-11-29,WTI Oil,Commodities,1d,Strike,3272.0,943.79,0.77
-2026-11-29,XYZ100,Equities,1d,Strike,5930.0,5336.05,1.58
+2026-11-29,Silver,Commodities,1d,Strike,18122.0,10161.11,4.03
+2026-11-29,WTI Oil,Commodities,1d,Strike,3620.0,1095.92,0.9
+2026-11-29,XYZ100,Equities,1d,Strike,6049.0,5452.52,1.59
