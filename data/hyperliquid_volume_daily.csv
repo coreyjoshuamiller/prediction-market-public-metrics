@@ -443,21 +443,25 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-11-28,Silver,Commodities,1d,Strike,27757.0,4664.52,33.94
 2026-11-28,WTI Oil,Commodities,1d,Strike,23208.0,6901.36,21.63
 2026-11-28,XYZ100,Equities,1d,Strike,8882.0,1742.04,4.57
-2026-11-29,Anthropic,Equities,15m,Strike,73.0,20.38,0.1
+2026-11-29,Anthropic,Equities,15m,Strike,1267.0,577.78,0.62
 2026-11-29,Anthropic,Equities,1d,Strike,102.0,46.13,0.0
-2026-11-29,BTC,Crypto,15m,Strike,510.0,126.94,1.4
-2026-11-29,BTC,Crypto,1d,Strike,2999.0,327.66,0.18
+2026-11-29,Anthropic,Equities,1h,Strike,21.0,1.24,0.03
+2026-11-29,BTC,Crypto,15m,Strike,4725.0,2324.47,6.49
+2026-11-29,BTC,Crypto,1d,Strike,9064.0,848.05,0.43
+2026-11-29,BTC,Crypto,1h,Strike,82.0,0.08,0.11
 2026-11-29,BTC,Crypto,4h,Strike,0.0,0.0,0.26
-2026-11-29,BTC,Crypto,5m,Strike,889.0,267.91,1.1
-2026-11-29,ETH,Crypto,15m,Strike,23.0,9.57,0.08
-2026-11-29,ETH,Crypto,1d,Strike,700.0,140.89,0.03
+2026-11-29,BTC,Crypto,5m,Strike,2970.0,1280.45,2.74
+2026-11-29,ETH,Crypto,15m,Strike,582.0,124.83,0.71
+2026-11-29,ETH,Crypto,1d,Strike,941.0,171.1,0.03
 2026-11-29,Gold,Commodities,1d,Strike,66.0,39.79,0.02
-2026-11-29,HYPE,Crypto,15m,Strike,1170.0,443.91,1.42
+2026-11-29,HYPE,Crypto,15m,Strike,2064.0,674.12,2.79
+2026-11-29,HYPE,Crypto,1d,Strike,96.0,23.04,0.0
 2026-11-29,MU,Equities,1d,Strike,1005.0,585.28,0.0
-2026-11-29,NVDA,Equities,1d,Strike,624.0,288.07,0.25
-2026-11-29,SKHY,Equities,1d,Strike,118.0,88.16,0.0
+2026-11-29,NVDA,Equities,1d,Strike,1081.0,496.58,0.32
+2026-11-29,S&P 500,Equities,1d,Strike,1003.0,559.25,0.0
+2026-11-29,SKHY,Equities,1d,Strike,161.0,124.09,0.01
 2026-11-29,SNDK,Equities,1d,Strike,1020.0,482.19,0.0
-2026-11-29,SOL,Crypto,1d,Strike,58.0,8.51,0.03
-2026-11-29,SPCX,Equities,1d,Strike,327.0,194.76,0.0
-2026-11-29,Silver,Commodities,1d,Strike,447.0,224.1,0.02
+2026-11-29,SOL,Crypto,1d,Strike,69.0,9.49,0.04
+2026-11-29,SPCX,Equities,1d,Strike,334.0,199.11,0.0
+2026-11-29,Silver,Commodities,1d,Strike,1542.0,742.36,0.52
 2026-11-29,XYZ100,Equities,1d,Strike,276.0,164.56,0.0
