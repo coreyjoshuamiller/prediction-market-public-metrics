@@ -74,7 +74,7 @@ python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
 | Kalshi series metadata | `api.elections.kalshi.com/trade-api/v2/series` |
 | Hyperliquid outcome-market volume (HIP-4) | Collected live from `api.hyperliquid.xyz/info` `spotMetaAndAssetCtxs` (24h volume per market) and `outcomeMeta`; state in `data/hyperliquid/state.json` |
 | Hyperliquid wallets, trader counts, top traders, concentration, estimated fees | Public trades websocket (`wss://api.hyperliquid.xyz/ws`, both wallets on every fill) followed by the same job; per-wallet daily totals in `data/hyperliquid/wallets/`, positions in `state.json`; `pipeline/hyperliquid_stats.py` |
-| Hyperliquid outcome platform totals and fees | DefiLlama `api.llama.fi/summary/dexs/hyperliquid-outcomes` and `summary/fees/hyperliquid-outcomes` |
+| Hyperliquid platform totals (whole exchange) and fees | DefiLlama `api.llama.fi/summary/dexs/hyperliquid-outcomes` and `dexs/hyperliquid-spot-orderbook` (volume), `summary/fees/hyperliquid-perps`, `-spot-orderbook` and `-outcomes` (fees); perps volume from `api.hyperliquid.xyz/info` `candleSnapshot` (hourly, every perp on every dex), kept in `data/hyperliquid_perps_daily.csv` |
 | Hyperliquid 15-minute order books | `l2Book` for the busiest 15m strike market per asset (BTC, ETH) |
 | Kalshi liquidity reward pools | `api.elections.kalshi.com/trade-api/v2/incentive_programs` (public; liquidity pools from 2025-09-24) |
 | Polymarket Intl liquidity rewards | Dune `erc20_polygon.evt_Transfer` from its two reward wallets, split using `market_trades_raw` and `polymarket.markets_raw` tags |

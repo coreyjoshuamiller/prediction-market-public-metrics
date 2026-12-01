@@ -61,6 +61,8 @@
   const fmtUsd = (v) => fmtCompact(v, "$");
   const fmtInt = (v) => (v == null ? "–" : Math.round(v).toLocaleString("en-US"));
   const fmtPct = (v, d = 1) => (v == null || !isFinite(v) ? "–" : `${v.toFixed(d)}%`);
+  // a share small enough to round to 0.0% (Hyperliquid's of its whole exchange) keeps two significant figures
+  const fmtShare = (v) => (v != null && v > 0 && v < 0.1 ? `${v.toPrecision(2)}%` : fmtPct(v));
   const measureLabel = () => (state.measure === "notional" ? "Notional ($1 contracts)" : "Cash traded ($)");
   const fmtDate = (iso, gran = state.gran) => {
     const d = new Date(iso + "T00:00:00Z");
@@ -205,6 +207,11 @@
     return arr;
   }
   const sumRange = (arr, from, to) => { let t = 0; for (let i = from; i <= to; i++) t += arr[i] || 0; return t; };
+  // only the days a venue's own total is in, so a share never sets a day's scope against a missing
+  // total (Hyperliquid's comes from DefiLlama, which can post the latest day after the refresh)
+  const withTotal = (p, tf, measure) => ({ ...tf, idx: tf.idx.filter((i) => (M[p].totals[measure] || [])[i] > 0) });
+  // Hyperliquid's platform totals are the whole exchange, so its shares are tiny
+  const HL_POOL_NOTE = "Hyperliquid: of the whole exchange, perps and spot included";
 
   // ---------- chart chrome ----------
   function baseOption() {
@@ -404,9 +411,12 @@
       const cur = sumRange(scopeTotal(p, vtf), 0, n - 1);
       const prev = hasPrev && !launched ? scopeTotal(p, prevTf)[0] : null;
       const tot = sumRange(platformTotal(p, vtf), 0, n - 1);
+      const curShare = sumRange(scopeTotal(p, withTotal(p, vtf, state.measure)), 0, n - 1);
       const since = launched ? `since ${fmtDate(launched, "day")} ${M[p].collected_from ? "(collection start)" : "launch"}` : null;
       tiles.push({ label: `${PLATFORMS[p]} volume`, key: venueColor(p), value: fmtUsd(cur), delta: prev ? (cur / prev - 1) * 100 : null, note: since });
-      tiles.push({ label: `${PLATFORMS[p]} share of platform`, key: venueColor(p), value: fmtPct(tot ? (cur / tot) * 100 : null), note: since });
+      const pool = p === "hyperliquid" ? "perps and spot included" : null;
+      tiles.push({ label: `${PLATFORMS[p]} share of platform`, key: venueColor(p), value: fmtShare(tot ? (curShare / tot) * 100 : null),
+        note: [pool, since].filter(Boolean).join(" · ") || null });
     }
     // average daily unique traders in scope (total or class), for venues with on-chain fills
     for (const p of TRADER_VENUES.filter(hasVenue)) {
@@ -480,18 +490,20 @@
       const tot = platformTotal(p, tf, measure);
       const firstBucket = tf.dayToBucket[startIdx(p)] ?? (startIdx(p) > tf.last ? Infinity : 0);
       scope[p] = scopeTotal(p, tf, measure).map((v, i) => (i >= firstBucket ? v : null));
-      share[p] = scope[p].map((v, i) => (tot[i] && i >= firstBucket ? +((v / tot[i]) * 100).toFixed(2) : null));
+      share[p] = scopeTotal(p, withTotal(p, tf, measure), measure)
+        .map((v, i) => (tot[i] && i >= firstBucket ? +((v / tot[i]) * 100).toFixed(4) : null));
     }
+    const poolNote = venues.includes("hyperliquid") ? ` · ${HL_POOL_NOTE}` : "";
     const opt = baseOption();
     opt.xAxis.data = cats; opt.xAxis.boundaryGap = false;
     opt.yAxis.axisLabel.formatter = (v) => `${v}%`;
-    opt.tooltip.formatter = tooltipFormatter((v) => fmtPct(v), { total: false });
+    opt.tooltip.formatter = tooltipFormatter(fmtShare, { total: false });
     opt.series = venues.map((p) => lineSeries(PLATFORMS[p], share[p], venueColor(p), {
-      endLabel: { show: true, formatter: (x) => fmtPct(x.value), color: css("--text-secondary"), fontSize: 11 },
+      endLabel: { show: true, formatter: (x) => fmtShare(x.value), color: css("--text-secondary"), fontSize: 11 },
     }));
-    opt.grid.right = 48;
-    renderChart(shareChart, { title: shareTitle, note: note + (state.cls ? ` · ${state.cls}` : "") }, opt,
-      { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtPct(share[p][i]))]) });
+    opt.grid.right = 60; // room for an end label as long as "0.0063%"
+    renderChart(shareChart, { title: shareTitle, note: note + (state.cls ? ` · ${state.cls}` : "") + poolNote }, opt,
+      { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtShare(share[p][i]))]) });
 
     const opt2 = baseOption();
     opt2.xAxis.data = cats; opt2.xAxis.boundaryGap = false;
@@ -533,13 +545,14 @@
       const launched = f0 > tf.from ? M.days[f0] : null;
       const vtf = launched ? { ...tf, idx: tf.idx.filter((i) => i >= f0) } : tf;
       const fees = sumRange(scopeTotal(p, vtf, feeKey), 0, n - 1);
+      const shareFees = sumRange(scopeTotal(p, withTotal(p, vtf, feeKey), feeKey), 0, n - 1);
       const allFees = sumRange(platformTotal(p, vtf, feeKey), 0, n - 1);
       const cash = sumRange(scopeTotal(p, vtf, "cash"), 0, n - 1);
       const since = launched ? `since ${fmtDate(launched, "day")} ${M[p].fees_from ? "(first full day of fee data)" : "launch"}` : `last ${state.range} days`;
       tiles.push({ label: `${PLATFORMS[p]} ${net ? "net fees" : "fees"}`, key: venueColor(p), value: fmtUsd(fees),
         note: `${cash ? `$${((fees / cash) * 100).toFixed(2)} per $100 traded` : "–"} · ${since}` });
-      tiles.push({ label: `${PLATFORMS[p]} share of platform fees`, key: venueColor(p), value: fmtPct(allFees ? (fees / allFees) * 100 : null),
-        note: `of ${fmtUsd(allFees)} total · ${net ? NET_BASIS[p] : FEE_BASIS[p]}` });
+      tiles.push({ label: `${PLATFORMS[p]} share of platform fees`, key: venueColor(p), value: fmtShare(allFees ? (shareFees / allFees) * 100 : null),
+        note: `of ${fmtUsd(allFees)} ${p === "hyperliquid" ? "across perps, spot and outcome markets" : "total"} · ${net ? NET_BASIS[p] : FEE_BASIS[p]}` });
     }
     drawTiles($("#fee-tiles"), tiles);
     renderStacks(tf, "fee", feeKey, (p) => `${word} · ${net ? NET_BASIS[p] : FEE_BASIS[p]}`, "fees", venues);
@@ -1096,7 +1109,7 @@
       <p><b>Scope.</b> Markets that settle on a financial price within one day: Polymarket Up/Down (5m, 15m, 1h, 4h, daily), “above X” strike ladders (hourly and daily), price-range and same-day “reach / dip to” markets; Kalshi 15-minute Up/Down plus hourly and daily above/below and range series; every Predict.fun Up/Down market (5m, 15m, 1h, daily); Hyperliquid outcome markets on a price that settle within a day of listing: its own daily “above X” and price-range markets, and strike markets listed by other deployers on its exchange. Covers crypto, equity indices and single stocks, commodities, and FX and Treasury yields. Weekly, monthly and longer-dated markets are excluded.</p>
       <p><b>Volume.</b> <i>Notional</i> counts contracts traded, each paying $1 if it wins. For Polymarket and Predict.fun that's shares on the taker side of each fill; for Kalshi it's contracts from Kalshi's daily market report. <i>Cash</i> is dollars paid: the taker's USDC on Polymarket Intl and USDT on Predict.fun, from on-chain fills. On Kalshi and Polymarket US it's the traded (yes-side) price × contracts, because neither publishes which side the taker was on. Polymarket's own site shows roughly 2× these numbers because it counts both sides of every trade.</p>
       <p><b>Venues.</b> <i>Polymarket Intl</i> is the on-chain exchange (Polygon), read from Dune. <i>Polymarket US</i> is the CFTC-regulated US exchange; it trades off-chain, so it comes from the exchange's public daily time-and-sales files. Its only short-term price markets today are BTC Up/Down 15m and 1h. Those files have no account IDs or taker side, so Polymarket US has no trader counts or leaderboard, and its cash is price × quantity. Its sessions run 5pm–5pm ET, so the most recent UTC day fills in a day later. <i>Predict.fun</i> is an on-chain exchange on BNB Chain, built on the same contract design as Polymarket and read from Dune. Its markets are identified on-chain: 5m and 15m rounds from its Chainlink Up/Down contract (by price feed), hourly and daily markets from the title stored with each UMA question. History starts with its first Up/Down market in November 2025; its 15m BTC series stopped on April 2, 2026 and relaunched on Chainlink pricing on April 27.</p>
-      <p><b>Hyperliquid.</b> Hyperliquid's outcome markets (HIP-4) trade on its own exchange, and its public API keeps no volume history once a market settles. So volume is collected live during the hourly order-book job. Until November 12, 2026 it came from how much each live market's 24-hour volume grew between checks every 10 seconds, which missed trades in a market's last seconds before settling (often large buys near $1). Since then it comes from Hyperliquid's public trade feed, with the 24-hour figures filling any gap the feed missed. History starts with the first full day of collection, November 11, 2026. Markets that list and settle entirely between two runs of the job, a few minutes at most, are missed. Its Yes and No order books show the same trades, so contracts are counted once and cash values each contract at its Yes price. Durations are each market's time from listing to settlement, rounded up to the nearest of 5m, 15m, 1h, 4h and 1d, with a few minutes' slack because markets are listed shortly before their window opens (until November 13, 2026, without the slack, so some 15m and 1h markets were counted one bucket longer). Platform totals, for the share charts, are every Hyperliquid outcome market (mostly sports), from DefiLlama; they value cash at each fill's price, so the cash share is approximate and the notional share is like for like. Wallets come from Hyperliquid's public trade feed, which the same job follows (it shows both wallets on every fill), from ${M?.hyperliquid?.traders_from ? fmtDate(M.hyperliquid.traders_from, "day") : "the start of collection"}: they drive the trader counts, concentration and top traders. Fees are estimated. Outcome markets charge only when a position is closed or settled, with no maker rebates, so the feed tracks each wallet's position in each market and applies the typical rates seen on real fills: 0.07% of value for a taker closing, 0.06% for a maker, 0.14% of the payout at settlement, times the market's fee scale. Actual rates fall with a wallet's volume tier and staking, so this likely overstates fees a little for the largest traders. Estimates start the day after the feed's first full day, when every market in scope has been seen from listing. The platform fee total, for the share charts, is DefiLlama's (all outcome markets, including front-ends' builder fees).</p>
+      <p><b>Hyperliquid.</b> Hyperliquid's outcome markets (HIP-4) trade on its own exchange, and its public API keeps no volume history once a market settles. So volume is collected live during the hourly order-book job. Until November 12, 2026 it came from how much each live market's 24-hour volume grew between checks every 10 seconds, which missed trades in a market's last seconds before settling (often large buys near $1). Since then it comes from Hyperliquid's public trade feed, with the 24-hour figures filling any gap the feed missed. History starts with the first full day of collection, November 11, 2026. Markets that list and settle entirely between two runs of the job, a few minutes at most, are missed. Its Yes and No order books show the same trades, so contracts are counted once and cash values each contract at its Yes price. Durations are each market's time from listing to settlement, rounded up to the nearest of 5m, 15m, 1h, 4h and 1d, with a few minutes' slack because markets are listed shortly before their window opens (until November 13, 2026, without the slack, so some 15m and 1h markets were counted one bucket longer). Platform volume totals, for the volume share, are the whole exchange: every outcome market (mostly sports) and spot pair from DefiLlama, plus every perp market, Hyperliquid's own and those HIP-3 deployers list, from Hyperliquid's hourly candles (each hour's volume at its typical price; DefiLlama's perps volume is paid-only). Perps and spot have no $1 contracts, so their dollar volume counts in both measures, and outcome cash is valued at each fill's price. Wallets come from Hyperliquid's public trade feed, which the same job follows (it shows both wallets on every fill), from ${M?.hyperliquid?.traders_from ? fmtDate(M.hyperliquid.traders_from, "day") : "the start of collection"}: they drive the trader counts, concentration and top traders. Fees are estimated. Outcome markets charge only when a position is closed or settled, with no maker rebates, so the feed tracks each wallet's position in each market and applies the typical rates seen on real fills: 0.07% of value for a taker closing, 0.06% for a maker, 0.14% of the payout at settlement, times the market's fee scale. Actual rates fall with a wallet's volume tier and staking, so this likely overstates fees a little for the largest traders. Estimates start the day after the feed's first full day, when every market in scope has been seen from listing. The platform fee total, for the fee share, is all of Hyperliquid's fees from DefiLlama: perps, spot and outcome markets, including front-ends' builder fees (its perps figure also counts priority fees and Hyperliquid's share of stablecoin reserve yield). DefiLlama's HLP line is left out because it is a cut of those same fees. The same total is used for Gross and Net.</p>
       <p><b>Fees.</b> <i>Gross</i> is what takers are charged. Polymarket Intl fees are the actual fees recorded on each on-chain fill. Takers pay them; makers pay none. Predict.fun's fills record the most an order could be charged and the excess is refunded to the taker in the same transaction, so its gross is the recorded fee minus those refunds, measured per day from its fee contracts. Its fees are charged in shares when buying, valued here at the fill price. Kalshi and Polymarket US don't publish fees, so they're estimated per trade from each venue's published formula, rate × contracts × price × (1 − price). Kalshi's rate is 7% for takers × the series' fee multiplier, plus 1.75% on series that also charge makers. Polymarket US uses its dated schedule, currently 6.95%. Kalshi rounds each order's fee up to the next cent, so its estimate runs slightly low. Kalshi's fee settings are today's, applied to all history. <i>Net</i> is gross minus maker rebates, and nothing else: referral rewards, taker rebates, liquidity rewards and market-maker programmes aren't subtracted. Polymarket Intl: all crypto fees through January 14, 2026, then the published 20% for crypto and 25% for finance, checked against rebates paid on sample markets; its platform total uses the rebates actually paid on-chain. Predict.fun: rebates actually paid, measured per day on-chain (25% of fees on Up/Down markets since July 16, 2026). Polymarket US: its filed schedule, a coefficient of 0.0125 until October 19, 2026, then tiers by each maker's prior-month volume. Trades don't show who the maker was, so all maker volume is assumed to earn the top tier (0.0104, about 15% of the taker fee), which makes net a low estimate. Kalshi: its fee schedule has no per-fill maker rebate on these markets, so net equals gross. “Share of platform fees” uses the same basis for both the short-term fees and the venue's total. “Share of platform fees” divides short-term fees by the venue's total fees, calculated the same way.</p>
       <p><b>Liquidity rewards.</b> Rewards for resting orders across each venue's whole platform, not only the short-term price markets above. Maker rebates, referrals, holding rewards and volume incentives aren't included. <i>Kalshi</i> lists a reward pool for each market. Each pool that was marked paid, is still running or ended in the last two days is spread evenly over its period and assigned to its series' category. Kalshi publishes pool sizes but not amounts paid, and a market without two-sided depth pays less than its pool, so these are upper limits. Kalshi's list starts with pools from September 24, 2025. <i>Polymarket Intl</i> totals are actual on-chain payouts from its two reward wallets, dated to the day earned, without transfers to its own treasury. They include occasional extra batches paid to thousands of wallets, such as $563K on August 7, 2026. Payouts don't name a market, so the category split is an estimate made two ways, with a dashed line on the chart where the method changes. From November 9, 2026, each day's payouts are split by the reward rates Polymarket posts for each market, saved once a day, so markets that open and close between saves are missed. Polymarket doesn't keep those rates for closed markets, so before that date each wallet's payout is split by where it made markets that day. That favors markets that fill often: in a check in early November 2026, politics was 53% of this estimate and 38% of posted reward rates. Wallets with no fills that day are shown as <i>Not attributed</i>. Polymarket US rewards aren't public. Categories combine each venue's own labels, so they line up only approximately.</p>
       <p><b>Traders.</b> Unique Polymarket Intl and Predict.fun wallets, makers and takers, from on-chain fills. Counts use approximate distinct counting, accurate to about 2%. Hyperliquid counts are exact over its public trade feed, which misses trades in the minute or two between hourly runs, so they can be slightly low. Kalshi doesn't publish account-level trades.</p>

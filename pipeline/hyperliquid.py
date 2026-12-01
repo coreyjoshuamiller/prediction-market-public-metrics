@@ -29,7 +29,7 @@ import queue
 import threading
 import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from .markets import ASSETS
 from .net import get_json, post_json
@@ -40,6 +40,7 @@ DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 STATE = os.path.join(DATA, "hyperliquid", "state.json")
 VOLUME = os.path.join(DATA, "hyperliquid_volume_daily.csv")
 TOTALS = os.path.join(DATA, "hyperliquid_totals_daily.csv")
+PERPS = os.path.join(DATA, "hyperliquid_perps_daily.csv")
 WALLETS = os.path.join(DATA, "hyperliquid", "wallets")
 FIELDS = ["d", "asset", "asset_class", "dur", "ctype", "notional", "cash", "fees"]
 WS_HOST = "api.hyperliquid.xyz"
@@ -49,6 +50,12 @@ WS_HOST = "api.hyperliquid.xyz"
 FEE_TAKER, FEE_MAKER, FEE_SETTLE = 0.0007, 0.0006, 0.0014
 LLAMA = "https://api.llama.fi/summary/dexs/hyperliquid-outcomes"
 LLAMA_FEES = "https://api.llama.fi/summary/fees/hyperliquid-outcomes"
+# every Hyperliquid product that charges trading fees, for the platform fee total. DefiLlama's parent
+# "hyperliquid" also lists HLP, whose fees are a 1% cut of perps and spot fees: adding it counts them twice.
+LLAMA_FEES_ALL = ["hyperliquid-perps", "hyperliquid-spot-orderbook", "hyperliquid-outcomes"]
+# spot volume is free on DefiLlama; its perps volume is paid-only, so perps come from Hyperliquid's candles
+LLAMA_SPOT = "https://api.llama.fi/summary/dexs/hyperliquid-spot-orderbook"
+PERPS_FROM = "2026-11-10"  # the day before outcome volume collection starts
 
 # a market's life (listing to expiry) is binned up to the dashboard's durations; longer ones are out of
 # scope. Deployers list a few minutes before the window opens (a 15-minute market can be listed 16-17
@@ -392,23 +399,92 @@ def collect(duration, interval, meta_every=60, save_every=300):
           f"{settled} settled, {feed.errors} feed reconnects")
 
 
+def perps_daily():
+    """Add each complete UTC day since the last one on file to PERPS: the dollar volume of every
+    Hyperliquid perp market (its own and HIP-3 deployers'), from hourly candles (base volume times the
+    hour's typical price). A day is final once it ends, so days on file are never re-read."""
+    rows = list(csv.DictReader(open(PERPS))) if os.path.exists(PERPS) else []
+    start = date.fromisoformat(rows[-1]["d"]) + timedelta(days=1) if rows else date.fromisoformat(PERPS_FROM)
+    today = datetime.now(timezone.utc).date()
+    if start >= today:
+        return
+    backfill = (today - start).days > 1
+    coins = []
+    for dex in [""] + [d["name"] for d in info({"type": "perpDexs"}) if d]:
+        meta, ctxs = info({"type": "metaAndAssetCtxs", **({"dex": dex} if dex else {})})
+        # reading only yesterday, a market idle for the last 24 hours had no volume then either
+        coins += [m["name"] for m, c in zip(meta["universe"], ctxs) if backfill or float(c.get("dayNtlVlm") or 0) > 0]
+    ms = lambda d: int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000)
+    vol, markets = defaultdict(float), defaultdict(int)
+    for coin in coins:
+        t0 = time.time()
+        for attempt in range(4):
+            try:
+                candles = info({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1h", "startTime": ms(start), "endTime": ms(today) - 1}})
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt * 5)
+        seen = set()
+        for k in candles:
+            d = datetime.fromtimestamp(k["t"] / 1000, timezone.utc).date().isoformat()
+            v = float(k["v"]) * (float(k["h"]) + float(k["l"]) + float(k["c"])) / 3
+            if v > 0:
+                vol[d] += v
+                seen.add(d)
+        for d in seen:
+            markets[d] += 1
+        time.sleep(max(0, (20 + len(candles) / 60) / 19 - (time.time() - t0)))  # 1,200 weight a minute
+    with open(PERPS, "a" if rows else "w", newline="") as fh:
+        w = csv.writer(fh)
+        if not rows:
+            w.writerow(["d", "volume", "markets"])
+        d = start
+        while d < today:
+            w.writerow([d.isoformat(), round(vol[d.isoformat()], 2), markets[d.isoformat()]])
+            d += timedelta(days=1)
+    print(f"  {os.path.basename(PERPS)}: {start} to {today - timedelta(days=1)}, {len(coins)} markets read")
+
+
 def platform_totals():
-    """Every HIP-4 outcome market per UTC day, from DefiLlama (dollars; contracts at $1 each)."""
-    def series(kind):
-        d = get_json(LLAMA, {"excludeTotalDataChartBreakdown": "true", "dataType": kind}, timeout=60)
+    """Every HIP-4 outcome market per UTC day, from DefiLlama (dollars; contracts at $1 each), plus all
+    of Hyperliquid: `notional_all` / `cash_all` add perps and spot volume (dollars in both measures, as
+    they have no $1 contracts) and `fees_all` is perps, spot and outcome fees."""
+    def series(url, kind):
+        d = get_json(url, {"excludeTotalDataChartBreakdown": "true", "dataType": kind}, timeout=60)
         return {datetime.fromtimestamp(t, timezone.utc).date().isoformat(): v for t, v in d.get("totalDataChart") or []}
-    cash, notional = series("dailyVolume"), series("dailyNotionalVolume")
+    cash, notional = series(LLAMA, "dailyVolume"), series(LLAMA, "dailyNotionalVolume")
+    try:
+        perps_daily()
+    except Exception as e:
+        print(f"  hyperliquid perps volume failed: {e}")
+    try:  # a day is left blank until perps and spot both have it
+        perps = {r["d"]: float(r["volume"]) for r in csv.DictReader(open(PERPS))} if os.path.exists(PERPS) else {}
+        spot = series(LLAMA_SPOT, "dailyVolume")
+        other = {d: perps[d] + spot[d] for d in cash if d in perps and d in spot}
+    except Exception as e:
+        print(f"  hyperliquid spot volume failed: {e}")
+        other = {}
     try:  # fees users paid on closing or settling, including front-ends' builder fees
-        d = get_json(LLAMA_FEES, {"excludeTotalDataChartBreakdown": "true", "dataType": "dailyFees"}, timeout=60)
-        fees = {datetime.fromtimestamp(t, timezone.utc).date().isoformat(): v for t, v in d.get("totalDataChart") or []}
+        fees = series(LLAMA_FEES, "dailyFees")
     except Exception as e:
         print(f"  hyperliquid platform fees failed: {e}")
         fees = {}
+    try:  # a day is left blank until every product has it, so a late one can't shrink the total
+        parts = [series(f"https://api.llama.fi/summary/fees/{s}", "dailyFees") for s in LLAMA_FEES_ALL]
+        fees_all = {d: sum(p[d] for p in parts) for d in cash if all(d in p for p in parts)}
+    except Exception as e:
+        print(f"  hyperliquid exchange-wide fees failed: {e}")
+        fees_all = {}
     with open(TOTALS, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["d", "notional", "cash", "fees"])
+        w.writerow(["d", "notional", "cash", "fees", "notional_all", "cash_all", "fees_all"])
         for d in sorted(cash):
-            w.writerow([d, round(notional.get(d, 0), 2), round(cash[d], 2), round(fees.get(d, 0), 2)])
+            n_, c_ = notional.get(d, 0), cash[d]
+            w.writerow([d, round(n_, 2), round(c_, 2), round(fees.get(d, 0), 2),
+                        round(n_ + other[d], 2) if d in other else "", round(c_ + other[d], 2) if d in other else "",
+                        round(fees_all[d], 2) if d in fees_all else ""])
     print(f"  {os.path.basename(TOTALS)}: {len(cash)} days")
 
 

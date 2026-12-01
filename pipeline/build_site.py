@@ -155,7 +155,8 @@ def build():
     us_combo = totals(us, lambda r: r["key"] == "__COMBO__", "notional", "cash")
     us_totals["combo_notional"], us_totals["combo_cash"] = us_combo["notional"], us_combo["cash"]
     predict_totals = totals(prtot, lambda r: True, "notional", "cash")
-    hl_totals = totals(htot, lambda r: hl_from and r["d"] >= hl_from, "notional", "cash")
+    # Hyperliquid's platform totals are the whole exchange: perps, spot and outcome markets
+    hl_totals = totals(htot, lambda r: hl_from and r["d"] >= hl_from, "notional_all", "cash_all", "fees_all")
     hl_totals.pop("traders")
     for arrs in [hl_totals] + hl_series:  # no fee figures before the feed could estimate them
         arrs["fees"] = [v if hl_fees_from and days[i] >= hl_fees_from else None for i, v in enumerate(arrs["fees"])]
