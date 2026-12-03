@@ -32270,3 +32270,98 @@ d,asset,asset_class,dur,ctype,fees
 2026-12-01,ZEC,Crypto,4h,Up/Down,0.0
 2026-12-01,ZEC,Crypto,5m,Up/Down,2.49
 2026-12-01,__TOTAL__,,,,787889.7
+2026-12-02,AAPL,Equities,1d,Strike,0.49
+2026-12-02,AAPL,Equities,1d,Up/Down,0.82
+2026-12-02,ABNB,Equities,1d,Up/Down,0.0
+2026-12-02,AMZN,Equities,1d,Strike,0.22
+2026-12-02,AMZN,Equities,1d,Up/Down,1.64
+2026-12-02,BNB,Crypto,15m,Up/Down,103.55
+2026-12-02,BNB,Crypto,1h,Up/Down,10.96
+2026-12-02,BNB,Crypto,4h,Up/Down,5.57
+2026-12-02,BNB,Crypto,5m,Up/Down,583.77
+2026-12-02,BTC,Crypto,15m,Up/Down,18831.52
+2026-12-02,BTC,Crypto,1d,Range,182.9
+2026-12-02,BTC,Crypto,1d,Strike,960.6
+2026-12-02,BTC,Crypto,1h,Strike,17.14
+2026-12-02,BTC,Crypto,1h,Up/Down,797.22
+2026-12-02,BTC,Crypto,4h,Up/Down,240.04
+2026-12-02,BTC,Crypto,5m,Up/Down,84737.01
+2026-12-02,COIN,Equities,1d,Up/Down,0.0
+2026-12-02,DAX,Equities,1d,Up/Down,0.0
+2026-12-02,DOGE,Crypto,15m,Up/Down,128.26
+2026-12-02,DOGE,Crypto,1h,Up/Down,6.74
+2026-12-02,DOGE,Crypto,4h,Up/Down,6.02
+2026-12-02,DOGE,Crypto,5m,Up/Down,247.99
+2026-12-02,DXY,FX & Rates,1d,Up/Down,0.0
+2026-12-02,Dow,Equities,1d,Up/Down,0.0
+2026-12-02,ETH,Crypto,15m,Up/Down,853.61
+2026-12-02,ETH,Crypto,1d,Range,31.35
+2026-12-02,ETH,Crypto,1d,Strike,166.01
+2026-12-02,ETH,Crypto,1h,Strike,6.1
+2026-12-02,ETH,Crypto,1h,Up/Down,127.05
+2026-12-02,ETH,Crypto,4h,Up/Down,39.58
+2026-12-02,ETH,Crypto,5m,Up/Down,2317.61
+2026-12-02,EUR/USD,FX & Rates,1d,Up/Down,0.0
+2026-12-02,EWY,Equities,1d,Up/Down,14.78
+2026-12-02,FTSE 100,Equities,1d,Up/Down,0.0
+2026-12-02,GBP/USD,FX & Rates,1d,Up/Down,0.0
+2026-12-02,GOOGL,Equities,1d,Strike,0.14
+2026-12-02,GOOGL,Equities,1d,Up/Down,0.01
+2026-12-02,Gold,Commodities,1d,Up/Down,71.79
+2026-12-02,HOOD,Equities,1d,Up/Down,0.0
+2026-12-02,HYPE,Crypto,15m,Up/Down,39.95
+2026-12-02,HYPE,Crypto,1h,Up/Down,0.57
+2026-12-02,HYPE,Crypto,4h,Up/Down,0.02
+2026-12-02,HYPE,Crypto,5m,Up/Down,91.91
+2026-12-02,Hang Seng,Equities,1d,Up/Down,0.0
+2026-12-02,META,Equities,1d,Strike,1.21
+2026-12-02,META,Equities,1d,Up/Down,2.31
+2026-12-02,MSFT,Equities,1d,Strike,1.15
+2026-12-02,MSFT,Equities,1d,Up/Down,28.37
+2026-12-02,MU,Equities,1d,Strike,2.48
+2026-12-02,MU,Equities,1d,Up/Down,29.02
+2026-12-02,NFLX,Equities,1d,Up/Down,0.01
+2026-12-02,NVDA,Equities,1d,Strike,11.4
+2026-12-02,NVDA,Equities,1d,Up/Down,18.91
+2026-12-02,NYSE Comp,Equities,1d,Up/Down,0.0
+2026-12-02,Nat Gas,Commodities,15m,Up/Down,3.54
+2026-12-02,Nat Gas,Commodities,1d,Up/Down,0.01
+2026-12-02,Nat Gas,Commodities,1h,Up/Down,0.41
+2026-12-02,Nikkei,Equities,1d,Up/Down,0.01
+2026-12-02,OPEN,Equities,1d,Up/Down,0.0
+2026-12-02,PLTR,Equities,1d,Up/Down,0.33
+2026-12-02,RKLB,Equities,1d,Up/Down,0.66
+2026-12-02,Russell 2000,Equities,1d,Up/Down,7.05
+2026-12-02,S&P 500,Equities,1d,Strike,65.09
+2026-12-02,S&P 500,Equities,1d,Up/Down,464.28
+2026-12-02,SOL,Crypto,15m,Up/Down,320.22
+2026-12-02,SOL,Crypto,1d,Range,9.88
+2026-12-02,SOL,Crypto,1d,Strike,8.83
+2026-12-02,SOL,Crypto,1h,Up/Down,33.41
+2026-12-02,SOL,Crypto,4h,Up/Down,25.32
+2026-12-02,SOL,Crypto,5m,Up/Down,1100.44
+2026-12-02,SPCX,Equities,1d,Up/Down,5.8
+2026-12-02,Silver,Commodities,1d,Up/Down,9.12
+2026-12-02,TSLA,Equities,1d,Strike,20.9
+2026-12-02,TSLA,Equities,1d,Up/Down,25.73
+2026-12-02,USD/BRL,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/CHF,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/JPY,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/KRW,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/MXN,FX & Rates,1d,Up/Down,0.01
+2026-12-02,USD/NOK,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/SEK,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/TRY,FX & Rates,1d,Up/Down,0.0
+2026-12-02,USD/ZAR,FX & Rates,1d,Up/Down,0.01
+2026-12-02,WTI Oil,Commodities,15m,Up/Down,12.03
+2026-12-02,WTI Oil,Commodities,1h,Up/Down,3.62
+2026-12-02,XRP,Crypto,15m,Up/Down,268.36
+2026-12-02,XRP,Crypto,1d,Range,3.0
+2026-12-02,XRP,Crypto,1d,Strike,1.84
+2026-12-02,XRP,Crypto,1h,Up/Down,21.16
+2026-12-02,XRP,Crypto,4h,Up/Down,24.03
+2026-12-02,XRP,Crypto,5m,Up/Down,604.79
+2026-12-02,ZEC,Crypto,15m,Up/Down,0.62
+2026-12-02,ZEC,Crypto,4h,Up/Down,0.0
+2026-12-02,ZEC,Crypto,5m,Up/Down,0.38
+2026-12-02,__TOTAL__,,,,1077250.27
