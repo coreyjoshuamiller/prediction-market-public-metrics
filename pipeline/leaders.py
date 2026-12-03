@@ -45,6 +45,11 @@ WEEK_FIELDS = ["rk", "trader", "volume", "notional", "fills", "markets", "maker_
 # field scaled to its true totals before 2026-04-29; predict.fun's net of refunds) plus maker rebates.
 # Weeks without it subtract fees as recorded and no rebates, so long windows that include one show no PnL.
 PNL_V = "2"
+# Weeks stored before PNL_V were rebuilt for the last 13 weeks on 2026-12-03; the rest wait for the Dune
+# credit cycle that starts 2026-12-29, then go PNL_REBUILD_PER_DAY a day per venue, newest first (about
+# 45 credits a day for Polymarket and 85 for predict.fun, over 4-6 days). Nothing to do once all are rebuilt.
+PNL_REBUILD_FROM = date(2026, 12, 30)
+PNL_REBUILD_PER_DAY = 10
 
 
 def _load(path, default):
@@ -254,16 +259,20 @@ def long_window(venue, weeks, n_weeks):
     return out
 
 
-def rebuild_pnl(venue, today, n_weeks):
-    """Recompute PnL in the last `n_weeks` stored weeks with today's definition (PNL_V), keeping
-    each week's wallets and everything else as stored. Weeks are queried WEEKS_PER_QUERY at a time,
-    and only PnL comes back, which keeps the result bytes Dune bills for small."""
-    weeks = [w for w in _complete_weeks(venue, today)[-n_weeks:] if os.path.exists(_week_path(venue, w))]
+def rebuild_pnl(venue, today, n_weeks=None, limit=None):
+    """Recompute PnL in stored weeks (the last `n_weeks`, or all) that predate today's definition
+    (PNL_V), the newest `limit` of them at most, keeping each week's wallets and everything else as
+    stored. Weeks are queried WEEKS_PER_QUERY at a time, and only PnL comes back, which keeps the
+    result bytes Dune bills for small."""
+    weeks = _complete_weeks(venue, today)
+    weeks = [w for w in (weeks[-n_weeks:] if n_weeks else weeks) if os.path.exists(_week_path(venue, w))]
     stored = {}
     for w in weeks:
         with gzip.open(_week_path(venue, w), "rt") as f:
             stored[w] = list(csv.DictReader(f))
     todo = [w for w in weeks if stored[w] and stored[w][0].get("pnl_v") != PNL_V]
+    if limit:
+        todo = todo[-limit:]
     runs, run = [], []
     for w in todo:  # consecutive weeks with the same list length, at most WEEKS_PER_QUERY each
         if run and (w - run[-1] != timedelta(days=7) or len(run) == WEEKS_PER_QUERY or len(stored[w]) != len(stored[run[0]])):
@@ -294,6 +303,11 @@ def rebuild_pnl(venue, today, n_weeks):
 
 def update_long_windows(data, venue, today):
     fetch_weeks(venue, today)
+    if today >= PNL_REBUILD_FROM:  # older weeks, a few a day, until every stored week has today's PnL
+        try:
+            rebuild_pnl(venue, today, limit=PNL_REBUILD_PER_DAY)
+        except Exception as e:
+            print(f"  {venue} PnL rebuild failed: {e}")
     weeks = _load_weeks(venue, today)
     for name, n in LONG_WINDOWS.items():
         w = long_window(venue, weeks, n)
