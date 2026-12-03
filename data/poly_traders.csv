@@ -38973,6 +38973,3830 @@ day,2026-11-01,total,All,11449
 day,2026-11-01,type,Range,299
 day,2026-11-01,type,Strike,1789
 day,2026-11-01,type,Up/Down,9880
+day,2026-11-02,asset,AAPL,46
+day,2026-11-02,asset,ABNB,10
+day,2026-11-02,asset,AMZN,34
+day,2026-11-02,asset,BNB,615
+day,2026-11-02,asset,BTC,11624
+day,2026-11-02,asset,COIN,16
+day,2026-11-02,asset,DAX,11
+day,2026-11-02,asset,DOGE,619
+day,2026-11-02,asset,DXY,2
+day,2026-11-02,asset,Dow,14
+day,2026-11-02,asset,ETH,2894
+day,2026-11-02,asset,EUR/USD,2
+day,2026-11-02,asset,EWY,29
+day,2026-11-02,asset,FTSE 100,12
+day,2026-11-02,asset,GBP/USD,2
+day,2026-11-02,asset,GOOGL,74
+day,2026-11-02,asset,Gold,43
+day,2026-11-02,asset,HOOD,25
+day,2026-11-02,asset,HYPE,372
+day,2026-11-02,asset,Hang Seng,5
+day,2026-11-02,asset,META,60
+day,2026-11-02,asset,MSFT,75
+day,2026-11-02,asset,MU,19
+day,2026-11-02,asset,NFLX,12
+day,2026-11-02,asset,NVDA,88
+day,2026-11-02,asset,NYSE Comp,2
+day,2026-11-02,asset,Nat Gas,2
+day,2026-11-02,asset,Nikkei,4
+day,2026-11-02,asset,OPEN,11
+day,2026-11-02,asset,PLTR,19
+day,2026-11-02,asset,RKLB,14
+day,2026-11-02,asset,Russell 2000,16
+day,2026-11-02,asset,S&P 500,425
+day,2026-11-02,asset,SOL,1560
+day,2026-11-02,asset,SPCX,12
+day,2026-11-02,asset,Silver,18
+day,2026-11-02,asset,TSLA,74
+day,2026-11-02,asset,USD/BRL,5
+day,2026-11-02,asset,USD/CHF,2
+day,2026-11-02,asset,USD/JPY,2
+day,2026-11-02,asset,USD/KRW,2
+day,2026-11-02,asset,USD/MXN,2
+day,2026-11-02,asset,USD/NOK,2
+day,2026-11-02,asset,USD/SEK,2
+day,2026-11-02,asset,USD/TRY,2
+day,2026-11-02,asset,USD/ZAR,2
+day,2026-11-02,asset,WTI Oil,158
+day,2026-11-02,asset,XRP,1091
+day,2026-11-02,asset,ZEC,34
+day,2026-11-02,class,Commodities,187
+day,2026-11-02,class,Crypto,12901
+day,2026-11-02,class,Equities,557
+day,2026-11-02,class,FX & Rates,6
+day,2026-11-02,duration,15m,3286
+day,2026-11-02,duration,1d,2909
+day,2026-11-02,duration,1h,1184
+day,2026-11-02,duration,4h,252
+day,2026-11-02,duration,5m,8351
+day,2026-11-02,market,AAPL 1d,46
+day,2026-11-02,market,ABNB 1d,10
+day,2026-11-02,market,AMZN 1d,34
+day,2026-11-02,market,BNB 15m,251
+day,2026-11-02,market,BNB 1d,27
+day,2026-11-02,market,BNB 1h,109
+day,2026-11-02,market,BNB 4h,30
+day,2026-11-02,market,BNB 5m,398
+day,2026-11-02,market,BTC 15m,2903
+day,2026-11-02,market,BTC 1d,2016
+day,2026-11-02,market,BTC 1h,998
+day,2026-11-02,market,BTC 4h,216
+day,2026-11-02,market,BTC 5m,7781
+day,2026-11-02,market,COIN 1d,16
+day,2026-11-02,market,DAX 1d,11
+day,2026-11-02,market,DOGE 15m,249
+day,2026-11-02,market,DOGE 1d,8
+day,2026-11-02,market,DOGE 1h,65
+day,2026-11-02,market,DOGE 4h,28
+day,2026-11-02,market,DOGE 5m,435
+day,2026-11-02,market,DXY 1d,2
+day,2026-11-02,market,Dow 1d,14
+day,2026-11-02,market,ETH 15m,890
+day,2026-11-02,market,ETH 1d,689
+day,2026-11-02,market,ETH 1h,431
+day,2026-11-02,market,ETH 4h,96
+day,2026-11-02,market,ETH 5m,1588
+day,2026-11-02,market,EUR/USD 1d,2
+day,2026-11-02,market,EWY 1d,29
+day,2026-11-02,market,FTSE 100 1d,12
+day,2026-11-02,market,GBP/USD 1d,2
+day,2026-11-02,market,GOOGL 1d,74
+day,2026-11-02,market,Gold 1d,43
+day,2026-11-02,market,HOOD 1d,25
+day,2026-11-02,market,HYPE 15m,166
+day,2026-11-02,market,HYPE 1d,3
+day,2026-11-02,market,HYPE 1h,29
+day,2026-11-02,market,HYPE 4h,13
+day,2026-11-02,market,HYPE 5m,272
+day,2026-11-02,market,Hang Seng 1d,5
+day,2026-11-02,market,META 1d,60
+day,2026-11-02,market,MSFT 1d,75
+day,2026-11-02,market,MU 1d,19
+day,2026-11-02,market,NFLX 1d,12
+day,2026-11-02,market,NVDA 1d,88
+day,2026-11-02,market,NYSE Comp 1d,2
+day,2026-11-02,market,Nat Gas 1d,2
+day,2026-11-02,market,Nikkei 1d,4
+day,2026-11-02,market,OPEN 1d,11
+day,2026-11-02,market,PLTR 1d,19
+day,2026-11-02,market,RKLB 1d,14
+day,2026-11-02,market,Russell 2000 1d,16
+day,2026-11-02,market,S&P 500 1d,425
+day,2026-11-02,market,SOL 15m,525
+day,2026-11-02,market,SOL 1d,141
+day,2026-11-02,market,SOL 1h,165
+day,2026-11-02,market,SOL 4h,59
+day,2026-11-02,market,SOL 5m,1034
+day,2026-11-02,market,SPCX 1d,12
+day,2026-11-02,market,Silver 1d,18
+day,2026-11-02,market,TSLA 1d,74
+day,2026-11-02,market,USD/BRL 1d,5
+day,2026-11-02,market,USD/CHF 1d,2
+day,2026-11-02,market,USD/JPY 1d,2
+day,2026-11-02,market,USD/KRW 1d,2
+day,2026-11-02,market,USD/MXN 1d,2
+day,2026-11-02,market,USD/NOK 1d,2
+day,2026-11-02,market,USD/SEK 1d,2
+day,2026-11-02,market,USD/TRY 1d,2
+day,2026-11-02,market,USD/ZAR 1d,2
+day,2026-11-02,market,WTI Oil 1d,158
+day,2026-11-02,market,XRP 15m,430
+day,2026-11-02,market,XRP 1d,89
+day,2026-11-02,market,XRP 1h,143
+day,2026-11-02,market,XRP 4h,54
+day,2026-11-02,market,XRP 5m,678
+day,2026-11-02,market,ZEC 15m,12
+day,2026-11-02,market,ZEC 4h,3
+day,2026-11-02,market,ZEC 5m,28
+day,2026-11-02,total,All,13353
+day,2026-11-02,type,Range,254
+day,2026-11-02,type,Strike,2310
+day,2026-11-02,type,Up/Down,11301
+day,2026-11-03,asset,AAPL,43
+day,2026-11-03,asset,ABNB,6
+day,2026-11-03,asset,AMZN,39
+day,2026-11-03,asset,BNB,585
+day,2026-11-03,asset,BTC,11828
+day,2026-11-03,asset,COIN,19
+day,2026-11-03,asset,DAX,7
+day,2026-11-03,asset,DOGE,579
+day,2026-11-03,asset,DXY,2
+day,2026-11-03,asset,Dow,20
+day,2026-11-03,asset,ETH,2838
+day,2026-11-03,asset,EUR/USD,2
+day,2026-11-03,asset,EWY,8
+day,2026-11-03,asset,FTSE 100,4
+day,2026-11-03,asset,GBP/USD,4
+day,2026-11-03,asset,GOOGL,55
+day,2026-11-03,asset,Gold,37
+day,2026-11-03,asset,HOOD,24
+day,2026-11-03,asset,HYPE,365
+day,2026-11-03,asset,Hang Seng,2
+day,2026-11-03,asset,META,35
+day,2026-11-03,asset,MSFT,33
+day,2026-11-03,asset,MU,19
+day,2026-11-03,asset,NFLX,25
+day,2026-11-03,asset,NVDA,61
+day,2026-11-03,asset,NYSE Comp,2
+day,2026-11-03,asset,Nat Gas,2
+day,2026-11-03,asset,OPEN,6
+day,2026-11-03,asset,PLTR,21
+day,2026-11-03,asset,RKLB,12
+day,2026-11-03,asset,Russell 2000,11
+day,2026-11-03,asset,S&P 500,334
+day,2026-11-03,asset,SOL,1440
+day,2026-11-03,asset,SPCX,12
+day,2026-11-03,asset,Silver,14
+day,2026-11-03,asset,TSLA,65
+day,2026-11-03,asset,USD/BRL,7
+day,2026-11-03,asset,USD/CHF,2
+day,2026-11-03,asset,USD/JPY,2
+day,2026-11-03,asset,USD/KRW,2
+day,2026-11-03,asset,USD/MXN,9
+day,2026-11-03,asset,USD/NOK,2
+day,2026-11-03,asset,USD/SEK,4
+day,2026-11-03,asset,USD/TRY,2
+day,2026-11-03,asset,USD/ZAR,2
+day,2026-11-03,asset,WTI Oil,100
+day,2026-11-03,asset,XRP,1066
+day,2026-11-03,asset,ZEC,39
+day,2026-11-03,class,Commodities,123
+day,2026-11-03,class,Crypto,12941
+day,2026-11-03,class,Equities,441
+day,2026-11-03,class,FX & Rates,12
+day,2026-11-03,duration,15m,3198
+day,2026-11-03,duration,1d,2356
+day,2026-11-03,duration,1h,1214
+day,2026-11-03,duration,4h,251
+day,2026-11-03,duration,5m,8911
+day,2026-11-03,market,AAPL 1d,43
+day,2026-11-03,market,ABNB 1d,6
+day,2026-11-03,market,AMZN 1d,39
+day,2026-11-03,market,BNB 15m,231
+day,2026-11-03,market,BNB 1d,31
+day,2026-11-03,market,BNB 1h,97
+day,2026-11-03,market,BNB 4h,36
+day,2026-11-03,market,BNB 5m,404
+day,2026-11-03,market,BTC 15m,2829
+day,2026-11-03,market,BTC 1d,1533
+day,2026-11-03,market,BTC 1h,1039
+day,2026-11-03,market,BTC 4h,200
+day,2026-11-03,market,BTC 5m,8219
+day,2026-11-03,market,COIN 1d,19
+day,2026-11-03,market,DAX 1d,7
+day,2026-11-03,market,DOGE 15m,234
+day,2026-11-03,market,DOGE 1d,15
+day,2026-11-03,market,DOGE 1h,70
+day,2026-11-03,market,DOGE 4h,24
+day,2026-11-03,market,DOGE 5m,420
+day,2026-11-03,market,DXY 1d,2
+day,2026-11-03,market,Dow 1d,20
+day,2026-11-03,market,ETH 15m,835
+day,2026-11-03,market,ETH 1d,717
+day,2026-11-03,market,ETH 1h,396
+day,2026-11-03,market,ETH 4h,108
+day,2026-11-03,market,ETH 5m,1539
+day,2026-11-03,market,EUR/USD 1d,2
+day,2026-11-03,market,EWY 1d,8
+day,2026-11-03,market,FTSE 100 1d,4
+day,2026-11-03,market,GBP/USD 1d,4
+day,2026-11-03,market,GOOGL 1d,55
+day,2026-11-03,market,Gold 1d,37
+day,2026-11-03,market,HOOD 1d,24
+day,2026-11-03,market,HYPE 15m,178
+day,2026-11-03,market,HYPE 1d,2
+day,2026-11-03,market,HYPE 1h,24
+day,2026-11-03,market,HYPE 4h,7
+day,2026-11-03,market,HYPE 5m,277
+day,2026-11-03,market,Hang Seng 1d,2
+day,2026-11-03,market,META 1d,35
+day,2026-11-03,market,MSFT 1d,33
+day,2026-11-03,market,MU 1d,19
+day,2026-11-03,market,NFLX 1d,25
+day,2026-11-03,market,NVDA 1d,61
+day,2026-11-03,market,NYSE Comp 1d,2
+day,2026-11-03,market,Nat Gas 1d,2
+day,2026-11-03,market,OPEN 1d,6
+day,2026-11-03,market,PLTR 1d,21
+day,2026-11-03,market,RKLB 1d,12
+day,2026-11-03,market,Russell 2000 1d,11
+day,2026-11-03,market,S&P 500 1d,334
+day,2026-11-03,market,SOL 15m,463
+day,2026-11-03,market,SOL 1d,142
+day,2026-11-03,market,SOL 1h,181
+day,2026-11-03,market,SOL 4h,46
+day,2026-11-03,market,SOL 5m,1006
+day,2026-11-03,market,SPCX 1d,12
+day,2026-11-03,market,Silver 1d,14
+day,2026-11-03,market,TSLA 1d,65
+day,2026-11-03,market,USD/BRL 1d,7
+day,2026-11-03,market,USD/CHF 1d,2
+day,2026-11-03,market,USD/JPY 1d,2
+day,2026-11-03,market,USD/KRW 1d,2
+day,2026-11-03,market,USD/MXN 1d,9
+day,2026-11-03,market,USD/NOK 1d,2
+day,2026-11-03,market,USD/SEK 1d,4
+day,2026-11-03,market,USD/TRY 1d,2
+day,2026-11-03,market,USD/ZAR 1d,2
+day,2026-11-03,market,WTI Oil 1d,100
+day,2026-11-03,market,XRP 15m,425
+day,2026-11-03,market,XRP 1d,98
+day,2026-11-03,market,XRP 1h,161
+day,2026-11-03,market,XRP 4h,46
+day,2026-11-03,market,XRP 5m,678
+day,2026-11-03,market,ZEC 15m,18
+day,2026-11-03,market,ZEC 4h,6
+day,2026-11-03,market,ZEC 5m,29
+day,2026-11-03,total,All,13313
+day,2026-11-03,type,Range,237
+day,2026-11-03,type,Strike,1875
+day,2026-11-03,type,Up/Down,11775
+day,2026-11-04,asset,AAPL,41
+day,2026-11-04,asset,ABNB,4
+day,2026-11-04,asset,AMZN,36
+day,2026-11-04,asset,BNB,584
+day,2026-11-04,asset,BTC,12047
+day,2026-11-04,asset,COIN,25
+day,2026-11-04,asset,DAX,7
+day,2026-11-04,asset,DOGE,642
+day,2026-11-04,asset,DXY,5
+day,2026-11-04,asset,Dow,18
+day,2026-11-04,asset,ETH,2959
+day,2026-11-04,asset,EUR/USD,2
+day,2026-11-04,asset,EWY,16
+day,2026-11-04,asset,FTSE 100,8
+day,2026-11-04,asset,GBP/USD,2
+day,2026-11-04,asset,GOOGL,49
+day,2026-11-04,asset,Gold,26
+day,2026-11-04,asset,HOOD,39
+day,2026-11-04,asset,HYPE,347
+day,2026-11-04,asset,Hang Seng,2
+day,2026-11-04,asset,META,68
+day,2026-11-04,asset,MSFT,33
+day,2026-11-04,asset,MU,25
+day,2026-11-04,asset,NFLX,18
+day,2026-11-04,asset,NVDA,90
+day,2026-11-04,asset,NYSE Comp,2
+day,2026-11-04,asset,Nat Gas,11
+day,2026-11-04,asset,Nikkei,2
+day,2026-11-04,asset,OPEN,8
+day,2026-11-04,asset,PLTR,35
+day,2026-11-04,asset,RKLB,19
+day,2026-11-04,asset,Russell 2000,10
+day,2026-11-04,asset,S&P 500,323
+day,2026-11-04,asset,SOL,1591
+day,2026-11-04,asset,SPCX,20
+day,2026-11-04,asset,Silver,19
+day,2026-11-04,asset,TSLA,63
+day,2026-11-04,asset,USD/BRL,2
+day,2026-11-04,asset,USD/CHF,2
+day,2026-11-04,asset,USD/JPY,2
+day,2026-11-04,asset,USD/KRW,2
+day,2026-11-04,asset,USD/MXN,4
+day,2026-11-04,asset,USD/NOK,2
+day,2026-11-04,asset,USD/SEK,2
+day,2026-11-04,asset,USD/TRY,2
+day,2026-11-04,asset,USD/ZAR,4
+day,2026-11-04,asset,WTI Oil,110
+day,2026-11-04,asset,XRP,1079
+day,2026-11-04,asset,ZEC,33
+day,2026-11-04,class,Commodities,133
+day,2026-11-04,class,Crypto,13323
+day,2026-11-04,class,Equities,425
+day,2026-11-04,class,FX & Rates,5
+day,2026-11-04,duration,15m,3183
+day,2026-11-04,duration,1d,2604
+day,2026-11-04,duration,1h,1277
+day,2026-11-04,duration,4h,281
+day,2026-11-04,duration,5m,9060
+day,2026-11-04,market,AAPL 1d,41
+day,2026-11-04,market,ABNB 1d,4
+day,2026-11-04,market,AMZN 1d,36
+day,2026-11-04,market,BNB 15m,240
+day,2026-11-04,market,BNB 1d,25
+day,2026-11-04,market,BNB 1h,107
+day,2026-11-04,market,BNB 4h,27
+day,2026-11-04,market,BNB 5m,392
+day,2026-11-04,market,BTC 15m,2860
+day,2026-11-04,market,BTC 1d,1873
+day,2026-11-04,market,BTC 1h,1071
+day,2026-11-04,market,BTC 4h,228
+day,2026-11-04,market,BTC 5m,8411
+day,2026-11-04,market,COIN 1d,25
+day,2026-11-04,market,DAX 1d,7
+day,2026-11-04,market,DOGE 15m,251
+day,2026-11-04,market,DOGE 1d,16
+day,2026-11-04,market,DOGE 1h,79
+day,2026-11-04,market,DOGE 4h,26
+day,2026-11-04,market,DOGE 5m,461
+day,2026-11-04,market,DXY 1d,5
+day,2026-11-04,market,Dow 1d,18
+day,2026-11-04,market,ETH 15m,850
+day,2026-11-04,market,ETH 1d,675
+day,2026-11-04,market,ETH 1h,451
+day,2026-11-04,market,ETH 4h,105
+day,2026-11-04,market,ETH 5m,1641
+day,2026-11-04,market,EUR/USD 1d,2
+day,2026-11-04,market,EWY 1d,16
+day,2026-11-04,market,FTSE 100 1d,8
+day,2026-11-04,market,GBP/USD 1d,2
+day,2026-11-04,market,GOOGL 1d,49
+day,2026-11-04,market,Gold 1d,26
+day,2026-11-04,market,HOOD 1d,39
+day,2026-11-04,market,HYPE 15m,161
+day,2026-11-04,market,HYPE 1d,2
+day,2026-11-04,market,HYPE 1h,34
+day,2026-11-04,market,HYPE 4h,15
+day,2026-11-04,market,HYPE 5m,255
+day,2026-11-04,market,Hang Seng 1d,2
+day,2026-11-04,market,META 1d,68
+day,2026-11-04,market,MSFT 1d,33
+day,2026-11-04,market,MU 1d,25
+day,2026-11-04,market,NFLX 1d,18
+day,2026-11-04,market,NVDA 1d,90
+day,2026-11-04,market,NYSE Comp 1d,2
+day,2026-11-04,market,Nat Gas 1d,11
+day,2026-11-04,market,Nikkei 1d,2
+day,2026-11-04,market,OPEN 1d,8
+day,2026-11-04,market,PLTR 1d,35
+day,2026-11-04,market,RKLB 1d,19
+day,2026-11-04,market,Russell 2000 1d,10
+day,2026-11-04,market,S&P 500 1d,323
+day,2026-11-04,market,SOL 15m,490
+day,2026-11-04,market,SOL 1d,202
+day,2026-11-04,market,SOL 1h,187
+day,2026-11-04,market,SOL 4h,47
+day,2026-11-04,market,SOL 5m,1069
+day,2026-11-04,market,SPCX 1d,20
+day,2026-11-04,market,Silver 1d,19
+day,2026-11-04,market,TSLA 1d,63
+day,2026-11-04,market,USD/BRL 1d,2
+day,2026-11-04,market,USD/CHF 1d,2
+day,2026-11-04,market,USD/JPY 1d,2
+day,2026-11-04,market,USD/KRW 1d,2
+day,2026-11-04,market,USD/MXN 1d,4
+day,2026-11-04,market,USD/NOK 1d,2
+day,2026-11-04,market,USD/SEK 1d,2
+day,2026-11-04,market,USD/TRY 1d,2
+day,2026-11-04,market,USD/ZAR 1d,4
+day,2026-11-04,market,WTI Oil 1d,110
+day,2026-11-04,market,XRP 15m,401
+day,2026-11-04,market,XRP 1d,125
+day,2026-11-04,market,XRP 1h,140
+day,2026-11-04,market,XRP 4h,56
+day,2026-11-04,market,XRP 5m,676
+day,2026-11-04,market,ZEC 15m,15
+day,2026-11-04,market,ZEC 4h,4
+day,2026-11-04,market,ZEC 5m,28
+day,2026-11-04,total,All,13765
+day,2026-11-04,type,Range,293
+day,2026-11-04,type,Strike,2086
+day,2026-11-04,type,Up/Down,12080
+day,2026-11-05,asset,AAPL,80
+day,2026-11-05,asset,ABNB,7
+day,2026-11-05,asset,AMZN,91
+day,2026-11-05,asset,BNB,567
+day,2026-11-05,asset,BTC,12087
+day,2026-11-05,asset,COIN,13
+day,2026-11-05,asset,DAX,11
+day,2026-11-05,asset,DOGE,667
+day,2026-11-05,asset,DXY,5
+day,2026-11-05,asset,Dow,17
+day,2026-11-05,asset,ETH,2930
+day,2026-11-05,asset,EUR/USD,2
+day,2026-11-05,asset,EWY,14
+day,2026-11-05,asset,FTSE 100,4
+day,2026-11-05,asset,GBP/USD,2
+day,2026-11-05,asset,GOOGL,70
+day,2026-11-05,asset,Gold,64
+day,2026-11-05,asset,HOOD,17
+day,2026-11-05,asset,HYPE,369
+day,2026-11-05,asset,Hang Seng,7
+day,2026-11-05,asset,META,52
+day,2026-11-05,asset,MSFT,59
+day,2026-11-05,asset,MU,16
+day,2026-11-05,asset,NFLX,32
+day,2026-11-05,asset,NVDA,73
+day,2026-11-05,asset,NYSE Comp,4
+day,2026-11-05,asset,Nat Gas,9
+day,2026-11-05,asset,Nikkei,6
+day,2026-11-05,asset,OPEN,12
+day,2026-11-05,asset,PLTR,13
+day,2026-11-05,asset,RKLB,11
+day,2026-11-05,asset,Russell 2000,16
+day,2026-11-05,asset,S&P 500,542
+day,2026-11-05,asset,SOL,1612
+day,2026-11-05,asset,SPCX,13
+day,2026-11-05,asset,Silver,35
+day,2026-11-05,asset,TSLA,47
+day,2026-11-05,asset,USD/BRL,2
+day,2026-11-05,asset,USD/CHF,2
+day,2026-11-05,asset,USD/JPY,2
+day,2026-11-05,asset,USD/KRW,6
+day,2026-11-05,asset,USD/MXN,2
+day,2026-11-05,asset,USD/NOK,2
+day,2026-11-05,asset,USD/SEK,2
+day,2026-11-05,asset,USD/TRY,2
+day,2026-11-05,asset,USD/ZAR,2
+day,2026-11-05,asset,WTI Oil,84
+day,2026-11-05,asset,XRP,1108
+day,2026-11-05,asset,ZEC,32
+day,2026-11-05,class,Commodities,137
+day,2026-11-05,class,Crypto,13279
+day,2026-11-05,class,Equities,683
+day,2026-11-05,class,FX & Rates,11
+day,2026-11-05,duration,15m,3370
+day,2026-11-05,duration,1d,2876
+day,2026-11-05,duration,1h,1253
+day,2026-11-05,duration,4h,283
+day,2026-11-05,duration,5m,9029
+day,2026-11-05,market,AAPL 1d,80
+day,2026-11-05,market,ABNB 1d,7
+day,2026-11-05,market,AMZN 1d,91
+day,2026-11-05,market,BNB 15m,218
+day,2026-11-05,market,BNB 1d,23
+day,2026-11-05,market,BNB 1h,98
+day,2026-11-05,market,BNB 4h,37
+day,2026-11-05,market,BNB 5m,378
+day,2026-11-05,market,BTC 15m,3046
+day,2026-11-05,market,BTC 1d,1900
+day,2026-11-05,market,BTC 1h,1083
+day,2026-11-05,market,BTC 4h,238
+day,2026-11-05,market,BTC 5m,8291
+day,2026-11-05,market,COIN 1d,13
+day,2026-11-05,market,DAX 1d,11
+day,2026-11-05,market,DOGE 15m,234
+day,2026-11-05,market,DOGE 1d,12
+day,2026-11-05,market,DOGE 1h,90
+day,2026-11-05,market,DOGE 4h,29
+day,2026-11-05,market,DOGE 5m,453
+day,2026-11-05,market,DXY 1d,5
+day,2026-11-05,market,Dow 1d,17
+day,2026-11-05,market,ETH 15m,855
+day,2026-11-05,market,ETH 1d,721
+day,2026-11-05,market,ETH 1h,453
+day,2026-11-05,market,ETH 4h,111
+day,2026-11-05,market,ETH 5m,1516
+day,2026-11-05,market,EUR/USD 1d,2
+day,2026-11-05,market,EWY 1d,14
+day,2026-11-05,market,FTSE 100 1d,4
+day,2026-11-05,market,GBP/USD 1d,2
+day,2026-11-05,market,GOOGL 1d,70
+day,2026-11-05,market,Gold 1d,64
+day,2026-11-05,market,HOOD 1d,17
+day,2026-11-05,market,HYPE 15m,174
+day,2026-11-05,market,HYPE 1d,3
+day,2026-11-05,market,HYPE 1h,39
+day,2026-11-05,market,HYPE 4h,16
+day,2026-11-05,market,HYPE 5m,251
+day,2026-11-05,market,Hang Seng 1d,7
+day,2026-11-05,market,META 1d,52
+day,2026-11-05,market,MSFT 1d,59
+day,2026-11-05,market,MU 1d,16
+day,2026-11-05,market,NFLX 1d,32
+day,2026-11-05,market,NVDA 1d,73
+day,2026-11-05,market,NYSE Comp 1d,4
+day,2026-11-05,market,Nat Gas 1d,9
+day,2026-11-05,market,Nikkei 1d,6
+day,2026-11-05,market,OPEN 1d,12
+day,2026-11-05,market,PLTR 1d,13
+day,2026-11-05,market,RKLB 1d,11
+day,2026-11-05,market,Russell 2000 1d,16
+day,2026-11-05,market,S&P 500 1d,542
+day,2026-11-05,market,SOL 15m,508
+day,2026-11-05,market,SOL 1d,209
+day,2026-11-05,market,SOL 1h,204
+day,2026-11-05,market,SOL 4h,47
+day,2026-11-05,market,SOL 5m,1016
+day,2026-11-05,market,SPCX 1d,13
+day,2026-11-05,market,Silver 1d,35
+day,2026-11-05,market,TSLA 1d,47
+day,2026-11-05,market,USD/BRL 1d,2
+day,2026-11-05,market,USD/CHF 1d,2
+day,2026-11-05,market,USD/JPY 1d,2
+day,2026-11-05,market,USD/KRW 1d,6
+day,2026-11-05,market,USD/MXN 1d,2
+day,2026-11-05,market,USD/NOK 1d,2
+day,2026-11-05,market,USD/SEK 1d,2
+day,2026-11-05,market,USD/TRY 1d,2
+day,2026-11-05,market,USD/ZAR 1d,2
+day,2026-11-05,market,WTI Oil 1d,84
+day,2026-11-05,market,XRP 15m,425
+day,2026-11-05,market,XRP 1d,126
+day,2026-11-05,market,XRP 1h,139
+day,2026-11-05,market,XRP 4h,45
+day,2026-11-05,market,XRP 5m,683
+day,2026-11-05,market,ZEC 15m,11
+day,2026-11-05,market,ZEC 4h,2
+day,2026-11-05,market,ZEC 5m,24
+day,2026-11-05,total,All,13835
+day,2026-11-05,type,Range,323
+day,2026-11-05,type,Strike,2170
+day,2026-11-05,type,Up/Down,11982
+day,2026-11-06,asset,AAPL,51
+day,2026-11-06,asset,ABNB,7
+day,2026-11-06,asset,AMZN,75
+day,2026-11-06,asset,BNB,561
+day,2026-11-06,asset,BTC,12098
+day,2026-11-06,asset,COIN,19
+day,2026-11-06,asset,DAX,5
+day,2026-11-06,asset,DOGE,608
+day,2026-11-06,asset,DXY,2
+day,2026-11-06,asset,Dow,11
+day,2026-11-06,asset,ETH,2735
+day,2026-11-06,asset,EUR/USD,2
+day,2026-11-06,asset,EWY,13
+day,2026-11-06,asset,FTSE 100,5
+day,2026-11-06,asset,GBP/USD,2
+day,2026-11-06,asset,GOOGL,47
+day,2026-11-06,asset,Gold,37
+day,2026-11-06,asset,HOOD,18
+day,2026-11-06,asset,HYPE,333
+day,2026-11-06,asset,Hang Seng,4
+day,2026-11-06,asset,META,39
+day,2026-11-06,asset,MSFT,46
+day,2026-11-06,asset,MU,27
+day,2026-11-06,asset,NFLX,19
+day,2026-11-06,asset,NVDA,109
+day,2026-11-06,asset,NYSE Comp,2
+day,2026-11-06,asset,Nat Gas,8
+day,2026-11-06,asset,Nikkei,3
+day,2026-11-06,asset,OPEN,10
+day,2026-11-06,asset,PLTR,17
+day,2026-11-06,asset,RKLB,16
+day,2026-11-06,asset,Russell 2000,14
+day,2026-11-06,asset,S&P 500,323
+day,2026-11-06,asset,SOL,1507
+day,2026-11-06,asset,SPCX,21
+day,2026-11-06,asset,Silver,20
+day,2026-11-06,asset,TSLA,54
+day,2026-11-06,asset,USD/BRL,2
+day,2026-11-06,asset,USD/CHF,4
+day,2026-11-06,asset,USD/JPY,2
+day,2026-11-06,asset,USD/KRW,2
+day,2026-11-06,asset,USD/MXN,5
+day,2026-11-06,asset,USD/NOK,2
+day,2026-11-06,asset,USD/SEK,2
+day,2026-11-06,asset,USD/TRY,6
+day,2026-11-06,asset,USD/ZAR,4
+day,2026-11-06,asset,WTI Oil,103
+day,2026-11-06,asset,XRP,1044
+day,2026-11-06,asset,ZEC,46
+day,2026-11-06,class,Commodities,131
+day,2026-11-06,class,Crypto,13181
+day,2026-11-06,class,Equities,450
+day,2026-11-06,class,FX & Rates,9
+day,2026-11-06,duration,15m,3259
+day,2026-11-06,duration,1d,2901
+day,2026-11-06,duration,1h,1198
+day,2026-11-06,duration,4h,260
+day,2026-11-06,duration,5m,8784
+day,2026-11-06,market,AAPL 1d,51
+day,2026-11-06,market,ABNB 1d,7
+day,2026-11-06,market,AMZN 1d,75
+day,2026-11-06,market,BNB 15m,218
+day,2026-11-06,market,BNB 1d,21
+day,2026-11-06,market,BNB 1h,113
+day,2026-11-06,market,BNB 4h,43
+day,2026-11-06,market,BNB 5m,363
+day,2026-11-06,market,BTC 15m,2920
+day,2026-11-06,market,BTC 1d,2234
+day,2026-11-06,market,BTC 1h,1013
+day,2026-11-06,market,BTC 4h,210
+day,2026-11-06,market,BTC 5m,8215
+day,2026-11-06,market,COIN 1d,19
+day,2026-11-06,market,DAX 1d,5
+day,2026-11-06,market,DOGE 15m,217
+day,2026-11-06,market,DOGE 1d,16
+day,2026-11-06,market,DOGE 1h,116
+day,2026-11-06,market,DOGE 4h,27
+day,2026-11-06,market,DOGE 5m,413
+day,2026-11-06,market,DXY 1d,2
+day,2026-11-06,market,Dow 1d,11
+day,2026-11-06,market,ETH 15m,782
+day,2026-11-06,market,ETH 1d,575
+day,2026-11-06,market,ETH 1h,426
+day,2026-11-06,market,ETH 4h,120
+day,2026-11-06,market,ETH 5m,1543
+day,2026-11-06,market,EUR/USD 1d,2
+day,2026-11-06,market,EWY 1d,13
+day,2026-11-06,market,FTSE 100 1d,5
+day,2026-11-06,market,GBP/USD 1d,2
+day,2026-11-06,market,GOOGL 1d,47
+day,2026-11-06,market,Gold 1d,37
+day,2026-11-06,market,HOOD 1d,18
+day,2026-11-06,market,HYPE 15m,165
+day,2026-11-06,market,HYPE 1d,2
+day,2026-11-06,market,HYPE 1h,15
+day,2026-11-06,market,HYPE 4h,12
+day,2026-11-06,market,HYPE 5m,242
+day,2026-11-06,market,Hang Seng 1d,4
+day,2026-11-06,market,META 1d,39
+day,2026-11-06,market,MSFT 1d,46
+day,2026-11-06,market,MU 1d,27
+day,2026-11-06,market,NFLX 1d,19
+day,2026-11-06,market,NVDA 1d,109
+day,2026-11-06,market,NYSE Comp 1d,2
+day,2026-11-06,market,Nat Gas 1d,8
+day,2026-11-06,market,Nikkei 1d,3
+day,2026-11-06,market,OPEN 1d,10
+day,2026-11-06,market,PLTR 1d,17
+day,2026-11-06,market,RKLB 1d,16
+day,2026-11-06,market,Russell 2000 1d,14
+day,2026-11-06,market,S&P 500 1d,323
+day,2026-11-06,market,SOL 15m,481
+day,2026-11-06,market,SOL 1d,173
+day,2026-11-06,market,SOL 1h,210
+day,2026-11-06,market,SOL 4h,43
+day,2026-11-06,market,SOL 5m,977
+day,2026-11-06,market,SPCX 1d,21
+day,2026-11-06,market,Silver 1d,20
+day,2026-11-06,market,TSLA 1d,54
+day,2026-11-06,market,USD/BRL 1d,2
+day,2026-11-06,market,USD/CHF 1d,4
+day,2026-11-06,market,USD/JPY 1d,2
+day,2026-11-06,market,USD/KRW 1d,2
+day,2026-11-06,market,USD/MXN 1d,5
+day,2026-11-06,market,USD/NOK 1d,2
+day,2026-11-06,market,USD/SEK 1d,2
+day,2026-11-06,market,USD/TRY 1d,6
+day,2026-11-06,market,USD/ZAR 1d,4
+day,2026-11-06,market,WTI Oil 1d,103
+day,2026-11-06,market,XRP 15m,377
+day,2026-11-06,market,XRP 1d,134
+day,2026-11-06,market,XRP 1h,151
+day,2026-11-06,market,XRP 4h,45
+day,2026-11-06,market,XRP 5m,640
+day,2026-11-06,market,ZEC 15m,20
+day,2026-11-06,market,ZEC 4h,3
+day,2026-11-06,market,ZEC 5m,38
+day,2026-11-06,total,All,13550
+day,2026-11-06,type,Range,306
+day,2026-11-06,type,Strike,2427
+day,2026-11-06,type,Up/Down,11531
+day,2026-11-07,asset,AAPL,2
+day,2026-11-07,asset,AMZN,3
+day,2026-11-07,asset,BNB,538
+day,2026-11-07,asset,BTC,9922
+day,2026-11-07,asset,DOGE,571
+day,2026-11-07,asset,ETH,2490
+day,2026-11-07,asset,FTSE 100,3
+day,2026-11-07,asset,GOOGL,6
+day,2026-11-07,asset,Gold,9
+day,2026-11-07,asset,HYPE,313
+day,2026-11-07,asset,META,2
+day,2026-11-07,asset,MSFT,4
+day,2026-11-07,asset,NVDA,28
+day,2026-11-07,asset,RKLB,2
+day,2026-11-07,asset,S&P 500,19
+day,2026-11-07,asset,SOL,1406
+day,2026-11-07,asset,Silver,3
+day,2026-11-07,asset,TSLA,7
+day,2026-11-07,asset,WTI Oil,4
+day,2026-11-07,asset,XRP,1014
+day,2026-11-07,asset,ZEC,41
+day,2026-11-07,class,Commodities,11
+day,2026-11-07,class,Crypto,10901
+day,2026-11-07,class,Equities,56
+day,2026-11-07,duration,15m,3145
+day,2026-11-07,duration,1d,1271
+day,2026-11-07,duration,1h,1029
+day,2026-11-07,duration,4h,251
+day,2026-11-07,duration,5m,7947
+day,2026-11-07,market,AAPL 1d,2
+day,2026-11-07,market,AMZN 1d,3
+day,2026-11-07,market,BNB 15m,225
+day,2026-11-07,market,BNB 1d,23
+day,2026-11-07,market,BNB 1h,94
+day,2026-11-07,market,BNB 4h,32
+day,2026-11-07,market,BNB 5m,333
+day,2026-11-07,market,BTC 15m,2851
+day,2026-11-07,market,BTC 1d,1003
+day,2026-11-07,market,BTC 1h,867
+day,2026-11-07,market,BTC 4h,202
+day,2026-11-07,market,BTC 5m,7442
+day,2026-11-07,market,DOGE 15m,215
+day,2026-11-07,market,DOGE 1d,14
+day,2026-11-07,market,DOGE 1h,66
+day,2026-11-07,market,DOGE 4h,26
+day,2026-11-07,market,DOGE 5m,411
+day,2026-11-07,market,ETH 15m,844
+day,2026-11-07,market,ETH 1d,381
+day,2026-11-07,market,ETH 1h,341
+day,2026-11-07,market,ETH 4h,91
+day,2026-11-07,market,ETH 5m,1591
+day,2026-11-07,market,FTSE 100 1d,3
+day,2026-11-07,market,GOOGL 1d,6
+day,2026-11-07,market,Gold 1d,9
+day,2026-11-07,market,HYPE 15m,146
+day,2026-11-07,market,HYPE 1d,5
+day,2026-11-07,market,HYPE 1h,32
+day,2026-11-07,market,HYPE 4h,12
+day,2026-11-07,market,HYPE 5m,221
+day,2026-11-07,market,META 1d,2
+day,2026-11-07,market,MSFT 1d,4
+day,2026-11-07,market,NVDA 1d,28
+day,2026-11-07,market,RKLB 1d,2
+day,2026-11-07,market,S&P 500 1d,19
+day,2026-11-07,market,SOL 15m,464
+day,2026-11-07,market,SOL 1d,110
+day,2026-11-07,market,SOL 1h,166
+day,2026-11-07,market,SOL 4h,39
+day,2026-11-07,market,SOL 5m,995
+day,2026-11-07,market,Silver 1d,3
+day,2026-11-07,market,TSLA 1d,7
+day,2026-11-07,market,WTI Oil 1d,4
+day,2026-11-07,market,XRP 15m,396
+day,2026-11-07,market,XRP 1d,124
+day,2026-11-07,market,XRP 1h,106
+day,2026-11-07,market,XRP 4h,46
+day,2026-11-07,market,XRP 5m,656
+day,2026-11-07,market,ZEC 15m,20
+day,2026-11-07,market,ZEC 4h,4
+day,2026-11-07,market,ZEC 5m,27
+day,2026-11-07,total,All,10939
+day,2026-11-07,type,Range,201
+day,2026-11-07,type,Strike,1006
+day,2026-11-07,type,Up/Down,10218
+day,2026-11-08,asset,AAPL,6
+day,2026-11-08,asset,AMZN,7
+day,2026-11-08,asset,BNB,521
+day,2026-11-08,asset,BTC,10572
+day,2026-11-08,asset,DOGE,555
+day,2026-11-08,asset,ETH,2716
+day,2026-11-08,asset,EWY,2
+day,2026-11-08,asset,GOOGL,9
+day,2026-11-08,asset,Gold,14
+day,2026-11-08,asset,HYPE,323
+day,2026-11-08,asset,META,5
+day,2026-11-08,asset,MSFT,12
+day,2026-11-08,asset,MU,2
+day,2026-11-08,asset,NVDA,24
+day,2026-11-08,asset,S&P 500,64
+day,2026-11-08,asset,SOL,1478
+day,2026-11-08,asset,SPCX,6
+day,2026-11-08,asset,TSLA,4
+day,2026-11-08,asset,WTI Oil,19
+day,2026-11-08,asset,XRP,1046
+day,2026-11-08,asset,ZEC,60
+day,2026-11-08,class,Commodities,29
+day,2026-11-08,class,Crypto,11377
+day,2026-11-08,class,Equities,88
+day,2026-11-08,duration,15m,3260
+day,2026-11-08,duration,1d,1537
+day,2026-11-08,duration,1h,1079
+day,2026-11-08,duration,4h,249
+day,2026-11-08,duration,5m,8238
+day,2026-11-08,market,AAPL 1d,6
+day,2026-11-08,market,AMZN 1d,7
+day,2026-11-08,market,BNB 15m,215
+day,2026-11-08,market,BNB 1d,24
+day,2026-11-08,market,BNB 1h,78
+day,2026-11-08,market,BNB 4h,50
+day,2026-11-08,market,BNB 5m,347
+day,2026-11-08,market,BTC 15m,2931
+day,2026-11-08,market,BTC 1d,1231
+day,2026-11-08,market,BTC 1h,889
+day,2026-11-08,market,BTC 4h,201
+day,2026-11-08,market,BTC 5m,7718
+day,2026-11-08,market,DOGE 15m,214
+day,2026-11-08,market,DOGE 1d,15
+day,2026-11-08,market,DOGE 1h,61
+day,2026-11-08,market,DOGE 4h,27
+day,2026-11-08,market,DOGE 5m,411
+day,2026-11-08,market,ETH 15m,912
+day,2026-11-08,market,ETH 1d,494
+day,2026-11-08,market,ETH 1h,366
+day,2026-11-08,market,ETH 4h,93
+day,2026-11-08,market,ETH 5m,1543
+day,2026-11-08,market,EWY 1d,2
+day,2026-11-08,market,GOOGL 1d,9
+day,2026-11-08,market,Gold 1d,14
+day,2026-11-08,market,HYPE 15m,140
+day,2026-11-08,market,HYPE 1d,5
+day,2026-11-08,market,HYPE 1h,38
+day,2026-11-08,market,HYPE 4h,11
+day,2026-11-08,market,HYPE 5m,227
+day,2026-11-08,market,META 1d,5
+day,2026-11-08,market,MSFT 1d,12
+day,2026-11-08,market,MU 1d,2
+day,2026-11-08,market,NVDA 1d,24
+day,2026-11-08,market,S&P 500 1d,64
+day,2026-11-08,market,SOL 15m,480
+day,2026-11-08,market,SOL 1d,170
+day,2026-11-08,market,SOL 1h,185
+day,2026-11-08,market,SOL 4h,45
+day,2026-11-08,market,SOL 5m,1014
+day,2026-11-08,market,SPCX 1d,6
+day,2026-11-08,market,TSLA 1d,4
+day,2026-11-08,market,WTI Oil 1d,19
+day,2026-11-08,market,XRP 15m,406
+day,2026-11-08,market,XRP 1d,107
+day,2026-11-08,market,XRP 1h,119
+day,2026-11-08,market,XRP 4h,54
+day,2026-11-08,market,XRP 5m,681
+day,2026-11-08,market,ZEC 15m,35
+day,2026-11-08,market,ZEC 4h,3
+day,2026-11-08,market,ZEC 5m,36
+day,2026-11-08,total,All,11462
+day,2026-11-08,type,Range,233
+day,2026-11-08,type,Strike,1212
+day,2026-11-08,type,Up/Down,10530
+day,2026-11-09,asset,AAPL,35
+day,2026-11-09,asset,ABNB,13
+day,2026-11-09,asset,AMZN,55
+day,2026-11-09,asset,BNB,515
+day,2026-11-09,asset,BTC,11266
+day,2026-11-09,asset,COIN,17
+day,2026-11-09,asset,DAX,5
+day,2026-11-09,asset,DOGE,559
+day,2026-11-09,asset,DXY,2
+day,2026-11-09,asset,Dow,16
+day,2026-11-09,asset,ETH,2914
+day,2026-11-09,asset,EUR/USD,2
+day,2026-11-09,asset,EWY,17
+day,2026-11-09,asset,FTSE 100,6
+day,2026-11-09,asset,GBP/USD,2
+day,2026-11-09,asset,GOOGL,53
+day,2026-11-09,asset,Gold,48
+day,2026-11-09,asset,HOOD,12
+day,2026-11-09,asset,HYPE,330
+day,2026-11-09,asset,Hang Seng,2
+day,2026-11-09,asset,META,26
+day,2026-11-09,asset,MSFT,42
+day,2026-11-09,asset,MU,14
+day,2026-11-09,asset,NFLX,17
+day,2026-11-09,asset,NVDA,141
+day,2026-11-09,asset,NYSE Comp,4
+day,2026-11-09,asset,Nat Gas,4
+day,2026-11-09,asset,Nikkei,5
+day,2026-11-09,asset,OPEN,10
+day,2026-11-09,asset,PLTR,12
+day,2026-11-09,asset,RKLB,11
+day,2026-11-09,asset,Russell 2000,7
+day,2026-11-09,asset,S&P 500,309
+day,2026-11-09,asset,SOL,1567
+day,2026-11-09,asset,SPCX,15
+day,2026-11-09,asset,Silver,19
+day,2026-11-09,asset,TSLA,51
+day,2026-11-09,asset,USD/BRL,2
+day,2026-11-09,asset,USD/CHF,2
+day,2026-11-09,asset,USD/JPY,2
+day,2026-11-09,asset,USD/KRW,2
+day,2026-11-09,asset,USD/MXN,2
+day,2026-11-09,asset,USD/NOK,2
+day,2026-11-09,asset,USD/SEK,2
+day,2026-11-09,asset,USD/TRY,2
+day,2026-11-09,asset,USD/ZAR,2
+day,2026-11-09,asset,WTI Oil,98
+day,2026-11-09,asset,XRP,993
+day,2026-11-09,asset,ZEC,42
+day,2026-11-09,class,Commodities,132
+day,2026-11-09,class,Crypto,12611
+day,2026-11-09,class,Equities,431
+day,2026-11-09,class,FX & Rates,4
+day,2026-11-09,duration,15m,3167
+day,2026-11-09,duration,1d,2759
+day,2026-11-09,duration,1h,1143
+day,2026-11-09,duration,4h,261
+day,2026-11-09,duration,5m,8467
+day,2026-11-09,market,AAPL 1d,35
+day,2026-11-09,market,ABNB 1d,13
+day,2026-11-09,market,AMZN 1d,55
+day,2026-11-09,market,BNB 15m,199
+day,2026-11-09,market,BNB 1d,18
+day,2026-11-09,market,BNB 1h,82
+day,2026-11-09,market,BNB 4h,29
+day,2026-11-09,market,BNB 5m,353
+day,2026-11-09,market,BTC 15m,2753
+day,2026-11-09,market,BTC 1d,1915
+day,2026-11-09,market,BTC 1h,988
+day,2026-11-09,market,BTC 4h,220
+day,2026-11-09,market,BTC 5m,7932
+day,2026-11-09,market,COIN 1d,17
+day,2026-11-09,market,DAX 1d,5
+day,2026-11-09,market,DOGE 15m,205
+day,2026-11-09,market,DOGE 1d,12
+day,2026-11-09,market,DOGE 1h,87
+day,2026-11-09,market,DOGE 4h,35
+day,2026-11-09,market,DOGE 5m,395
+day,2026-11-09,market,DXY 1d,2
+day,2026-11-09,market,Dow 1d,16
+day,2026-11-09,market,ETH 15m,884
+day,2026-11-09,market,ETH 1d,751
+day,2026-11-09,market,ETH 1h,386
+day,2026-11-09,market,ETH 4h,95
+day,2026-11-09,market,ETH 5m,1501
+day,2026-11-09,market,EUR/USD 1d,2
+day,2026-11-09,market,EWY 1d,17
+day,2026-11-09,market,FTSE 100 1d,6
+day,2026-11-09,market,GBP/USD 1d,2
+day,2026-11-09,market,GOOGL 1d,53
+day,2026-11-09,market,Gold 1d,48
+day,2026-11-09,market,HOOD 1d,12
+day,2026-11-09,market,HYPE 15m,146
+day,2026-11-09,market,HYPE 1d,4
+day,2026-11-09,market,HYPE 1h,25
+day,2026-11-09,market,HYPE 4h,18
+day,2026-11-09,market,HYPE 5m,238
+day,2026-11-09,market,Hang Seng 1d,2
+day,2026-11-09,market,META 1d,26
+day,2026-11-09,market,MSFT 1d,42
+day,2026-11-09,market,MU 1d,14
+day,2026-11-09,market,NFLX 1d,17
+day,2026-11-09,market,NVDA 1d,141
+day,2026-11-09,market,NYSE Comp 1d,4
+day,2026-11-09,market,Nat Gas 1d,4
+day,2026-11-09,market,Nikkei 1d,5
+day,2026-11-09,market,OPEN 1d,10
+day,2026-11-09,market,PLTR 1d,12
+day,2026-11-09,market,RKLB 1d,11
+day,2026-11-09,market,Russell 2000 1d,7
+day,2026-11-09,market,S&P 500 1d,309
+day,2026-11-09,market,SOL 15m,511
+day,2026-11-09,market,SOL 1d,181
+day,2026-11-09,market,SOL 1h,228
+day,2026-11-09,market,SOL 4h,55
+day,2026-11-09,market,SOL 5m,993
+day,2026-11-09,market,SPCX 1d,15
+day,2026-11-09,market,Silver 1d,19
+day,2026-11-09,market,TSLA 1d,51
+day,2026-11-09,market,USD/BRL 1d,2
+day,2026-11-09,market,USD/CHF 1d,2
+day,2026-11-09,market,USD/JPY 1d,2
+day,2026-11-09,market,USD/KRW 1d,2
+day,2026-11-09,market,USD/MXN 1d,2
+day,2026-11-09,market,USD/NOK 1d,2
+day,2026-11-09,market,USD/SEK 1d,2
+day,2026-11-09,market,USD/TRY 1d,2
+day,2026-11-09,market,USD/ZAR 1d,2
+day,2026-11-09,market,WTI Oil 1d,98
+day,2026-11-09,market,XRP 15m,385
+day,2026-11-09,market,XRP 1d,114
+day,2026-11-09,market,XRP 1h,110
+day,2026-11-09,market,XRP 4h,53
+day,2026-11-09,market,XRP 5m,605
+day,2026-11-09,market,ZEC 15m,25
+day,2026-11-09,market,ZEC 4h,3
+day,2026-11-09,market,ZEC 5m,29
+day,2026-11-09,total,All,12833
+day,2026-11-09,type,Range,596
+day,2026-11-09,type,Strike,1958
+day,2026-11-09,type,Up/Down,10965
+day,2026-11-10,asset,AAPL,54
+day,2026-11-10,asset,ABNB,13
+day,2026-11-10,asset,AMZN,57
+day,2026-11-10,asset,BNB,546
+day,2026-11-10,asset,BTC,11292
+day,2026-11-10,asset,COIN,15
+day,2026-11-10,asset,DAX,4
+day,2026-11-10,asset,DOGE,571
+day,2026-11-10,asset,DXY,2
+day,2026-11-10,asset,Dow,13
+day,2026-11-10,asset,ETH,2847
+day,2026-11-10,asset,EUR/USD,2
+day,2026-11-10,asset,EWY,15
+day,2026-11-10,asset,FTSE 100,5
+day,2026-11-10,asset,GBP/USD,2
+day,2026-11-10,asset,GOOGL,54
+day,2026-11-10,asset,Gold,38
+day,2026-11-10,asset,HOOD,11
+day,2026-11-10,asset,HYPE,375
+day,2026-11-10,asset,Hang Seng,5
+day,2026-11-10,asset,META,59
+day,2026-11-10,asset,MSFT,59
+day,2026-11-10,asset,MU,38
+day,2026-11-10,asset,NFLX,16
+day,2026-11-10,asset,NVDA,120
+day,2026-11-10,asset,NYSE Comp,4
+day,2026-11-10,asset,Nat Gas,7
+day,2026-11-10,asset,Nikkei,3
+day,2026-11-10,asset,OPEN,10
+day,2026-11-10,asset,PLTR,26
+day,2026-11-10,asset,RKLB,26
+day,2026-11-10,asset,Russell 2000,25
+day,2026-11-10,asset,S&P 500,283
+day,2026-11-10,asset,SOL,1648
+day,2026-11-10,asset,SPCX,14
+day,2026-11-10,asset,Silver,30
+day,2026-11-10,asset,TSLA,42
+day,2026-11-10,asset,USD/BRL,2
+day,2026-11-10,asset,USD/CHF,2
+day,2026-11-10,asset,USD/JPY,2
+day,2026-11-10,asset,USD/KRW,2
+day,2026-11-10,asset,USD/MXN,2
+day,2026-11-10,asset,USD/NOK,2
+day,2026-11-10,asset,USD/SEK,2
+day,2026-11-10,asset,USD/TRY,2
+day,2026-11-10,asset,USD/ZAR,2
+day,2026-11-10,asset,WTI Oil,91
+day,2026-11-10,asset,XRP,1103
+day,2026-11-10,asset,ZEC,46
+day,2026-11-10,class,Commodities,117
+day,2026-11-10,class,Crypto,12322
+day,2026-11-10,class,Equities,393
+day,2026-11-10,class,FX & Rates,3
+day,2026-11-10,duration,15m,3219
+day,2026-11-10,duration,1d,2195
+day,2026-11-10,duration,1h,1194
+day,2026-11-10,duration,4h,276
+day,2026-11-10,duration,5m,8567
+day,2026-11-10,market,AAPL 1d,54
+day,2026-11-10,market,ABNB 1d,13
+day,2026-11-10,market,AMZN 1d,57
+day,2026-11-10,market,BNB 15m,222
+day,2026-11-10,market,BNB 1d,20
+day,2026-11-10,market,BNB 1h,116
+day,2026-11-10,market,BNB 4h,42
+day,2026-11-10,market,BNB 5m,360
+day,2026-11-10,market,BTC 15m,2790
+day,2026-11-10,market,BTC 1d,1595
+day,2026-11-10,market,BTC 1h,987
+day,2026-11-10,market,BTC 4h,235
+day,2026-11-10,market,BTC 5m,7970
+day,2026-11-10,market,COIN 1d,15
+day,2026-11-10,market,DAX 1d,4
+day,2026-11-10,market,DOGE 15m,232
+day,2026-11-10,market,DOGE 1d,13
+day,2026-11-10,market,DOGE 1h,93
+day,2026-11-10,market,DOGE 4h,33
+day,2026-11-10,market,DOGE 5m,384
+day,2026-11-10,market,DXY 1d,2
+day,2026-11-10,market,Dow 1d,13
+day,2026-11-10,market,ETH 15m,939
+day,2026-11-10,market,ETH 1d,547
+day,2026-11-10,market,ETH 1h,461
+day,2026-11-10,market,ETH 4h,108
+day,2026-11-10,market,ETH 5m,1556
+day,2026-11-10,market,EUR/USD 1d,2
+day,2026-11-10,market,EWY 1d,15
+day,2026-11-10,market,FTSE 100 1d,5
+day,2026-11-10,market,GBP/USD 1d,2
+day,2026-11-10,market,GOOGL 1d,54
+day,2026-11-10,market,Gold 1d,38
+day,2026-11-10,market,HOOD 1d,11
+day,2026-11-10,market,HYPE 15m,173
+day,2026-11-10,market,HYPE 1d,6
+day,2026-11-10,market,HYPE 1h,69
+day,2026-11-10,market,HYPE 4h,12
+day,2026-11-10,market,HYPE 5m,261
+day,2026-11-10,market,Hang Seng 1d,5
+day,2026-11-10,market,META 1d,59
+day,2026-11-10,market,MSFT 1d,59
+day,2026-11-10,market,MU 1d,38
+day,2026-11-10,market,NFLX 1d,16
+day,2026-11-10,market,NVDA 1d,120
+day,2026-11-10,market,NYSE Comp 1d,4
+day,2026-11-10,market,Nat Gas 1d,7
+day,2026-11-10,market,Nikkei 1d,3
+day,2026-11-10,market,OPEN 1d,10
+day,2026-11-10,market,PLTR 1d,26
+day,2026-11-10,market,RKLB 1d,26
+day,2026-11-10,market,Russell 2000 1d,25
+day,2026-11-10,market,S&P 500 1d,283
+day,2026-11-10,market,SOL 15m,552
+day,2026-11-10,market,SOL 1d,200
+day,2026-11-10,market,SOL 1h,222
+day,2026-11-10,market,SOL 4h,54
+day,2026-11-10,market,SOL 5m,1014
+day,2026-11-10,market,SPCX 1d,14
+day,2026-11-10,market,Silver 1d,30
+day,2026-11-10,market,TSLA 1d,42
+day,2026-11-10,market,USD/BRL 1d,2
+day,2026-11-10,market,USD/CHF 1d,2
+day,2026-11-10,market,USD/JPY 1d,2
+day,2026-11-10,market,USD/KRW 1d,2
+day,2026-11-10,market,USD/MXN 1d,2
+day,2026-11-10,market,USD/NOK 1d,2
+day,2026-11-10,market,USD/SEK 1d,2
+day,2026-11-10,market,USD/TRY 1d,2
+day,2026-11-10,market,USD/ZAR 1d,2
+day,2026-11-10,market,WTI Oil 1d,91
+day,2026-11-10,market,XRP 15m,393
+day,2026-11-10,market,XRP 1d,149
+day,2026-11-10,market,XRP 1h,171
+day,2026-11-10,market,XRP 4h,76
+day,2026-11-10,market,XRP 5m,631
+day,2026-11-10,market,ZEC 15m,27
+day,2026-11-10,market,ZEC 4h,3
+day,2026-11-10,market,ZEC 5m,21
+day,2026-11-10,total,All,12625
+day,2026-11-10,type,Range,291
+day,2026-11-10,type,Strike,1732
+day,2026-11-10,type,Up/Down,11149
+day,2026-11-11,asset,AAPL,53
+day,2026-11-11,asset,ABNB,8
+day,2026-11-11,asset,AMZN,51
+day,2026-11-11,asset,BNB,517
+day,2026-11-11,asset,BTC,11758
+day,2026-11-11,asset,COIN,10
+day,2026-11-11,asset,DAX,5
+day,2026-11-11,asset,DOGE,583
+day,2026-11-11,asset,DXY,2
+day,2026-11-11,asset,Dow,10
+day,2026-11-11,asset,ETH,2995
+day,2026-11-11,asset,EUR/USD,2
+day,2026-11-11,asset,EWY,4
+day,2026-11-11,asset,FTSE 100,5
+day,2026-11-11,asset,GBP/USD,2
+day,2026-11-11,asset,GOOGL,78
+day,2026-11-11,asset,Gold,49
+day,2026-11-11,asset,HOOD,17
+day,2026-11-11,asset,HYPE,348
+day,2026-11-11,asset,Hang Seng,2
+day,2026-11-11,asset,META,69
+day,2026-11-11,asset,MSFT,74
+day,2026-11-11,asset,MU,28
+day,2026-11-11,asset,NFLX,26
+day,2026-11-11,asset,NVDA,152
+day,2026-11-11,asset,NYSE Comp,4
+day,2026-11-11,asset,Nat Gas,5
+day,2026-11-11,asset,Nikkei,5
+day,2026-11-11,asset,OPEN,12
+day,2026-11-11,asset,PLTR,39
+day,2026-11-11,asset,RKLB,17
+day,2026-11-11,asset,Russell 2000,15
+day,2026-11-11,asset,S&P 500,334
+day,2026-11-11,asset,SOL,1578
+day,2026-11-11,asset,SPCX,28
+day,2026-11-11,asset,Silver,24
+day,2026-11-11,asset,TSLA,73
+day,2026-11-11,asset,USD/BRL,2
+day,2026-11-11,asset,USD/CHF,2
+day,2026-11-11,asset,USD/JPY,2
+day,2026-11-11,asset,USD/KRW,2
+day,2026-11-11,asset,USD/MXN,2
+day,2026-11-11,asset,USD/NOK,2
+day,2026-11-11,asset,USD/SEK,2
+day,2026-11-11,asset,USD/ZAR,2
+day,2026-11-11,asset,WTI Oil,104
+day,2026-11-11,asset,XRP,1069
+day,2026-11-11,asset,ZEC,39
+day,2026-11-11,class,Commodities,141
+day,2026-11-11,class,Crypto,13252
+day,2026-11-11,class,Equities,488
+day,2026-11-11,class,FX & Rates,4
+day,2026-11-11,duration,15m,3368
+day,2026-11-11,duration,1d,2876
+day,2026-11-11,duration,1h,1194
+day,2026-11-11,duration,4h,265
+day,2026-11-11,duration,5m,8724
+day,2026-11-11,market,AAPL 1d,53
+day,2026-11-11,market,ABNB 1d,8
+day,2026-11-11,market,AMZN 1d,51
+day,2026-11-11,market,BNB 15m,196
+day,2026-11-11,market,BNB 1d,12
+day,2026-11-11,market,BNB 1h,81
+day,2026-11-11,market,BNB 4h,41
+day,2026-11-11,market,BNB 5m,344
+day,2026-11-11,market,BTC 15m,2982
+day,2026-11-11,market,BTC 1d,2007
+day,2026-11-11,market,BTC 1h,1006
+day,2026-11-11,market,BTC 4h,219
+day,2026-11-11,market,BTC 5m,8129
+day,2026-11-11,market,COIN 1d,10
+day,2026-11-11,market,DAX 1d,5
+day,2026-11-11,market,DOGE 15m,239
+day,2026-11-11,market,DOGE 1d,18
+day,2026-11-11,market,DOGE 1h,85
+day,2026-11-11,market,DOGE 4h,30
+day,2026-11-11,market,DOGE 5m,393
+day,2026-11-11,market,DXY 1d,2
+day,2026-11-11,market,Dow 1d,10
+day,2026-11-11,market,ETH 15m,948
+day,2026-11-11,market,ETH 1d,730
+day,2026-11-11,market,ETH 1h,464
+day,2026-11-11,market,ETH 4h,93
+day,2026-11-11,market,ETH 5m,1537
+day,2026-11-11,market,EUR/USD 1d,2
+day,2026-11-11,market,EWY 1d,4
+day,2026-11-11,market,FTSE 100 1d,5
+day,2026-11-11,market,GBP/USD 1d,2
+day,2026-11-11,market,GOOGL 1d,78
+day,2026-11-11,market,Gold 1d,49
+day,2026-11-11,market,HOOD 1d,17
+day,2026-11-11,market,HYPE 15m,152
+day,2026-11-11,market,HYPE 1d,2
+day,2026-11-11,market,HYPE 1h,31
+day,2026-11-11,market,HYPE 4h,13
+day,2026-11-11,market,HYPE 5m,267
+day,2026-11-11,market,Hang Seng 1d,2
+day,2026-11-11,market,META 1d,69
+day,2026-11-11,market,MSFT 1d,74
+day,2026-11-11,market,MU 1d,28
+day,2026-11-11,market,NFLX 1d,26
+day,2026-11-11,market,NVDA 1d,152
+day,2026-11-11,market,NYSE Comp 1d,4
+day,2026-11-11,market,Nat Gas 1d,5
+day,2026-11-11,market,Nikkei 1d,5
+day,2026-11-11,market,OPEN 1d,12
+day,2026-11-11,market,PLTR 1d,39
+day,2026-11-11,market,RKLB 1d,17
+day,2026-11-11,market,Russell 2000 1d,15
+day,2026-11-11,market,S&P 500 1d,334
+day,2026-11-11,market,SOL 15m,484
+day,2026-11-11,market,SOL 1d,181
+day,2026-11-11,market,SOL 1h,222
+day,2026-11-11,market,SOL 4h,59
+day,2026-11-11,market,SOL 5m,1018
+day,2026-11-11,market,SPCX 1d,28
+day,2026-11-11,market,Silver 1d,24
+day,2026-11-11,market,TSLA 1d,73
+day,2026-11-11,market,USD/BRL 1d,2
+day,2026-11-11,market,USD/CHF 1d,2
+day,2026-11-11,market,USD/JPY 1d,2
+day,2026-11-11,market,USD/KRW 1d,2
+day,2026-11-11,market,USD/MXN 1d,2
+day,2026-11-11,market,USD/NOK 1d,2
+day,2026-11-11,market,USD/SEK 1d,2
+day,2026-11-11,market,USD/ZAR 1d,2
+day,2026-11-11,market,WTI Oil 1d,104
+day,2026-11-11,market,XRP 15m,385
+day,2026-11-11,market,XRP 1d,128
+day,2026-11-11,market,XRP 1h,169
+day,2026-11-11,market,XRP 4h,54
+day,2026-11-11,market,XRP 5m,642
+day,2026-11-11,market,ZEC 15m,24
+day,2026-11-11,market,ZEC 4h,10
+day,2026-11-11,market,ZEC 5m,20
+day,2026-11-11,total,All,13534
+day,2026-11-11,type,Range,538
+day,2026-11-11,type,Strike,2155
+day,2026-11-11,type,Up/Down,11330
+day,2026-11-12,asset,AAPL,73
+day,2026-11-12,asset,ABNB,6
+day,2026-11-12,asset,AMZN,59
+day,2026-11-12,asset,BNB,565
+day,2026-11-12,asset,BTC,11378
+day,2026-11-12,asset,COIN,30
+day,2026-11-12,asset,DAX,5
+day,2026-11-12,asset,DOGE,576
+day,2026-11-12,asset,DXY,4
+day,2026-11-12,asset,Dow,15
+day,2026-11-12,asset,ETH,2839
+day,2026-11-12,asset,EUR/USD,7
+day,2026-11-12,asset,EWY,17
+day,2026-11-12,asset,FTSE 100,4
+day,2026-11-12,asset,GBP/USD,2
+day,2026-11-12,asset,GOOGL,47
+day,2026-11-12,asset,Gold,28
+day,2026-11-12,asset,HOOD,26
+day,2026-11-12,asset,HYPE,353
+day,2026-11-12,asset,Hang Seng,5
+day,2026-11-12,asset,META,38
+day,2026-11-12,asset,MSFT,71
+day,2026-11-12,asset,MU,32
+day,2026-11-12,asset,NFLX,23
+day,2026-11-12,asset,NVDA,221
+day,2026-11-12,asset,NYSE Comp,4
+day,2026-11-12,asset,Nat Gas,5
+day,2026-11-12,asset,Nikkei,2
+day,2026-11-12,asset,OPEN,4
+day,2026-11-12,asset,PLTR,18
+day,2026-11-12,asset,RKLB,12
+day,2026-11-12,asset,Russell 2000,13
+day,2026-11-12,asset,S&P 500,333
+day,2026-11-12,asset,SOL,1580
+day,2026-11-12,asset,SPCX,22
+day,2026-11-12,asset,Silver,22
+day,2026-11-12,asset,TSLA,66
+day,2026-11-12,asset,USD/BRL,2
+day,2026-11-12,asset,USD/CHF,2
+day,2026-11-12,asset,USD/MXN,3
+day,2026-11-12,asset,USD/NOK,2
+day,2026-11-12,asset,USD/SEK,2
+day,2026-11-12,asset,USD/TRY,2
+day,2026-11-12,asset,USD/ZAR,2
+day,2026-11-12,asset,WTI Oil,107
+day,2026-11-12,asset,XRP,1063
+day,2026-11-12,asset,ZEC,33
+day,2026-11-12,class,Commodities,126
+day,2026-11-12,class,Crypto,12858
+day,2026-11-12,class,Equities,533
+day,2026-11-12,class,FX & Rates,13
+day,2026-11-12,duration,15m,3216
+day,2026-11-12,duration,1d,2751
+day,2026-11-12,duration,1h,1223
+day,2026-11-12,duration,4h,293
+day,2026-11-12,duration,5m,8773
+day,2026-11-12,market,AAPL 1d,73
+day,2026-11-12,market,ABNB 1d,6
+day,2026-11-12,market,AMZN 1d,59
+day,2026-11-12,market,BNB 15m,243
+day,2026-11-12,market,BNB 1d,21
+day,2026-11-12,market,BNB 1h,85
+day,2026-11-12,market,BNB 4h,48
+day,2026-11-12,market,BNB 5m,346
+day,2026-11-12,market,BTC 15m,2830
+day,2026-11-12,market,BTC 1d,1867
+day,2026-11-12,market,BTC 1h,1034
+day,2026-11-12,market,BTC 4h,247
+day,2026-11-12,market,BTC 5m,8245
+day,2026-11-12,market,COIN 1d,30
+day,2026-11-12,market,DAX 1d,5
+day,2026-11-12,market,DOGE 15m,232
+day,2026-11-12,market,DOGE 1d,17
+day,2026-11-12,market,DOGE 1h,62
+day,2026-11-12,market,DOGE 4h,30
+day,2026-11-12,market,DOGE 5m,414
+day,2026-11-12,market,DXY 1d,4
+day,2026-11-12,market,Dow 1d,15
+day,2026-11-12,market,ETH 15m,872
+day,2026-11-12,market,ETH 1d,740
+day,2026-11-12,market,ETH 1h,454
+day,2026-11-12,market,ETH 4h,102
+day,2026-11-12,market,ETH 5m,1444
+day,2026-11-12,market,EUR/USD 1d,7
+day,2026-11-12,market,EWY 1d,17
+day,2026-11-12,market,FTSE 100 1d,4
+day,2026-11-12,market,GBP/USD 1d,2
+day,2026-11-12,market,GOOGL 1d,47
+day,2026-11-12,market,Gold 1d,28
+day,2026-11-12,market,HOOD 1d,26
+day,2026-11-12,market,HYPE 15m,178
+day,2026-11-12,market,HYPE 1d,4
+day,2026-11-12,market,HYPE 1h,44
+day,2026-11-12,market,HYPE 4h,20
+day,2026-11-12,market,HYPE 5m,242
+day,2026-11-12,market,Hang Seng 1d,5
+day,2026-11-12,market,META 1d,38
+day,2026-11-12,market,MSFT 1d,71
+day,2026-11-12,market,MU 1d,32
+day,2026-11-12,market,NFLX 1d,23
+day,2026-11-12,market,NVDA 1d,221
+day,2026-11-12,market,NYSE Comp 1d,4
+day,2026-11-12,market,Nat Gas 1d,5
+day,2026-11-12,market,Nikkei 1d,2
+day,2026-11-12,market,OPEN 1d,4
+day,2026-11-12,market,PLTR 1d,18
+day,2026-11-12,market,RKLB 1d,12
+day,2026-11-12,market,Russell 2000 1d,13
+day,2026-11-12,market,S&P 500 1d,333
+day,2026-11-12,market,SOL 15m,494
+day,2026-11-12,market,SOL 1d,179
+day,2026-11-12,market,SOL 1h,229
+day,2026-11-12,market,SOL 4h,66
+day,2026-11-12,market,SOL 5m,979
+day,2026-11-12,market,SPCX 1d,22
+day,2026-11-12,market,Silver 1d,22
+day,2026-11-12,market,TSLA 1d,66
+day,2026-11-12,market,USD/BRL 1d,2
+day,2026-11-12,market,USD/CHF 1d,2
+day,2026-11-12,market,USD/MXN 1d,3
+day,2026-11-12,market,USD/NOK 1d,2
+day,2026-11-12,market,USD/SEK 1d,2
+day,2026-11-12,market,USD/TRY 1d,2
+day,2026-11-12,market,USD/ZAR 1d,2
+day,2026-11-12,market,WTI Oil 1d,107
+day,2026-11-12,market,XRP 15m,446
+day,2026-11-12,market,XRP 1d,113
+day,2026-11-12,market,XRP 1h,150
+day,2026-11-12,market,XRP 4h,52
+day,2026-11-12,market,XRP 5m,620
+day,2026-11-12,market,ZEC 15m,22
+day,2026-11-12,market,ZEC 4h,2
+day,2026-11-12,market,ZEC 5m,20
+day,2026-11-12,total,All,13151
+day,2026-11-12,type,Range,475
+day,2026-11-12,type,Strike,2099
+day,2026-11-12,type,Up/Down,11240
+day,2026-11-13,asset,AAPL,57
+day,2026-11-13,asset,ABNB,17
+day,2026-11-13,asset,AMZN,46
+day,2026-11-13,asset,BNB,546
+day,2026-11-13,asset,BTC,10962
+day,2026-11-13,asset,COIN,23
+day,2026-11-13,asset,DAX,2
+day,2026-11-13,asset,DOGE,565
+day,2026-11-13,asset,DXY,5
+day,2026-11-13,asset,Dow,8
+day,2026-11-13,asset,ETH,2715
+day,2026-11-13,asset,EUR/USD,4
+day,2026-11-13,asset,EWY,12
+day,2026-11-13,asset,FTSE 100,2
+day,2026-11-13,asset,GBP/USD,8
+day,2026-11-13,asset,GOOGL,46
+day,2026-11-13,asset,Gold,46
+day,2026-11-13,asset,HOOD,20
+day,2026-11-13,asset,HYPE,342
+day,2026-11-13,asset,Hang Seng,2
+day,2026-11-13,asset,META,45
+day,2026-11-13,asset,MSFT,70
+day,2026-11-13,asset,MU,29
+day,2026-11-13,asset,NFLX,30
+day,2026-11-13,asset,NVDA,161
+day,2026-11-13,asset,NYSE Comp,2
+day,2026-11-13,asset,Nat Gas,7
+day,2026-11-13,asset,Nikkei,2
+day,2026-11-13,asset,OPEN,8
+day,2026-11-13,asset,PLTR,17
+day,2026-11-13,asset,RKLB,18
+day,2026-11-13,asset,Russell 2000,16
+day,2026-11-13,asset,S&P 500,398
+day,2026-11-13,asset,SOL,1558
+day,2026-11-13,asset,SPCX,18
+day,2026-11-13,asset,Silver,16
+day,2026-11-13,asset,TSLA,64
+day,2026-11-13,asset,USD/BRL,2
+day,2026-11-13,asset,USD/CHF,2
+day,2026-11-13,asset,USD/JPY,2
+day,2026-11-13,asset,USD/KRW,2
+day,2026-11-13,asset,USD/MXN,2
+day,2026-11-13,asset,USD/NOK,2
+day,2026-11-13,asset,USD/SEK,2
+day,2026-11-13,asset,USD/TRY,2
+day,2026-11-13,asset,USD/ZAR,2
+day,2026-11-13,asset,WTI Oil,16
+day,2026-11-13,asset,XRP,1093
+day,2026-11-13,asset,ZEC,34
+day,2026-11-13,class,Commodities,62
+day,2026-11-13,class,Crypto,12149
+day,2026-11-13,class,Equities,550
+day,2026-11-13,class,FX & Rates,16
+day,2026-11-13,duration,15m,2987
+day,2026-11-13,duration,1d,2347
+day,2026-11-13,duration,1h,1189
+day,2026-11-13,duration,4h,291
+day,2026-11-13,duration,5m,8732
+day,2026-11-13,market,AAPL 1d,57
+day,2026-11-13,market,ABNB 1d,17
+day,2026-11-13,market,AMZN 1d,46
+day,2026-11-13,market,BNB 15m,214
+day,2026-11-13,market,BNB 1d,18
+day,2026-11-13,market,BNB 1h,105
+day,2026-11-13,market,BNB 4h,49
+day,2026-11-13,market,BNB 5m,341
+day,2026-11-13,market,BTC 15m,2650
+day,2026-11-13,market,BTC 1d,1550
+day,2026-11-13,market,BTC 1h,992
+day,2026-11-13,market,BTC 4h,256
+day,2026-11-13,market,BTC 5m,8064
+day,2026-11-13,market,COIN 1d,23
+day,2026-11-13,market,DAX 1d,2
+day,2026-11-13,market,DOGE 15m,243
+day,2026-11-13,market,DOGE 1d,12
+day,2026-11-13,market,DOGE 1h,82
+day,2026-11-13,market,DOGE 4h,30
+day,2026-11-13,market,DOGE 5m,387
+day,2026-11-13,market,DXY 1d,5
+day,2026-11-13,market,Dow 1d,8
+day,2026-11-13,market,ETH 15m,826
+day,2026-11-13,market,ETH 1d,667
+day,2026-11-13,market,ETH 1h,418
+day,2026-11-13,market,ETH 4h,102
+day,2026-11-13,market,ETH 5m,1406
+day,2026-11-13,market,EUR/USD 1d,4
+day,2026-11-13,market,EWY 1d,12
+day,2026-11-13,market,FTSE 100 1d,2
+day,2026-11-13,market,GBP/USD 1d,8
+day,2026-11-13,market,GOOGL 1d,46
+day,2026-11-13,market,Gold 1d,46
+day,2026-11-13,market,HOOD 1d,20
+day,2026-11-13,market,HYPE 15m,170
+day,2026-11-13,market,HYPE 1d,2
+day,2026-11-13,market,HYPE 1h,38
+day,2026-11-13,market,HYPE 4h,16
+day,2026-11-13,market,HYPE 5m,245
+day,2026-11-13,market,Hang Seng 1d,2
+day,2026-11-13,market,META 1d,45
+day,2026-11-13,market,MSFT 1d,70
+day,2026-11-13,market,MU 1d,29
+day,2026-11-13,market,NFLX 1d,30
+day,2026-11-13,market,NVDA 1d,161
+day,2026-11-13,market,NYSE Comp 1d,2
+day,2026-11-13,market,Nat Gas 1d,7
+day,2026-11-13,market,Nikkei 1d,2
+day,2026-11-13,market,OPEN 1d,8
+day,2026-11-13,market,PLTR 1d,17
+day,2026-11-13,market,RKLB 1d,18
+day,2026-11-13,market,Russell 2000 1d,16
+day,2026-11-13,market,S&P 500 1d,398
+day,2026-11-13,market,SOL 15m,539
+day,2026-11-13,market,SOL 1d,229
+day,2026-11-13,market,SOL 1h,186
+day,2026-11-13,market,SOL 4h,70
+day,2026-11-13,market,SOL 5m,958
+day,2026-11-13,market,SPCX 1d,18
+day,2026-11-13,market,Silver 1d,16
+day,2026-11-13,market,TSLA 1d,64
+day,2026-11-13,market,USD/BRL 1d,2
+day,2026-11-13,market,USD/CHF 1d,2
+day,2026-11-13,market,USD/JPY 1d,2
+day,2026-11-13,market,USD/KRW 1d,2
+day,2026-11-13,market,USD/MXN 1d,2
+day,2026-11-13,market,USD/NOK 1d,2
+day,2026-11-13,market,USD/SEK 1d,2
+day,2026-11-13,market,USD/TRY 1d,2
+day,2026-11-13,market,USD/ZAR 1d,2
+day,2026-11-13,market,WTI Oil 1d,16
+day,2026-11-13,market,XRP 15m,459
+day,2026-11-13,market,XRP 1d,135
+day,2026-11-13,market,XRP 1h,176
+day,2026-11-13,market,XRP 4h,71
+day,2026-11-13,market,XRP 5m,617
+day,2026-11-13,market,ZEC 15m,22
+day,2026-11-13,market,ZEC 4h,2
+day,2026-11-13,market,ZEC 5m,19
+day,2026-11-13,total,All,12439
+day,2026-11-13,type,Range,334
+day,2026-11-13,type,Strike,1775
+day,2026-11-13,type,Up/Down,10966
+day,2026-11-14,asset,AAPL,2
+day,2026-11-14,asset,BNB,548
+day,2026-11-14,asset,BTC,10942
+day,2026-11-14,asset,DOGE,572
+day,2026-11-14,asset,ETH,2624
+day,2026-11-14,asset,GOOGL,7
+day,2026-11-14,asset,Gold,10
+day,2026-11-14,asset,HYPE,359
+day,2026-11-14,asset,META,2
+day,2026-11-14,asset,MU,2
+day,2026-11-14,asset,NVDA,21
+day,2026-11-14,asset,PLTR,3
+day,2026-11-14,asset,S&P 500,39
+day,2026-11-14,asset,SOL,1558
+day,2026-11-14,asset,Silver,5
+day,2026-11-14,asset,XRP,1008
+day,2026-11-14,asset,ZEC,28
+day,2026-11-14,class,Commodities,13
+day,2026-11-14,class,Crypto,11874
+day,2026-11-14,class,Equities,59
+day,2026-11-14,duration,15m,3247
+day,2026-11-14,duration,1d,1617
+day,2026-11-14,duration,1h,1136
+day,2026-11-14,duration,4h,312
+day,2026-11-14,duration,5m,8629
+day,2026-11-14,market,AAPL 1d,2
+day,2026-11-14,market,BNB 15m,212
+day,2026-11-14,market,BNB 1d,22
+day,2026-11-14,market,BNB 1h,103
+day,2026-11-14,market,BNB 4h,47
+day,2026-11-14,market,BNB 5m,328
+day,2026-11-14,market,BTC 15m,2909
+day,2026-11-14,market,BTC 1d,1372
+day,2026-11-14,market,BTC 1h,995
+day,2026-11-14,market,BTC 4h,253
+day,2026-11-14,market,BTC 5m,7979
+day,2026-11-14,market,DOGE 15m,215
+day,2026-11-14,market,DOGE 1d,10
+day,2026-11-14,market,DOGE 1h,87
+day,2026-11-14,market,DOGE 4h,34
+day,2026-11-14,market,DOGE 5m,396
+day,2026-11-14,market,ETH 15m,883
+day,2026-11-14,market,ETH 1d,559
+day,2026-11-14,market,ETH 1h,404
+day,2026-11-14,market,ETH 4h,120
+day,2026-11-14,market,ETH 5m,1392
+day,2026-11-14,market,GOOGL 1d,7
+day,2026-11-14,market,Gold 1d,10
+day,2026-11-14,market,HYPE 15m,183
+day,2026-11-14,market,HYPE 1d,2
+day,2026-11-14,market,HYPE 1h,41
+day,2026-11-14,market,HYPE 4h,20
+day,2026-11-14,market,HYPE 5m,250
+day,2026-11-14,market,META 1d,2
+day,2026-11-14,market,MU 1d,2
+day,2026-11-14,market,NVDA 1d,21
+day,2026-11-14,market,PLTR 1d,3
+day,2026-11-14,market,S&P 500 1d,39
+day,2026-11-14,market,SOL 15m,563
+day,2026-11-14,market,SOL 1d,215
+day,2026-11-14,market,SOL 1h,197
+day,2026-11-14,market,SOL 4h,61
+day,2026-11-14,market,SOL 5m,995
+day,2026-11-14,market,Silver 1d,5
+day,2026-11-14,market,XRP 15m,426
+day,2026-11-14,market,XRP 1d,123
+day,2026-11-14,market,XRP 1h,147
+day,2026-11-14,market,XRP 4h,56
+day,2026-11-14,market,XRP 5m,592
+day,2026-11-14,market,ZEC 15m,16
+day,2026-11-14,market,ZEC 4h,2
+day,2026-11-14,market,ZEC 5m,17
+day,2026-11-14,total,All,11905
+day,2026-11-14,type,Range,335
+day,2026-11-14,type,Strike,1324
+day,2026-11-14,type,Up/Down,10903
+day,2026-11-15,asset,AAPL,4
+day,2026-11-15,asset,AMZN,3
+day,2026-11-15,asset,BNB,543
+day,2026-11-15,asset,BTC,10566
+day,2026-11-15,asset,DOGE,556
+day,2026-11-15,asset,DXY,2
+day,2026-11-15,asset,ETH,2682
+day,2026-11-15,asset,EWY,3
+day,2026-11-15,asset,GOOGL,8
+day,2026-11-15,asset,Gold,17
+day,2026-11-15,asset,HYPE,346
+day,2026-11-15,asset,META,2
+day,2026-11-15,asset,NVDA,31
+day,2026-11-15,asset,PLTR,2
+day,2026-11-15,asset,S&P 500,45
+day,2026-11-15,asset,SOL,1562
+day,2026-11-15,asset,Silver,4
+day,2026-11-15,asset,XRP,1068
+day,2026-11-15,asset,ZEC,34
+day,2026-11-15,class,Commodities,19
+day,2026-11-15,class,Crypto,11560
+day,2026-11-15,class,Equities,73
+day,2026-11-15,class,FX & Rates,2
+day,2026-11-15,duration,15m,3114
+day,2026-11-15,duration,1d,1657
+day,2026-11-15,duration,1h,1147
+day,2026-11-15,duration,4h,291
+day,2026-11-15,duration,5m,8571
+day,2026-11-15,market,AAPL 1d,4
+day,2026-11-15,market,AMZN 1d,3
+day,2026-11-15,market,BNB 15m,215
+day,2026-11-15,market,BNB 1d,39
+day,2026-11-15,market,BNB 1h,100
+day,2026-11-15,market,BNB 4h,40
+day,2026-11-15,market,BNB 5m,336
+day,2026-11-15,market,BTC 15m,2779
+day,2026-11-15,market,BTC 1d,1337
+day,2026-11-15,market,BTC 1h,992
+day,2026-11-15,market,BTC 4h,249
+day,2026-11-15,market,BTC 5m,7977
+day,2026-11-15,market,DOGE 15m,223
+day,2026-11-15,market,DOGE 1d,18
+day,2026-11-15,market,DOGE 1h,73
+day,2026-11-15,market,DOGE 4h,30
+day,2026-11-15,market,DOGE 5m,371
+day,2026-11-15,market,DXY 1d,2
+day,2026-11-15,market,ETH 15m,929
+day,2026-11-15,market,ETH 1d,561
+day,2026-11-15,market,ETH 1h,422
+day,2026-11-15,market,ETH 4h,117
+day,2026-11-15,market,ETH 5m,1493
+day,2026-11-15,market,EWY 1d,3
+day,2026-11-15,market,GOOGL 1d,8
+day,2026-11-15,market,Gold 1d,17
+day,2026-11-15,market,HYPE 15m,168
+day,2026-11-15,market,HYPE 1d,2
+day,2026-11-15,market,HYPE 1h,46
+day,2026-11-15,market,HYPE 4h,16
+day,2026-11-15,market,HYPE 5m,238
+day,2026-11-15,market,META 1d,2
+day,2026-11-15,market,NVDA 1d,31
+day,2026-11-15,market,PLTR 1d,2
+day,2026-11-15,market,S&P 500 1d,45
+day,2026-11-15,market,SOL 15m,524
+day,2026-11-15,market,SOL 1d,209
+day,2026-11-15,market,SOL 1h,212
+day,2026-11-15,market,SOL 4h,70
+day,2026-11-15,market,SOL 5m,980
+day,2026-11-15,market,Silver 1d,4
+day,2026-11-15,market,XRP 15m,441
+day,2026-11-15,market,XRP 1d,128
+day,2026-11-15,market,XRP 1h,165
+day,2026-11-15,market,XRP 4h,56
+day,2026-11-15,market,XRP 5m,607
+day,2026-11-15,market,ZEC 15m,21
+day,2026-11-15,market,ZEC 5m,23
+day,2026-11-15,total,All,11626
+day,2026-11-15,type,Range,276
+day,2026-11-15,type,Strike,1355
+day,2026-11-15,type,Up/Down,10601
+day,2026-11-16,asset,AAPL,49
+day,2026-11-16,asset,ABNB,7
+day,2026-11-16,asset,AMZN,49
+day,2026-11-16,asset,BNB,527
+day,2026-11-16,asset,BTC,11059
+day,2026-11-16,asset,COIN,8
+day,2026-11-16,asset,DAX,5
+day,2026-11-16,asset,DOGE,567
+day,2026-11-16,asset,DXY,4
+day,2026-11-16,asset,Dow,16
+day,2026-11-16,asset,ETH,2586
+day,2026-11-16,asset,EUR/USD,2
+day,2026-11-16,asset,EWY,11
+day,2026-11-16,asset,FTSE 100,4
+day,2026-11-16,asset,GBP/USD,2
+day,2026-11-16,asset,GOOGL,34
+day,2026-11-16,asset,Gold,48
+day,2026-11-16,asset,HOOD,14
+day,2026-11-16,asset,HYPE,367
+day,2026-11-16,asset,Hang Seng,2
+day,2026-11-16,asset,META,48
+day,2026-11-16,asset,MSFT,69
+day,2026-11-16,asset,MU,21
+day,2026-11-16,asset,NFLX,27
+day,2026-11-16,asset,NVDA,123
+day,2026-11-16,asset,NYSE Comp,4
+day,2026-11-16,asset,Nat Gas,2
+day,2026-11-16,asset,Nikkei,2
+day,2026-11-16,asset,OPEN,15
+day,2026-11-16,asset,PLTR,23
+day,2026-11-16,asset,RKLB,17
+day,2026-11-16,asset,Russell 2000,9
+day,2026-11-16,asset,S&P 500,269
+day,2026-11-16,asset,SOL,1580
+day,2026-11-16,asset,SPCX,32
+day,2026-11-16,asset,Silver,21
+day,2026-11-16,asset,TSLA,42
+day,2026-11-16,asset,USD/BRL,2
+day,2026-11-16,asset,USD/CHF,2
+day,2026-11-16,asset,USD/JPY,3
+day,2026-11-16,asset,USD/KRW,2
+day,2026-11-16,asset,USD/MXN,2
+day,2026-11-16,asset,USD/NOK,2
+day,2026-11-16,asset,USD/SEK,3
+day,2026-11-16,asset,USD/TRY,2
+day,2026-11-16,asset,USD/ZAR,2
+day,2026-11-16,asset,XRP,1039
+day,2026-11-16,asset,ZEC,26
+day,2026-11-16,class,Commodities,53
+day,2026-11-16,class,Crypto,11993
+day,2026-11-16,class,Equities,390
+day,2026-11-16,class,FX & Rates,8
+day,2026-11-16,duration,15m,3193
+day,2026-11-16,duration,1d,2014
+day,2026-11-16,duration,1h,1189
+day,2026-11-16,duration,4h,296
+day,2026-11-16,duration,5m,8767
+day,2026-11-16,market,AAPL 1d,49
+day,2026-11-16,market,ABNB 1d,7
+day,2026-11-16,market,AMZN 1d,49
+day,2026-11-16,market,BNB 15m,194
+day,2026-11-16,market,BNB 1d,33
+day,2026-11-16,market,BNB 1h,95
+day,2026-11-16,market,BNB 4h,43
+day,2026-11-16,market,BNB 5m,337
+day,2026-11-16,market,BTC 15m,2845
+day,2026-11-16,market,BTC 1d,1452
+day,2026-11-16,market,BTC 1h,1038
+day,2026-11-16,market,BTC 4h,243
+day,2026-11-16,market,BTC 5m,8220
+day,2026-11-16,market,COIN 1d,8
+day,2026-11-16,market,DAX 1d,5
+day,2026-11-16,market,DOGE 15m,202
+day,2026-11-16,market,DOGE 1d,15
+day,2026-11-16,market,DOGE 1h,78
+day,2026-11-16,market,DOGE 4h,31
+day,2026-11-16,market,DOGE 5m,392
+day,2026-11-16,market,DXY 1d,4
+day,2026-11-16,market,Dow 1d,16
+day,2026-11-16,market,ETH 15m,844
+day,2026-11-16,market,ETH 1d,589
+day,2026-11-16,market,ETH 1h,404
+day,2026-11-16,market,ETH 4h,105
+day,2026-11-16,market,ETH 5m,1499
+day,2026-11-16,market,EUR/USD 1d,2
+day,2026-11-16,market,EWY 1d,11
+day,2026-11-16,market,FTSE 100 1d,4
+day,2026-11-16,market,GBP/USD 1d,2
+day,2026-11-16,market,GOOGL 1d,34
+day,2026-11-16,market,Gold 1d,48
+day,2026-11-16,market,HOOD 1d,14
+day,2026-11-16,market,HYPE 15m,154
+day,2026-11-16,market,HYPE 1d,5
+day,2026-11-16,market,HYPE 1h,40
+day,2026-11-16,market,HYPE 4h,15
+day,2026-11-16,market,HYPE 5m,265
+day,2026-11-16,market,Hang Seng 1d,2
+day,2026-11-16,market,META 1d,48
+day,2026-11-16,market,MSFT 1d,69
+day,2026-11-16,market,MU 1d,21
+day,2026-11-16,market,NFLX 1d,27
+day,2026-11-16,market,NVDA 1d,123
+day,2026-11-16,market,NYSE Comp 1d,4
+day,2026-11-16,market,Nat Gas 1d,2
+day,2026-11-16,market,Nikkei 1d,2
+day,2026-11-16,market,OPEN 1d,15
+day,2026-11-16,market,PLTR 1d,23
+day,2026-11-16,market,RKLB 1d,17
+day,2026-11-16,market,Russell 2000 1d,9
+day,2026-11-16,market,S&P 500 1d,269
+day,2026-11-16,market,SOL 15m,518
+day,2026-11-16,market,SOL 1d,231
+day,2026-11-16,market,SOL 1h,193
+day,2026-11-16,market,SOL 4h,68
+day,2026-11-16,market,SOL 5m,1014
+day,2026-11-16,market,SPCX 1d,32
+day,2026-11-16,market,Silver 1d,21
+day,2026-11-16,market,TSLA 1d,42
+day,2026-11-16,market,USD/BRL 1d,2
+day,2026-11-16,market,USD/CHF 1d,2
+day,2026-11-16,market,USD/JPY 1d,3
+day,2026-11-16,market,USD/KRW 1d,2
+day,2026-11-16,market,USD/MXN 1d,2
+day,2026-11-16,market,USD/NOK 1d,2
+day,2026-11-16,market,USD/SEK 1d,3
+day,2026-11-16,market,USD/TRY 1d,2
+day,2026-11-16,market,USD/ZAR 1d,2
+day,2026-11-16,market,XRP 15m,402
+day,2026-11-16,market,XRP 1d,122
+day,2026-11-16,market,XRP 1h,169
+day,2026-11-16,market,XRP 4h,60
+day,2026-11-16,market,XRP 5m,639
+day,2026-11-16,market,ZEC 15m,16
+day,2026-11-16,market,ZEC 5m,21
+day,2026-11-16,total,All,12188
+day,2026-11-16,type,Range,303
+day,2026-11-16,type,Strike,1556
+day,2026-11-16,type,Up/Down,11038
+day,2026-11-17,asset,AAPL,74
+day,2026-11-17,asset,ABNB,10
+day,2026-11-17,asset,AMZN,63
+day,2026-11-17,asset,BNB,544
+day,2026-11-17,asset,BTC,10953
+day,2026-11-17,asset,COIN,22
+day,2026-11-17,asset,DAX,5
+day,2026-11-17,asset,DOGE,597
+day,2026-11-17,asset,DXY,4
+day,2026-11-17,asset,Dow,14
+day,2026-11-17,asset,ETH,2851
+day,2026-11-17,asset,EUR/USD,2
+day,2026-11-17,asset,EWY,12
+day,2026-11-17,asset,FTSE 100,5
+day,2026-11-17,asset,GBP/USD,2
+day,2026-11-17,asset,GOOGL,58
+day,2026-11-17,asset,Gold,48
+day,2026-11-17,asset,HOOD,27
+day,2026-11-17,asset,HYPE,380
+day,2026-11-17,asset,Hang Seng,2
+day,2026-11-17,asset,META,70
+day,2026-11-17,asset,MSFT,67
+day,2026-11-17,asset,MU,37
+day,2026-11-17,asset,NFLX,24
+day,2026-11-17,asset,NVDA,165
+day,2026-11-17,asset,NYSE Comp,5
+day,2026-11-17,asset,Nat Gas,2
+day,2026-11-17,asset,Nikkei,2
+day,2026-11-17,asset,OPEN,10
+day,2026-11-17,asset,PLTR,35
+day,2026-11-17,asset,RKLB,30
+day,2026-11-17,asset,Russell 2000,15
+day,2026-11-17,asset,S&P 500,283
+day,2026-11-17,asset,SOL,1599
+day,2026-11-17,asset,SPCX,21
+day,2026-11-17,asset,Silver,40
+day,2026-11-17,asset,TSLA,86
+day,2026-11-17,asset,USD/BRL,3
+day,2026-11-17,asset,USD/CHF,2
+day,2026-11-17,asset,USD/JPY,2
+day,2026-11-17,asset,USD/KRW,2
+day,2026-11-17,asset,USD/MXN,2
+day,2026-11-17,asset,USD/NOK,2
+day,2026-11-17,asset,USD/SEK,2
+day,2026-11-17,asset,USD/TRY,2
+day,2026-11-17,asset,USD/ZAR,2
+day,2026-11-17,asset,XRP,1103
+day,2026-11-17,asset,ZEC,39
+day,2026-11-17,class,Commodities,67
+day,2026-11-17,class,Crypto,12298
+day,2026-11-17,class,Equities,434
+day,2026-11-17,class,FX & Rates,8
+day,2026-11-17,duration,15m,3246
+day,2026-11-17,duration,1d,2060
+day,2026-11-17,duration,1h,1152
+day,2026-11-17,duration,4h,262
+day,2026-11-17,duration,5m,8806
+day,2026-11-17,market,AAPL 1d,74
+day,2026-11-17,market,ABNB 1d,10
+day,2026-11-17,market,AMZN 1d,63
+day,2026-11-17,market,BNB 15m,196
+day,2026-11-17,market,BNB 1d,24
+day,2026-11-17,market,BNB 1h,87
+day,2026-11-17,market,BNB 4h,37
+day,2026-11-17,market,BNB 5m,369
+day,2026-11-17,market,BTC 15m,2878
+day,2026-11-17,market,BTC 1d,1396
+day,2026-11-17,market,BTC 1h,967
+day,2026-11-17,market,BTC 4h,208
+day,2026-11-17,market,BTC 5m,8150
+day,2026-11-17,market,COIN 1d,22
+day,2026-11-17,market,DAX 1d,5
+day,2026-11-17,market,DOGE 15m,221
+day,2026-11-17,market,DOGE 1d,18
+day,2026-11-17,market,DOGE 1h,96
+day,2026-11-17,market,DOGE 4h,29
+day,2026-11-17,market,DOGE 5m,392
+day,2026-11-17,market,DXY 1d,4
+day,2026-11-17,market,Dow 1d,14
+day,2026-11-17,market,ETH 15m,852
+day,2026-11-17,market,ETH 1d,662
+day,2026-11-17,market,ETH 1h,430
+day,2026-11-17,market,ETH 4h,107
+day,2026-11-17,market,ETH 5m,1518
+day,2026-11-17,market,EUR/USD 1d,2
+day,2026-11-17,market,EWY 1d,12
+day,2026-11-17,market,FTSE 100 1d,5
+day,2026-11-17,market,GBP/USD 1d,2
+day,2026-11-17,market,GOOGL 1d,58
+day,2026-11-17,market,Gold 1d,48
+day,2026-11-17,market,HOOD 1d,27
+day,2026-11-17,market,HYPE 15m,141
+day,2026-11-17,market,HYPE 1d,7
+day,2026-11-17,market,HYPE 1h,43
+day,2026-11-17,market,HYPE 4h,10
+day,2026-11-17,market,HYPE 5m,272
+day,2026-11-17,market,Hang Seng 1d,2
+day,2026-11-17,market,META 1d,70
+day,2026-11-17,market,MSFT 1d,67
+day,2026-11-17,market,MU 1d,37
+day,2026-11-17,market,NFLX 1d,24
+day,2026-11-17,market,NVDA 1d,165
+day,2026-11-17,market,NYSE Comp 1d,5
+day,2026-11-17,market,Nat Gas 1d,2
+day,2026-11-17,market,Nikkei 1d,2
+day,2026-11-17,market,OPEN 1d,10
+day,2026-11-17,market,PLTR 1d,35
+day,2026-11-17,market,RKLB 1d,30
+day,2026-11-17,market,Russell 2000 1d,15
+day,2026-11-17,market,S&P 500 1d,283
+day,2026-11-17,market,SOL 15m,488
+day,2026-11-17,market,SOL 1d,260
+day,2026-11-17,market,SOL 1h,224
+day,2026-11-17,market,SOL 4h,71
+day,2026-11-17,market,SOL 5m,979
+day,2026-11-17,market,SPCX 1d,21
+day,2026-11-17,market,Silver 1d,40
+day,2026-11-17,market,TSLA 1d,86
+day,2026-11-17,market,USD/BRL 1d,3
+day,2026-11-17,market,USD/CHF 1d,2
+day,2026-11-17,market,USD/JPY 1d,2
+day,2026-11-17,market,USD/KRW 1d,2
+day,2026-11-17,market,USD/MXN 1d,2
+day,2026-11-17,market,USD/NOK 1d,2
+day,2026-11-17,market,USD/SEK 1d,2
+day,2026-11-17,market,USD/TRY 1d,2
+day,2026-11-17,market,USD/ZAR 1d,2
+day,2026-11-17,market,XRP 15m,403
+day,2026-11-17,market,XRP 1d,160
+day,2026-11-17,market,XRP 1h,182
+day,2026-11-17,market,XRP 4h,68
+day,2026-11-17,market,XRP 5m,635
+day,2026-11-17,market,ZEC 15m,21
+day,2026-11-17,market,ZEC 4h,3
+day,2026-11-17,market,ZEC 5m,30
+day,2026-11-17,total,All,12584
+day,2026-11-17,type,Range,320
+day,2026-11-17,type,Strike,1652
+day,2026-11-17,type,Up/Down,11164
+day,2026-11-18,asset,AAPL,47
+day,2026-11-18,asset,ABNB,4
+day,2026-11-18,asset,AMZN,51
+day,2026-11-18,asset,BNB,560
+day,2026-11-18,asset,BTC,10809
+day,2026-11-18,asset,COIN,16
+day,2026-11-18,asset,DAX,5
+day,2026-11-18,asset,DOGE,577
+day,2026-11-18,asset,DXY,2
+day,2026-11-18,asset,Dow,19
+day,2026-11-18,asset,ETH,2710
+day,2026-11-18,asset,EWY,14
+day,2026-11-18,asset,FTSE 100,5
+day,2026-11-18,asset,GOOGL,50
+day,2026-11-18,asset,Gold,40
+day,2026-11-18,asset,HOOD,19
+day,2026-11-18,asset,HYPE,363
+day,2026-11-18,asset,Hang Seng,6
+day,2026-11-18,asset,META,51
+day,2026-11-18,asset,MSFT,56
+day,2026-11-18,asset,MU,47
+day,2026-11-18,asset,NFLX,21
+day,2026-11-18,asset,NVDA,188
+day,2026-11-18,asset,Nat Gas,13
+day,2026-11-18,asset,Nikkei,5
+day,2026-11-18,asset,OPEN,6
+day,2026-11-18,asset,PLTR,34
+day,2026-11-18,asset,RKLB,25
+day,2026-11-18,asset,Russell 2000,33
+day,2026-11-18,asset,S&P 500,371
+day,2026-11-18,asset,SOL,1448
+day,2026-11-18,asset,SPCX,10
+day,2026-11-18,asset,Silver,24
+day,2026-11-18,asset,TSLA,55
+day,2026-11-18,asset,USD/BRL,3
+day,2026-11-18,asset,USD/JPY,2
+day,2026-11-18,asset,USD/NOK,2
+day,2026-11-18,asset,USD/SEK,2
+day,2026-11-18,asset,USD/TRY,2
+day,2026-11-18,asset,USD/ZAR,3
+day,2026-11-18,asset,WTI Oil,8
+day,2026-11-18,asset,XRP,1079
+day,2026-11-18,asset,ZEC,29
+day,2026-11-18,class,Commodities,62
+day,2026-11-18,class,Crypto,11900
+day,2026-11-18,class,Equities,524
+day,2026-11-18,class,FX & Rates,4
+day,2026-11-18,duration,15m,3186
+day,2026-11-18,duration,1d,1920
+day,2026-11-18,duration,1h,867
+day,2026-11-18,duration,4h,306
+day,2026-11-18,duration,5m,8713
+day,2026-11-18,market,AAPL 1d,47
+day,2026-11-18,market,ABNB 1d,4
+day,2026-11-18,market,AMZN 1d,51
+day,2026-11-18,market,BNB 15m,209
+day,2026-11-18,market,BNB 1d,25
+day,2026-11-18,market,BNB 1h,64
+day,2026-11-18,market,BNB 4h,36
+day,2026-11-18,market,BNB 5m,379
+day,2026-11-18,market,BTC 15m,2823
+day,2026-11-18,market,BTC 1d,1194
+day,2026-11-18,market,BTC 1h,749
+day,2026-11-18,market,BTC 4h,247
+day,2026-11-18,market,BTC 5m,8089
+day,2026-11-18,market,COIN 1d,16
+day,2026-11-18,market,DAX 1d,5
+day,2026-11-18,market,DOGE 15m,219
+day,2026-11-18,market,DOGE 1d,28
+day,2026-11-18,market,DOGE 1h,34
+day,2026-11-18,market,DOGE 4h,37
+day,2026-11-18,market,DOGE 5m,406
+day,2026-11-18,market,DXY 1d,2
+day,2026-11-18,market,Dow 1d,19
+day,2026-11-18,market,ETH 15m,860
+day,2026-11-18,market,ETH 1d,596
+day,2026-11-18,market,ETH 1h,277
+day,2026-11-18,market,ETH 4h,127
+day,2026-11-18,market,ETH 5m,1533
+day,2026-11-18,market,EWY 1d,14
+day,2026-11-18,market,FTSE 100 1d,5
+day,2026-11-18,market,GOOGL 1d,50
+day,2026-11-18,market,Gold 1d,40
+day,2026-11-18,market,HOOD 1d,19
+day,2026-11-18,market,HYPE 15m,142
+day,2026-11-18,market,HYPE 1d,3
+day,2026-11-18,market,HYPE 1h,31
+day,2026-11-18,market,HYPE 4h,20
+day,2026-11-18,market,HYPE 5m,271
+day,2026-11-18,market,Hang Seng 1d,6
+day,2026-11-18,market,META 1d,51
+day,2026-11-18,market,MSFT 1d,56
+day,2026-11-18,market,MU 1d,47
+day,2026-11-18,market,NFLX 1d,21
+day,2026-11-18,market,NVDA 1d,188
+day,2026-11-18,market,Nat Gas 15m,7
+day,2026-11-18,market,Nat Gas 1d,5
+day,2026-11-18,market,Nat Gas 1h,2
+day,2026-11-18,market,Nikkei 1d,5
+day,2026-11-18,market,OPEN 1d,6
+day,2026-11-18,market,PLTR 1d,34
+day,2026-11-18,market,RKLB 1d,25
+day,2026-11-18,market,Russell 2000 1d,33
+day,2026-11-18,market,S&P 500 1d,371
+day,2026-11-18,market,SOL 15m,456
+day,2026-11-18,market,SOL 1d,214
+day,2026-11-18,market,SOL 1h,90
+day,2026-11-18,market,SOL 4h,70
+day,2026-11-18,market,SOL 5m,963
+day,2026-11-18,market,SPCX 1d,10
+day,2026-11-18,market,Silver 1d,24
+day,2026-11-18,market,TSLA 1d,55
+day,2026-11-18,market,USD/BRL 1d,3
+day,2026-11-18,market,USD/JPY 1d,2
+day,2026-11-18,market,USD/NOK 1d,2
+day,2026-11-18,market,USD/SEK 1d,2
+day,2026-11-18,market,USD/TRY 1d,2
+day,2026-11-18,market,USD/ZAR 1d,3
+day,2026-11-18,market,WTI Oil 15m,8
+day,2026-11-18,market,XRP 15m,451
+day,2026-11-18,market,XRP 1d,130
+day,2026-11-18,market,XRP 1h,86
+day,2026-11-18,market,XRP 4h,74
+day,2026-11-18,market,XRP 5m,636
+day,2026-11-18,market,ZEC 15m,16
+day,2026-11-18,market,ZEC 4h,6
+day,2026-11-18,market,ZEC 5m,19
+day,2026-11-18,total,All,12370
+day,2026-11-18,type,Range,271
+day,2026-11-18,type,Strike,1444
+day,2026-11-18,type,Up/Down,11319
+day,2026-11-19,asset,AAPL,86
+day,2026-11-19,asset,ABNB,18
+day,2026-11-19,asset,AMZN,62
+day,2026-11-19,asset,BNB,563
+day,2026-11-19,asset,BTC,10777
+day,2026-11-19,asset,COIN,18
+day,2026-11-19,asset,DAX,6
+day,2026-11-19,asset,DOGE,569
+day,2026-11-19,asset,DXY,11
+day,2026-11-19,asset,Dow,26
+day,2026-11-19,asset,ETH,2633
+day,2026-11-19,asset,EUR/USD,2
+day,2026-11-19,asset,EWY,20
+day,2026-11-19,asset,FTSE 100,5
+day,2026-11-19,asset,GBP/USD,3
+day,2026-11-19,asset,GOOGL,86
+day,2026-11-19,asset,Gold,97
+day,2026-11-19,asset,HOOD,24
+day,2026-11-19,asset,HYPE,356
+day,2026-11-19,asset,Hang Seng,6
+day,2026-11-19,asset,META,96
+day,2026-11-19,asset,MSFT,142
+day,2026-11-19,asset,MU,32
+day,2026-11-19,asset,NFLX,28
+day,2026-11-19,asset,NVDA,116
+day,2026-11-19,asset,NYSE Comp,5
+day,2026-11-19,asset,Nat Gas,39
+day,2026-11-19,asset,Nikkei,5
+day,2026-11-19,asset,OPEN,22
+day,2026-11-19,asset,PLTR,23
+day,2026-11-19,asset,RKLB,14
+day,2026-11-19,asset,Russell 2000,15
+day,2026-11-19,asset,S&P 500,319
+day,2026-11-19,asset,SOL,1456
+day,2026-11-19,asset,SPCX,16
+day,2026-11-19,asset,Silver,39
+day,2026-11-19,asset,TSLA,71
+day,2026-11-19,asset,USD/BRL,7
+day,2026-11-19,asset,USD/CHF,2
+day,2026-11-19,asset,USD/JPY,8
+day,2026-11-19,asset,USD/KRW,2
+day,2026-11-19,asset,USD/MXN,7
+day,2026-11-19,asset,USD/NOK,5
+day,2026-11-19,asset,USD/SEK,5
+day,2026-11-19,asset,USD/TRY,2
+day,2026-11-19,asset,USD/ZAR,5
+day,2026-11-19,asset,WTI Oil,44
+day,2026-11-19,asset,XRP,1054
+day,2026-11-19,asset,ZEC,33
+day,2026-11-19,class,Commodities,164
+day,2026-11-19,class,Crypto,11775
+day,2026-11-19,class,Equities,498
+day,2026-11-19,class,FX & Rates,20
+day,2026-11-19,duration,15m,3192
+day,2026-11-19,duration,1d,1869
+day,2026-11-19,duration,1h,932
+day,2026-11-19,duration,4h,329
+day,2026-11-19,duration,5m,8684
+day,2026-11-19,market,AAPL 1d,86
+day,2026-11-19,market,ABNB 1d,18
+day,2026-11-19,market,AMZN 1d,62
+day,2026-11-19,market,BNB 15m,206
+day,2026-11-19,market,BNB 1h,74
+day,2026-11-19,market,BNB 4h,59
+day,2026-11-19,market,BNB 5m,397
+day,2026-11-19,market,BTC 15m,2826
+day,2026-11-19,market,BTC 1d,1182
+day,2026-11-19,market,BTC 1h,760
+day,2026-11-19,market,BTC 4h,257
+day,2026-11-19,market,BTC 5m,8068
+day,2026-11-19,market,COIN 1d,18
+day,2026-11-19,market,DAX 1d,6
+day,2026-11-19,market,DOGE 15m,214
+day,2026-11-19,market,DOGE 1h,48
+day,2026-11-19,market,DOGE 4h,34
+day,2026-11-19,market,DOGE 5m,413
+day,2026-11-19,market,DXY 1d,11
+day,2026-11-19,market,Dow 1d,26
+day,2026-11-19,market,ETH 15m,849
+day,2026-11-19,market,ETH 1d,525
+day,2026-11-19,market,ETH 1h,294
+day,2026-11-19,market,ETH 4h,124
+day,2026-11-19,market,ETH 5m,1520
+day,2026-11-19,market,EUR/USD 1d,2
+day,2026-11-19,market,EWY 1d,20
+day,2026-11-19,market,FTSE 100 1d,5
+day,2026-11-19,market,GBP/USD 1d,3
+day,2026-11-19,market,GOOGL 1d,86
+day,2026-11-19,market,Gold 1d,97
+day,2026-11-19,market,HOOD 1d,24
+day,2026-11-19,market,HYPE 15m,160
+day,2026-11-19,market,HYPE 1h,26
+day,2026-11-19,market,HYPE 4h,23
+day,2026-11-19,market,HYPE 5m,252
+day,2026-11-19,market,Hang Seng 1d,6
+day,2026-11-19,market,META 1d,96
+day,2026-11-19,market,MSFT 1d,142
+day,2026-11-19,market,MU 1d,32
+day,2026-11-19,market,NFLX 1d,28
+day,2026-11-19,market,NVDA 1d,116
+day,2026-11-19,market,NYSE Comp 1d,5
+day,2026-11-19,market,Nat Gas 15m,12
+day,2026-11-19,market,Nat Gas 1d,4
+day,2026-11-19,market,Nat Gas 1h,29
+day,2026-11-19,market,Nikkei 1d,5
+day,2026-11-19,market,OPEN 1d,22
+day,2026-11-19,market,PLTR 1d,23
+day,2026-11-19,market,RKLB 1d,14
+day,2026-11-19,market,Russell 2000 1d,15
+day,2026-11-19,market,S&P 500 1d,319
+day,2026-11-19,market,SOL 15m,475
+day,2026-11-19,market,SOL 1d,149
+day,2026-11-19,market,SOL 1h,113
+day,2026-11-19,market,SOL 4h,72
+day,2026-11-19,market,SOL 5m,1021
+day,2026-11-19,market,SPCX 1d,16
+day,2026-11-19,market,Silver 1d,39
+day,2026-11-19,market,TSLA 1d,71
+day,2026-11-19,market,USD/BRL 1d,7
+day,2026-11-19,market,USD/CHF 1d,2
+day,2026-11-19,market,USD/JPY 1d,8
+day,2026-11-19,market,USD/KRW 1d,2
+day,2026-11-19,market,USD/MXN 1d,7
+day,2026-11-19,market,USD/NOK 1d,5
+day,2026-11-19,market,USD/SEK 1d,5
+day,2026-11-19,market,USD/TRY 1d,2
+day,2026-11-19,market,USD/ZAR 1d,5
+day,2026-11-19,market,WTI Oil 15m,26
+day,2026-11-19,market,WTI Oil 1h,24
+day,2026-11-19,market,XRP 15m,404
+day,2026-11-19,market,XRP 1d,118
+day,2026-11-19,market,XRP 1h,115
+day,2026-11-19,market,XRP 4h,67
+day,2026-11-19,market,XRP 5m,639
+day,2026-11-19,market,ZEC 15m,16
+day,2026-11-19,market,ZEC 4h,9
+day,2026-11-19,market,ZEC 5m,19
+day,2026-11-19,total,All,12129
+day,2026-11-19,type,Range,347
+day,2026-11-19,type,Strike,1565
+day,2026-11-19,type,Up/Down,11011
+day,2026-11-20,asset,AAPL,60
+day,2026-11-20,asset,ABNB,19
+day,2026-11-20,asset,AMZN,43
+day,2026-11-20,asset,BNB,524
+day,2026-11-20,asset,BTC,11409
+day,2026-11-20,asset,COIN,15
+day,2026-11-20,asset,DAX,2
+day,2026-11-20,asset,DOGE,559
+day,2026-11-20,asset,DXY,2
+day,2026-11-20,asset,Dow,11
+day,2026-11-20,asset,ETH,2690
+day,2026-11-20,asset,EUR/USD,2
+day,2026-11-20,asset,EWY,16
+day,2026-11-20,asset,FTSE 100,2
+day,2026-11-20,asset,GBP/USD,2
+day,2026-11-20,asset,GOOGL,39
+day,2026-11-20,asset,Gold,41
+day,2026-11-20,asset,HOOD,18
+day,2026-11-20,asset,HYPE,335
+day,2026-11-20,asset,Hang Seng,6
+day,2026-11-20,asset,META,39
+day,2026-11-20,asset,MSFT,55
+day,2026-11-20,asset,MU,25
+day,2026-11-20,asset,NFLX,15
+day,2026-11-20,asset,NVDA,78
+day,2026-11-20,asset,NYSE Comp,5
+day,2026-11-20,asset,Nat Gas,32
+day,2026-11-20,asset,Nikkei,6
+day,2026-11-20,asset,OPEN,20
+day,2026-11-20,asset,PLTR,21
+day,2026-11-20,asset,RKLB,19
+day,2026-11-20,asset,Russell 2000,32
+day,2026-11-20,asset,S&P 500,326
+day,2026-11-20,asset,SOL,1456
+day,2026-11-20,asset,SPCX,15
+day,2026-11-20,asset,Silver,18
+day,2026-11-20,asset,TSLA,38
+day,2026-11-20,asset,USD/BRL,9
+day,2026-11-20,asset,USD/CHF,5
+day,2026-11-20,asset,USD/JPY,6
+day,2026-11-20,asset,USD/KRW,5
+day,2026-11-20,asset,USD/MXN,5
+day,2026-11-20,asset,USD/NOK,2
+day,2026-11-20,asset,USD/SEK,3
+day,2026-11-20,asset,USD/TRY,5
+day,2026-11-20,asset,USD/ZAR,5
+day,2026-11-20,asset,WTI Oil,56
+day,2026-11-20,asset,XRP,1049
+day,2026-11-20,asset,ZEC,43
+day,2026-11-20,class,Commodities,113
+day,2026-11-20,class,Crypto,12380
+day,2026-11-20,class,Equities,431
+day,2026-11-20,class,FX & Rates,15
+day,2026-11-20,duration,15m,3154
+day,2026-11-20,duration,1d,2054
+day,2026-11-20,duration,1h,906
+day,2026-11-20,duration,4h,365
+day,2026-11-20,duration,5m,8934
+day,2026-11-20,market,AAPL 1d,60
+day,2026-11-20,market,ABNB 1d,19
+day,2026-11-20,market,AMZN 1d,43
+day,2026-11-20,market,BNB 15m,206
+day,2026-11-20,market,BNB 1h,70
+day,2026-11-20,market,BNB 4h,44
+day,2026-11-20,market,BNB 5m,378
+day,2026-11-20,market,BTC 15m,2752
+day,2026-11-20,market,BTC 1d,1480
+day,2026-11-20,market,BTC 1h,775
+day,2026-11-20,market,BTC 4h,278
+day,2026-11-20,market,BTC 5m,8366
+day,2026-11-20,market,COIN 1d,15
+day,2026-11-20,market,DAX 1d,2
+day,2026-11-20,market,DOGE 15m,229
+day,2026-11-20,market,DOGE 1h,48
+day,2026-11-20,market,DOGE 4h,35
+day,2026-11-20,market,DOGE 5m,401
+day,2026-11-20,market,DXY 1d,2
+day,2026-11-20,market,Dow 1d,11
+day,2026-11-20,market,ETH 15m,879
+day,2026-11-20,market,ETH 1d,572
+day,2026-11-20,market,ETH 1h,315
+day,2026-11-20,market,ETH 4h,113
+day,2026-11-20,market,ETH 5m,1522
+day,2026-11-20,market,EUR/USD 1d,2
+day,2026-11-20,market,EWY 1d,16
+day,2026-11-20,market,FTSE 100 1d,2
+day,2026-11-20,market,GBP/USD 1d,2
+day,2026-11-20,market,GOOGL 1d,39
+day,2026-11-20,market,Gold 1d,41
+day,2026-11-20,market,HOOD 1d,18
+day,2026-11-20,market,HYPE 15m,148
+day,2026-11-20,market,HYPE 1h,19
+day,2026-11-20,market,HYPE 4h,26
+day,2026-11-20,market,HYPE 5m,260
+day,2026-11-20,market,Hang Seng 1d,6
+day,2026-11-20,market,META 1d,39
+day,2026-11-20,market,MSFT 1d,55
+day,2026-11-20,market,MU 1d,25
+day,2026-11-20,market,NFLX 1d,15
+day,2026-11-20,market,NVDA 1d,78
+day,2026-11-20,market,NYSE Comp 1d,5
+day,2026-11-20,market,Nat Gas 15m,17
+day,2026-11-20,market,Nat Gas 1d,6
+day,2026-11-20,market,Nat Gas 1h,18
+day,2026-11-20,market,Nikkei 1d,6
+day,2026-11-20,market,OPEN 1d,20
+day,2026-11-20,market,PLTR 1d,21
+day,2026-11-20,market,RKLB 1d,19
+day,2026-11-20,market,Russell 2000 1d,32
+day,2026-11-20,market,S&P 500 1d,326
+day,2026-11-20,market,SOL 15m,466
+day,2026-11-20,market,SOL 1d,184
+day,2026-11-20,market,SOL 1h,105
+day,2026-11-20,market,SOL 4h,80
+day,2026-11-20,market,SOL 5m,980
+day,2026-11-20,market,SPCX 1d,15
+day,2026-11-20,market,Silver 1d,18
+day,2026-11-20,market,TSLA 1d,38
+day,2026-11-20,market,USD/BRL 1d,9
+day,2026-11-20,market,USD/CHF 1d,5
+day,2026-11-20,market,USD/JPY 1d,6
+day,2026-11-20,market,USD/KRW 1d,5
+day,2026-11-20,market,USD/MXN 1d,5
+day,2026-11-20,market,USD/NOK 1d,2
+day,2026-11-20,market,USD/SEK 1d,3
+day,2026-11-20,market,USD/TRY 1d,5
+day,2026-11-20,market,USD/ZAR 1d,5
+day,2026-11-20,market,WTI Oil 15m,27
+day,2026-11-20,market,WTI Oil 1h,38
+day,2026-11-20,market,XRP 15m,400
+day,2026-11-20,market,XRP 1d,109
+day,2026-11-20,market,XRP 1h,117
+day,2026-11-20,market,XRP 4h,95
+day,2026-11-20,market,XRP 5m,627
+day,2026-11-20,market,ZEC 15m,22
+day,2026-11-20,market,ZEC 4h,11
+day,2026-11-20,market,ZEC 5m,26
+day,2026-11-20,total,All,12719
+day,2026-11-20,type,Range,336
+day,2026-11-20,type,Strike,1763
+day,2026-11-20,type,Up/Down,11398
+day,2026-11-21,asset,AAPL,5
+day,2026-11-21,asset,AMZN,4
+day,2026-11-21,asset,BNB,464
+day,2026-11-21,asset,BTC,10778
+day,2026-11-21,asset,DOGE,543
+day,2026-11-21,asset,ETH,2725
+day,2026-11-21,asset,GOOGL,9
+day,2026-11-21,asset,Gold,8
+day,2026-11-21,asset,HYPE,317
+day,2026-11-21,asset,META,5
+day,2026-11-21,asset,MSFT,7
+day,2026-11-21,asset,NFLX,2
+day,2026-11-21,asset,NVDA,27
+day,2026-11-21,asset,OPEN,2
+day,2026-11-21,asset,S&P 500,39
+day,2026-11-21,asset,SOL,1487
+day,2026-11-21,asset,Silver,4
+day,2026-11-21,asset,TSLA,2
+day,2026-11-21,asset,XRP,1058
+day,2026-11-21,asset,ZEC,50
+day,2026-11-21,class,Commodities,9
+day,2026-11-21,class,Crypto,11802
+day,2026-11-21,class,Equities,81
+day,2026-11-21,duration,15m,3038
+day,2026-11-21,duration,1d,1770
+day,2026-11-21,duration,1h,914
+day,2026-11-21,duration,4h,286
+day,2026-11-21,duration,5m,8330
+day,2026-11-21,market,AAPL 1d,5
+day,2026-11-21,market,AMZN 1d,4
+day,2026-11-21,market,BNB 15m,201
+day,2026-11-21,market,BNB 1h,69
+day,2026-11-21,market,BNB 4h,42
+day,2026-11-21,market,BNB 5m,312
+day,2026-11-21,market,BTC 15m,2733
+day,2026-11-21,market,BTC 1d,1442
+day,2026-11-21,market,BTC 1h,767
+day,2026-11-21,market,BTC 4h,237
+day,2026-11-21,market,BTC 5m,7716
+day,2026-11-21,market,DOGE 15m,218
+day,2026-11-21,market,DOGE 1h,59
+day,2026-11-21,market,DOGE 4h,33
+day,2026-11-21,market,DOGE 5m,380
+day,2026-11-21,market,ETH 15m,875
+day,2026-11-21,market,ETH 1d,619
+day,2026-11-21,market,ETH 1h,337
+day,2026-11-21,market,ETH 4h,88
+day,2026-11-21,market,ETH 5m,1520
+day,2026-11-21,market,GOOGL 1d,9
+day,2026-11-21,market,Gold 1d,8
+day,2026-11-21,market,HYPE 15m,148
+day,2026-11-21,market,HYPE 1h,16
+day,2026-11-21,market,HYPE 4h,16
+day,2026-11-21,market,HYPE 5m,237
+day,2026-11-21,market,META 1d,5
+day,2026-11-21,market,MSFT 1d,7
+day,2026-11-21,market,NFLX 1d,2
+day,2026-11-21,market,NVDA 1d,27
+day,2026-11-21,market,OPEN 1d,2
+day,2026-11-21,market,S&P 500 1d,39
+day,2026-11-21,market,SOL 15m,485
+day,2026-11-21,market,SOL 1d,189
+day,2026-11-21,market,SOL 1h,154
+day,2026-11-21,market,SOL 4h,67
+day,2026-11-21,market,SOL 5m,983
+day,2026-11-21,market,Silver 1d,4
+day,2026-11-21,market,TSLA 1d,2
+day,2026-11-21,market,XRP 15m,395
+day,2026-11-21,market,XRP 1d,118
+day,2026-11-21,market,XRP 1h,115
+day,2026-11-21,market,XRP 4h,67
+day,2026-11-21,market,XRP 5m,671
+day,2026-11-21,market,ZEC 15m,29
+day,2026-11-21,market,ZEC 4h,5
+day,2026-11-21,market,ZEC 5m,34
+day,2026-11-21,total,All,11830
+day,2026-11-21,type,Range,357
+day,2026-11-21,type,Strike,1709
+day,2026-11-21,type,Up/Down,10269
+day,2026-11-22,asset,AAPL,5
+day,2026-11-22,asset,ABNB,2
+day,2026-11-22,asset,AMZN,2
+day,2026-11-22,asset,BNB,529
+day,2026-11-22,asset,BTC,10369
+day,2026-11-22,asset,DOGE,542
+day,2026-11-22,asset,ETH,2634
+day,2026-11-22,asset,GOOGL,2
+day,2026-11-22,asset,Gold,11
+day,2026-11-22,asset,HYPE,288
+day,2026-11-22,asset,META,5
+day,2026-11-22,asset,MSFT,2
+day,2026-11-22,asset,MU,4
+day,2026-11-22,asset,NVDA,23
+day,2026-11-22,asset,Nat Gas,39
+day,2026-11-22,asset,S&P 500,61
+day,2026-11-22,asset,SOL,1456
+day,2026-11-22,asset,SPCX,2
+day,2026-11-22,asset,Silver,9
+day,2026-11-22,asset,TSLA,2
+day,2026-11-22,asset,WTI Oil,2
+day,2026-11-22,asset,XRP,1034
+day,2026-11-22,asset,ZEC,43
+day,2026-11-22,class,Commodities,56
+day,2026-11-22,class,Crypto,11283
+day,2026-11-22,class,Equities,92
+day,2026-11-22,duration,15m,2831
+day,2026-11-22,duration,1d,1661
+day,2026-11-22,duration,1h,958
+day,2026-11-22,duration,4h,309
+day,2026-11-22,duration,5m,8003
+day,2026-11-22,market,AAPL 1d,5
+day,2026-11-22,market,ABNB 1d,2
+day,2026-11-22,market,AMZN 1d,2
+day,2026-11-22,market,BNB 15m,205
+day,2026-11-22,market,BNB 1h,113
+day,2026-11-22,market,BNB 4h,55
+day,2026-11-22,market,BNB 5m,323
+day,2026-11-22,market,BTC 15m,2482
+day,2026-11-22,market,BTC 1d,1335
+day,2026-11-22,market,BTC 1h,786
+day,2026-11-22,market,BTC 4h,250
+day,2026-11-22,market,BTC 5m,7496
+day,2026-11-22,market,DOGE 15m,202
+day,2026-11-22,market,DOGE 1h,69
+day,2026-11-22,market,DOGE 4h,42
+day,2026-11-22,market,DOGE 5m,366
+day,2026-11-22,market,ETH 15m,855
+day,2026-11-22,market,ETH 1d,506
+day,2026-11-22,market,ETH 1h,326
+day,2026-11-22,market,ETH 4h,119
+day,2026-11-22,market,ETH 5m,1584
+day,2026-11-22,market,GOOGL 1d,2
+day,2026-11-22,market,Gold 1d,11
+day,2026-11-22,market,HYPE 15m,148
+day,2026-11-22,market,HYPE 1h,27
+day,2026-11-22,market,HYPE 4h,12
+day,2026-11-22,market,HYPE 5m,205
+day,2026-11-22,market,META 1d,5
+day,2026-11-22,market,MSFT 1d,2
+day,2026-11-22,market,MU 1d,4
+day,2026-11-22,market,NVDA 1d,23
+day,2026-11-22,market,Nat Gas 15m,2
+day,2026-11-22,market,Nat Gas 1d,37
+day,2026-11-22,market,S&P 500 1d,61
+day,2026-11-22,market,SOL 15m,483
+day,2026-11-22,market,SOL 1d,152
+day,2026-11-22,market,SOL 1h,153
+day,2026-11-22,market,SOL 4h,67
+day,2026-11-22,market,SOL 5m,1026
+day,2026-11-22,market,SPCX 1d,2
+day,2026-11-22,market,Silver 1d,9
+day,2026-11-22,market,TSLA 1d,2
+day,2026-11-22,market,WTI Oil 15m,2
+day,2026-11-22,market,XRP 15m,397
+day,2026-11-22,market,XRP 1d,122
+day,2026-11-22,market,XRP 1h,125
+day,2026-11-22,market,XRP 4h,70
+day,2026-11-22,market,XRP 5m,650
+day,2026-11-22,market,ZEC 15m,18
+day,2026-11-22,market,ZEC 4h,8
+day,2026-11-22,market,ZEC 5m,30
+day,2026-11-22,total,All,11345
+day,2026-11-22,type,Range,363
+day,2026-11-22,type,Strike,1495
+day,2026-11-22,type,Up/Down,9925
+day,2026-11-23,asset,AAPL,54
+day,2026-11-23,asset,ABNB,8
+day,2026-11-23,asset,AMZN,40
+day,2026-11-23,asset,BNB,494
+day,2026-11-23,asset,BTC,11429
+day,2026-11-23,asset,COIN,8
+day,2026-11-23,asset,DAX,2
+day,2026-11-23,asset,DOGE,535
+day,2026-11-23,asset,DXY,2
+day,2026-11-23,asset,Dow,9
+day,2026-11-23,asset,ETH,2807
+day,2026-11-23,asset,EUR/USD,4
+day,2026-11-23,asset,EWY,5
+day,2026-11-23,asset,FTSE 100,2
+day,2026-11-23,asset,GBP/USD,3
+day,2026-11-23,asset,GOOGL,35
+day,2026-11-23,asset,Gold,55
+day,2026-11-23,asset,HOOD,7
+day,2026-11-23,asset,HYPE,267
+day,2026-11-23,asset,Hang Seng,2
+day,2026-11-23,asset,META,32
+day,2026-11-23,asset,MSFT,46
+day,2026-11-23,asset,MU,27
+day,2026-11-23,asset,NFLX,15
+day,2026-11-23,asset,NVDA,195
+day,2026-11-23,asset,NYSE Comp,2
+day,2026-11-23,asset,Nat Gas,33
+day,2026-11-23,asset,Nikkei,2
+day,2026-11-23,asset,OPEN,10
+day,2026-11-23,asset,PLTR,9
+day,2026-11-23,asset,RKLB,8
+day,2026-11-23,asset,Russell 2000,12
+day,2026-11-23,asset,S&P 500,247
+day,2026-11-23,asset,SOL,1569
+day,2026-11-23,asset,SPCX,16
+day,2026-11-23,asset,Silver,56
+day,2026-11-23,asset,TSLA,36
+day,2026-11-23,asset,USD/BRL,2
+day,2026-11-23,asset,USD/CHF,2
+day,2026-11-23,asset,USD/JPY,2
+day,2026-11-23,asset,USD/KRW,2
+day,2026-11-23,asset,USD/MXN,2
+day,2026-11-23,asset,USD/NOK,2
+day,2026-11-23,asset,USD/SEK,3
+day,2026-11-23,asset,USD/TRY,2
+day,2026-11-23,asset,USD/ZAR,2
+day,2026-11-23,asset,WTI Oil,66
+day,2026-11-23,asset,XRP,1036
+day,2026-11-23,asset,ZEC,25
+day,2026-11-23,class,Commodities,145
+day,2026-11-23,class,Crypto,12562
+day,2026-11-23,class,Equities,422
+day,2026-11-23,class,FX & Rates,6
+day,2026-11-23,duration,15m,2956
+day,2026-11-23,duration,1d,2200
+day,2026-11-23,duration,1h,1061
+day,2026-11-23,duration,4h,334
+day,2026-11-23,duration,5m,8920
+day,2026-11-23,market,AAPL 1d,54
+day,2026-11-23,market,ABNB 1d,8
+day,2026-11-23,market,AMZN 1d,40
+day,2026-11-23,market,BNB 15m,206
+day,2026-11-23,market,BNB 1h,92
+day,2026-11-23,market,BNB 4h,50
+day,2026-11-23,market,BNB 5m,314
+day,2026-11-23,market,BTC 15m,2609
+day,2026-11-23,market,BTC 1d,1612
+day,2026-11-23,market,BTC 1h,867
+day,2026-11-23,market,BTC 4h,261
+day,2026-11-23,market,BTC 5m,8419
+day,2026-11-23,market,COIN 1d,8
+day,2026-11-23,market,DAX 1d,2
+day,2026-11-23,market,DOGE 15m,236
+day,2026-11-23,market,DOGE 1h,69
+day,2026-11-23,market,DOGE 4h,36
+day,2026-11-23,market,DOGE 5m,367
+day,2026-11-23,market,DXY 1d,2
+day,2026-11-23,market,Dow 1d,9
+day,2026-11-23,market,ETH 15m,898
+day,2026-11-23,market,ETH 1d,597
+day,2026-11-23,market,ETH 1h,346
+day,2026-11-23,market,ETH 4h,133
+day,2026-11-23,market,ETH 5m,1606
+day,2026-11-23,market,EUR/USD 1d,4
+day,2026-11-23,market,EWY 1d,5
+day,2026-11-23,market,FTSE 100 1d,2
+day,2026-11-23,market,GBP/USD 1d,3
+day,2026-11-23,market,GOOGL 1d,35
+day,2026-11-23,market,Gold 1d,55
+day,2026-11-23,market,HOOD 1d,7
+day,2026-11-23,market,HYPE 15m,135
+day,2026-11-23,market,HYPE 1h,15
+day,2026-11-23,market,HYPE 4h,7
+day,2026-11-23,market,HYPE 5m,188
+day,2026-11-23,market,Hang Seng 1d,2
+day,2026-11-23,market,META 1d,32
+day,2026-11-23,market,MSFT 1d,46
+day,2026-11-23,market,MU 1d,27
+day,2026-11-23,market,NFLX 1d,15
+day,2026-11-23,market,NVDA 1d,195
+day,2026-11-23,market,NYSE Comp 1d,2
+day,2026-11-23,market,Nat Gas 15m,16
+day,2026-11-23,market,Nat Gas 1d,2
+day,2026-11-23,market,Nat Gas 1h,22
+day,2026-11-23,market,Nikkei 1d,2
+day,2026-11-23,market,OPEN 1d,10
+day,2026-11-23,market,PLTR 1d,9
+day,2026-11-23,market,RKLB 1d,8
+day,2026-11-23,market,Russell 2000 1d,12
+day,2026-11-23,market,S&P 500 1d,247
+day,2026-11-23,market,SOL 15m,527
+day,2026-11-23,market,SOL 1d,254
+day,2026-11-23,market,SOL 1h,168
+day,2026-11-23,market,SOL 4h,73
+day,2026-11-23,market,SOL 5m,964
+day,2026-11-23,market,SPCX 1d,16
+day,2026-11-23,market,Silver 1d,56
+day,2026-11-23,market,TSLA 1d,36
+day,2026-11-23,market,USD/BRL 1d,2
+day,2026-11-23,market,USD/CHF 1d,2
+day,2026-11-23,market,USD/JPY 1d,2
+day,2026-11-23,market,USD/KRW 1d,2
+day,2026-11-23,market,USD/MXN 1d,2
+day,2026-11-23,market,USD/NOK 1d,2
+day,2026-11-23,market,USD/SEK 1d,3
+day,2026-11-23,market,USD/TRY 1d,2
+day,2026-11-23,market,USD/ZAR 1d,2
+day,2026-11-23,market,WTI Oil 15m,29
+day,2026-11-23,market,WTI Oil 1h,43
+day,2026-11-23,market,XRP 15m,360
+day,2026-11-23,market,XRP 1d,153
+day,2026-11-23,market,XRP 1h,158
+day,2026-11-23,market,XRP 4h,75
+day,2026-11-23,market,XRP 5m,632
+day,2026-11-23,market,ZEC 15m,14
+day,2026-11-23,market,ZEC 4h,7
+day,2026-11-23,market,ZEC 5m,18
+day,2026-11-23,total,All,12767
+day,2026-11-23,type,Range,485
+day,2026-11-23,type,Strike,1883
+day,2026-11-23,type,Up/Down,11017
+day,2026-11-24,asset,AAPL,37
+day,2026-11-24,asset,ABNB,4
+day,2026-11-24,asset,AMZN,47
+day,2026-11-24,asset,BNB,408
+day,2026-11-24,asset,BTC,10993
+day,2026-11-24,asset,COIN,10
+day,2026-11-24,asset,DAX,2
+day,2026-11-24,asset,DOGE,445
+day,2026-11-24,asset,DXY,11
+day,2026-11-24,asset,Dow,11
+day,2026-11-24,asset,ETH,2843
+day,2026-11-24,asset,EUR/USD,7
+day,2026-11-24,asset,EWY,8
+day,2026-11-24,asset,FTSE 100,5
+day,2026-11-24,asset,GBP/USD,11
+day,2026-11-24,asset,GOOGL,51
+day,2026-11-24,asset,Gold,44
+day,2026-11-24,asset,HOOD,18
+day,2026-11-24,asset,HYPE,240
+day,2026-11-24,asset,Hang Seng,2
+day,2026-11-24,asset,META,64
+day,2026-11-24,asset,MSFT,46
+day,2026-11-24,asset,MU,12
+day,2026-11-24,asset,NFLX,8
+day,2026-11-24,asset,NVDA,158
+day,2026-11-24,asset,NYSE Comp,4
+day,2026-11-24,asset,Nat Gas,43
+day,2026-11-24,asset,Nikkei,5
+day,2026-11-24,asset,OPEN,12
+day,2026-11-24,asset,PLTR,6
+day,2026-11-24,asset,RKLB,17
+day,2026-11-24,asset,Russell 2000,21
+day,2026-11-24,asset,S&P 500,239
+day,2026-11-24,asset,SOL,1205
+day,2026-11-24,asset,SPCX,10
+day,2026-11-24,asset,Silver,26
+day,2026-11-24,asset,TSLA,47
+day,2026-11-24,asset,USD/BRL,7
+day,2026-11-24,asset,USD/CHF,6
+day,2026-11-24,asset,USD/JPY,2
+day,2026-11-24,asset,USD/KRW,2
+day,2026-11-24,asset,USD/MXN,5
+day,2026-11-24,asset,USD/NOK,6
+day,2026-11-24,asset,USD/SEK,6
+day,2026-11-24,asset,USD/TRY,2
+day,2026-11-24,asset,USD/ZAR,5
+day,2026-11-24,asset,WTI Oil,51
+day,2026-11-24,asset,XRP,788
+day,2026-11-24,asset,ZEC,28
+day,2026-11-24,class,Commodities,120
+day,2026-11-24,class,Crypto,12039
+day,2026-11-24,class,Equities,367
+day,2026-11-24,class,FX & Rates,25
+day,2026-11-24,duration,15m,3003
+day,2026-11-24,duration,1d,2151
+day,2026-11-24,duration,1h,963
+day,2026-11-24,duration,4h,319
+day,2026-11-24,duration,5m,8587
+day,2026-11-24,market,AAPL 1d,37
+day,2026-11-24,market,ABNB 1d,4
+day,2026-11-24,market,AMZN 1d,47
+day,2026-11-24,market,BNB 15m,173
+day,2026-11-24,market,BNB 1h,88
+day,2026-11-24,market,BNB 4h,44
+day,2026-11-24,market,BNB 5m,268
+day,2026-11-24,market,BTC 15m,2656
+day,2026-11-24,market,BTC 1d,1608
+day,2026-11-24,market,BTC 1h,797
+day,2026-11-24,market,BTC 4h,267
+day,2026-11-24,market,BTC 5m,8095
+day,2026-11-24,market,COIN 1d,10
+day,2026-11-24,market,DAX 1d,2
+day,2026-11-24,market,DOGE 15m,190
+day,2026-11-24,market,DOGE 1h,67
+day,2026-11-24,market,DOGE 4h,33
+day,2026-11-24,market,DOGE 5m,301
+day,2026-11-24,market,DXY 1d,11
+day,2026-11-24,market,Dow 1d,11
+day,2026-11-24,market,ETH 15m,901
+day,2026-11-24,market,ETH 1d,595
+day,2026-11-24,market,ETH 1h,343
+day,2026-11-24,market,ETH 4h,125
+day,2026-11-24,market,ETH 5m,1626
+day,2026-11-24,market,EUR/USD 1d,7
+day,2026-11-24,market,EWY 1d,8
+day,2026-11-24,market,FTSE 100 1d,5
+day,2026-11-24,market,GBP/USD 1d,11
+day,2026-11-24,market,GOOGL 1d,51
+day,2026-11-24,market,Gold 1d,44
+day,2026-11-24,market,HOOD 1d,18
+day,2026-11-24,market,HYPE 15m,116
+day,2026-11-24,market,HYPE 1h,20
+day,2026-11-24,market,HYPE 4h,15
+day,2026-11-24,market,HYPE 5m,179
+day,2026-11-24,market,Hang Seng 1d,2
+day,2026-11-24,market,META 1d,64
+day,2026-11-24,market,MSFT 1d,46
+day,2026-11-24,market,MU 1d,12
+day,2026-11-24,market,NFLX 1d,8
+day,2026-11-24,market,NVDA 1d,158
+day,2026-11-24,market,NYSE Comp 1d,4
+day,2026-11-24,market,Nat Gas 15m,21
+day,2026-11-24,market,Nat Gas 1d,3
+day,2026-11-24,market,Nat Gas 1h,29
+day,2026-11-24,market,Nikkei 1d,5
+day,2026-11-24,market,OPEN 1d,12
+day,2026-11-24,market,PLTR 1d,6
+day,2026-11-24,market,RKLB 1d,17
+day,2026-11-24,market,Russell 2000 1d,21
+day,2026-11-24,market,S&P 500 1d,239
+day,2026-11-24,market,SOL 15m,384
+day,2026-11-24,market,SOL 1d,186
+day,2026-11-24,market,SOL 1h,152
+day,2026-11-24,market,SOL 4h,88
+day,2026-11-24,market,SOL 5m,747
+day,2026-11-24,market,SPCX 1d,10
+day,2026-11-24,market,Silver 1d,26
+day,2026-11-24,market,TSLA 1d,47
+day,2026-11-24,market,USD/BRL 1d,7
+day,2026-11-24,market,USD/CHF 1d,6
+day,2026-11-24,market,USD/JPY 1d,2
+day,2026-11-24,market,USD/KRW 1d,2
+day,2026-11-24,market,USD/MXN 1d,5
+day,2026-11-24,market,USD/NOK 1d,6
+day,2026-11-24,market,USD/SEK 1d,6
+day,2026-11-24,market,USD/TRY 1d,2
+day,2026-11-24,market,USD/ZAR 1d,5
+day,2026-11-24,market,WTI Oil 15m,36
+day,2026-11-24,market,WTI Oil 1h,24
+day,2026-11-24,market,XRP 15m,286
+day,2026-11-24,market,XRP 1d,94
+day,2026-11-24,market,XRP 1h,120
+day,2026-11-24,market,XRP 4h,72
+day,2026-11-24,market,XRP 5m,474
+day,2026-11-24,market,ZEC 15m,19
+day,2026-11-24,market,ZEC 4h,4
+day,2026-11-24,market,ZEC 5m,17
+day,2026-11-24,total,All,12287
+day,2026-11-24,type,Range,468
+day,2026-11-24,type,Strike,1813
+day,2026-11-24,type,Up/Down,10658
+day,2026-11-25,asset,AAPL,79
+day,2026-11-25,asset,ABNB,13
+day,2026-11-25,asset,AMZN,56
+day,2026-11-25,asset,BNB,449
+day,2026-11-25,asset,BTC,10757
+day,2026-11-25,asset,COIN,19
+day,2026-11-25,asset,DAX,2
+day,2026-11-25,asset,DOGE,481
+day,2026-11-25,asset,DXY,11
+day,2026-11-25,asset,Dow,12
+day,2026-11-25,asset,ETH,2776
+day,2026-11-25,asset,EUR/USD,5
+day,2026-11-25,asset,EWY,13
+day,2026-11-25,asset,FTSE 100,2
+day,2026-11-25,asset,GBP/USD,2
+day,2026-11-25,asset,GOOGL,50
+day,2026-11-25,asset,Gold,61
+day,2026-11-25,asset,HOOD,13
+day,2026-11-25,asset,HYPE,262
+day,2026-11-25,asset,Hang Seng,2
+day,2026-11-25,asset,META,64
+day,2026-11-25,asset,MSFT,46
+day,2026-11-25,asset,MU,24
+day,2026-11-25,asset,NFLX,28
+day,2026-11-25,asset,NVDA,132
+day,2026-11-25,asset,NYSE Comp,2
+day,2026-11-25,asset,Nat Gas,44
+day,2026-11-25,asset,Nikkei,6
+day,2026-11-25,asset,OPEN,14
+day,2026-11-25,asset,PLTR,21
+day,2026-11-25,asset,RKLB,20
+day,2026-11-25,asset,Russell 2000,14
+day,2026-11-25,asset,S&P 500,275
+day,2026-11-25,asset,SOL,1440
+day,2026-11-25,asset,SPCX,30
+day,2026-11-25,asset,Silver,35
+day,2026-11-25,asset,TSLA,54
+day,2026-11-25,asset,USD/BRL,5
+day,2026-11-25,asset,USD/CHF,5
+day,2026-11-25,asset,USD/JPY,2
+day,2026-11-25,asset,USD/KRW,5
+day,2026-11-25,asset,USD/MXN,5
+day,2026-11-25,asset,USD/NOK,8
+day,2026-11-25,asset,USD/SEK,2
+day,2026-11-25,asset,USD/TRY,2
+day,2026-11-25,asset,USD/ZAR,2
+day,2026-11-25,asset,WTI Oil,70
+day,2026-11-25,asset,XRP,903
+day,2026-11-25,asset,ZEC,36
+day,2026-11-25,class,Commodities,156
+day,2026-11-25,class,Crypto,11774
+day,2026-11-25,class,Equities,419
+day,2026-11-25,class,FX & Rates,18
+day,2026-11-25,duration,15m,3020
+day,2026-11-25,duration,1d,2020
+day,2026-11-25,duration,1h,1008
+day,2026-11-25,duration,4h,390
+day,2026-11-25,duration,5m,8533
+day,2026-11-25,market,AAPL 1d,79
+day,2026-11-25,market,ABNB 1d,13
+day,2026-11-25,market,AMZN 1d,56
+day,2026-11-25,market,BNB 15m,194
+day,2026-11-25,market,BNB 1h,70
+day,2026-11-25,market,BNB 4h,47
+day,2026-11-25,market,BNB 5m,284
+day,2026-11-25,market,BTC 15m,2643
+day,2026-11-25,market,BTC 1d,1493
+day,2026-11-25,market,BTC 1h,846
+day,2026-11-25,market,BTC 4h,328
+day,2026-11-25,market,BTC 5m,7789
+day,2026-11-25,market,COIN 1d,19
+day,2026-11-25,market,DAX 1d,2
+day,2026-11-25,market,DOGE 15m,184
+day,2026-11-25,market,DOGE 1h,60
+day,2026-11-25,market,DOGE 4h,38
+day,2026-11-25,market,DOGE 5m,329
+day,2026-11-25,market,DXY 1d,11
+day,2026-11-25,market,Dow 1d,12
+day,2026-11-25,market,ETH 15m,917
+day,2026-11-25,market,ETH 1d,473
+day,2026-11-25,market,ETH 1h,330
+day,2026-11-25,market,ETH 4h,143
+day,2026-11-25,market,ETH 5m,1668
+day,2026-11-25,market,EUR/USD 1d,5
+day,2026-11-25,market,EWY 1d,13
+day,2026-11-25,market,FTSE 100 1d,2
+day,2026-11-25,market,GBP/USD 1d,2
+day,2026-11-25,market,GOOGL 1d,50
+day,2026-11-25,market,Gold 1d,61
+day,2026-11-25,market,HOOD 1d,13
+day,2026-11-25,market,HYPE 15m,114
+day,2026-11-25,market,HYPE 1h,29
+day,2026-11-25,market,HYPE 4h,11
+day,2026-11-25,market,HYPE 5m,192
+day,2026-11-25,market,Hang Seng 1d,2
+day,2026-11-25,market,META 1d,64
+day,2026-11-25,market,MSFT 1d,46
+day,2026-11-25,market,MU 1d,24
+day,2026-11-25,market,NFLX 1d,28
+day,2026-11-25,market,NVDA 1d,132
+day,2026-11-25,market,NYSE Comp 1d,2
+day,2026-11-25,market,Nat Gas 15m,27
+day,2026-11-25,market,Nat Gas 1d,2
+day,2026-11-25,market,Nat Gas 1h,25
+day,2026-11-25,market,Nikkei 1d,6
+day,2026-11-25,market,OPEN 1d,14
+day,2026-11-25,market,PLTR 1d,21
+day,2026-11-25,market,RKLB 1d,20
+day,2026-11-25,market,Russell 2000 1d,14
+day,2026-11-25,market,S&P 500 1d,275
+day,2026-11-25,market,SOL 15m,430
+day,2026-11-25,market,SOL 1d,183
+day,2026-11-25,market,SOL 1h,163
+day,2026-11-25,market,SOL 4h,90
+day,2026-11-25,market,SOL 5m,948
+day,2026-11-25,market,SPCX 1d,30
+day,2026-11-25,market,Silver 1d,35
+day,2026-11-25,market,TSLA 1d,54
+day,2026-11-25,market,USD/BRL 1d,5
+day,2026-11-25,market,USD/CHF 1d,5
+day,2026-11-25,market,USD/JPY 1d,2
+day,2026-11-25,market,USD/KRW 1d,5
+day,2026-11-25,market,USD/MXN 1d,5
+day,2026-11-25,market,USD/NOK 1d,8
+day,2026-11-25,market,USD/SEK 1d,2
+day,2026-11-25,market,USD/TRY 1d,2
+day,2026-11-25,market,USD/ZAR 1d,2
+day,2026-11-25,market,WTI Oil 15m,38
+day,2026-11-25,market,WTI Oil 1h,41
+day,2026-11-25,market,XRP 15m,326
+day,2026-11-25,market,XRP 1d,106
+day,2026-11-25,market,XRP 1h,130
+day,2026-11-25,market,XRP 4h,80
+day,2026-11-25,market,XRP 5m,539
+day,2026-11-25,market,ZEC 15m,22
+day,2026-11-25,market,ZEC 4h,3
+day,2026-11-25,market,ZEC 5m,26
+day,2026-11-25,total,All,12056
+day,2026-11-25,type,Range,366
+day,2026-11-25,type,Strike,1763
+day,2026-11-25,type,Up/Down,10630
+day,2026-11-26,asset,AAPL,6
+day,2026-11-26,asset,AMZN,2
+day,2026-11-26,asset,BNB,455
+day,2026-11-26,asset,BTC,10890
+day,2026-11-26,asset,DOGE,506
+day,2026-11-26,asset,ETH,2800
+day,2026-11-26,asset,Gold,13
+day,2026-11-26,asset,HYPE,302
+day,2026-11-26,asset,Hang Seng,4
+day,2026-11-26,asset,MSFT,5
+day,2026-11-26,asset,NFLX,3
+day,2026-11-26,asset,NVDA,32
+day,2026-11-26,asset,Nat Gas,37
+day,2026-11-26,asset,S&P 500,37
+day,2026-11-26,asset,SOL,1483
+day,2026-11-26,asset,TSLA,2
+day,2026-11-26,asset,USD/BRL,2
+day,2026-11-26,asset,WTI Oil,93
+day,2026-11-26,asset,XRP,906
+day,2026-11-26,asset,ZEC,33
+day,2026-11-26,class,Commodities,115
+day,2026-11-26,class,Crypto,11783
+day,2026-11-26,class,Equities,73
+day,2026-11-26,class,FX & Rates,2
+day,2026-11-26,duration,15m,2986
+day,2026-11-26,duration,1d,1560
+day,2026-11-26,duration,1h,1046
+day,2026-11-26,duration,4h,357
+day,2026-11-26,duration,5m,8448
+day,2026-11-26,market,AAPL 1d,6
+day,2026-11-26,market,AMZN 1d,2
+day,2026-11-26,market,BNB 15m,182
+day,2026-11-26,market,BNB 1h,101
+day,2026-11-26,market,BNB 4h,52
+day,2026-11-26,market,BNB 5m,283
+day,2026-11-26,market,BTC 15m,2595
+day,2026-11-26,market,BTC 1d,1339
+day,2026-11-26,market,BTC 1h,867
+day,2026-11-26,market,BTC 4h,290
+day,2026-11-26,market,BTC 5m,7797
+day,2026-11-26,market,DOGE 15m,199
+day,2026-11-26,market,DOGE 1h,66
+day,2026-11-26,market,DOGE 4h,37
+day,2026-11-26,market,DOGE 5m,352
+day,2026-11-26,market,ETH 15m,947
+day,2026-11-26,market,ETH 1d,430
+day,2026-11-26,market,ETH 1h,367
+day,2026-11-26,market,ETH 4h,141
+day,2026-11-26,market,ETH 5m,1770
+day,2026-11-26,market,Gold 1d,13
+day,2026-11-26,market,HYPE 15m,136
+day,2026-11-26,market,HYPE 1h,37
+day,2026-11-26,market,HYPE 4h,19
+day,2026-11-26,market,HYPE 5m,207
+day,2026-11-26,market,Hang Seng 1d,4
+day,2026-11-26,market,MSFT 1d,5
+day,2026-11-26,market,NFLX 1d,3
+day,2026-11-26,market,NVDA 1d,32
+day,2026-11-26,market,Nat Gas 15m,24
+day,2026-11-26,market,Nat Gas 1h,15
+day,2026-11-26,market,S&P 500 1d,37
+day,2026-11-26,market,SOL 15m,446
+day,2026-11-26,market,SOL 1d,178
+day,2026-11-26,market,SOL 1h,170
+day,2026-11-26,market,SOL 4h,80
+day,2026-11-26,market,SOL 5m,1013
+day,2026-11-26,market,TSLA 1d,2
+day,2026-11-26,market,USD/BRL 1d,2
+day,2026-11-26,market,WTI Oil 15m,49
+day,2026-11-26,market,WTI Oil 1h,53
+day,2026-11-26,market,XRP 15m,336
+day,2026-11-26,market,XRP 1d,96
+day,2026-11-26,market,XRP 1h,124
+day,2026-11-26,market,XRP 4h,81
+day,2026-11-26,market,XRP 5m,543
+day,2026-11-26,market,ZEC 15m,18
+day,2026-11-26,market,ZEC 4h,8
+day,2026-11-26,market,ZEC 5m,21
+day,2026-11-26,total,All,11858
+day,2026-11-26,type,Range,362
+day,2026-11-26,type,Strike,1428
+day,2026-11-26,type,Up/Down,10454
+day,2026-11-27,asset,AAPL,42
+day,2026-11-27,asset,ABNB,5
+day,2026-11-27,asset,AMZN,51
+day,2026-11-27,asset,BNB,457
+day,2026-11-27,asset,BTC,11353
+day,2026-11-27,asset,COIN,8
+day,2026-11-27,asset,DAX,2
+day,2026-11-27,asset,DOGE,495
+day,2026-11-27,asset,DXY,3
+day,2026-11-27,asset,Dow,6
+day,2026-11-27,asset,ETH,2843
+day,2026-11-27,asset,EUR/USD,3
+day,2026-11-27,asset,EWY,18
+day,2026-11-27,asset,FTSE 100,2
+day,2026-11-27,asset,GBP/USD,2
+day,2026-11-27,asset,GOOGL,32
+day,2026-11-27,asset,Gold,47
+day,2026-11-27,asset,HOOD,21
+day,2026-11-27,asset,HYPE,328
+day,2026-11-27,asset,Hang Seng,9
+day,2026-11-27,asset,META,25
+day,2026-11-27,asset,MSFT,40
+day,2026-11-27,asset,MU,19
+day,2026-11-27,asset,NFLX,13
+day,2026-11-27,asset,NVDA,84
+day,2026-11-27,asset,NYSE Comp,2
+day,2026-11-27,asset,Nat Gas,42
+day,2026-11-27,asset,Nikkei,8
+day,2026-11-27,asset,OPEN,4
+day,2026-11-27,asset,PLTR,17
+day,2026-11-27,asset,RKLB,11
+day,2026-11-27,asset,Russell 2000,6
+day,2026-11-27,asset,S&P 500,153
+day,2026-11-27,asset,SOL,1593
+day,2026-11-27,asset,SPCX,12
+day,2026-11-27,asset,Silver,12
+day,2026-11-27,asset,TSLA,46
+day,2026-11-27,asset,USD/BRL,8
+day,2026-11-27,asset,USD/CHF,2
+day,2026-11-27,asset,USD/JPY,3
+day,2026-11-27,asset,USD/KRW,3
+day,2026-11-27,asset,USD/MXN,4
+day,2026-11-27,asset,USD/NOK,2
+day,2026-11-27,asset,USD/SEK,2
+day,2026-11-27,asset,USD/TRY,2
+day,2026-11-27,asset,USD/ZAR,2
+day,2026-11-27,asset,WTI Oil,57
+day,2026-11-27,asset,XRP,996
+day,2026-11-27,asset,ZEC,29
+day,2026-11-27,class,Commodities,112
+day,2026-11-27,class,Crypto,12369
+day,2026-11-27,class,Equities,261
+day,2026-11-27,class,FX & Rates,13
+day,2026-11-27,duration,15m,3187
+day,2026-11-27,duration,1d,1837
+day,2026-11-27,duration,1h,1068
+day,2026-11-27,duration,4h,353
+day,2026-11-27,duration,5m,8969
+day,2026-11-27,market,AAPL 1d,42
+day,2026-11-27,market,ABNB 1d,5
+day,2026-11-27,market,AMZN 1d,51
+day,2026-11-27,market,BNB 15m,203
+day,2026-11-27,market,BNB 1h,92
+day,2026-11-27,market,BNB 4h,43
+day,2026-11-27,market,BNB 5m,298
+day,2026-11-27,market,BTC 15m,2847
+day,2026-11-27,market,BTC 1d,1456
+day,2026-11-27,market,BTC 1h,896
+day,2026-11-27,market,BTC 4h,280
+day,2026-11-27,market,BTC 5m,8286
+day,2026-11-27,market,COIN 1d,8
+day,2026-11-27,market,DAX 1d,2
+day,2026-11-27,market,DOGE 15m,210
+day,2026-11-27,market,DOGE 1h,71
+day,2026-11-27,market,DOGE 4h,42
+day,2026-11-27,market,DOGE 5m,333
+day,2026-11-27,market,DXY 1d,3
+day,2026-11-27,market,Dow 1d,6
+day,2026-11-27,market,ETH 15m,1019
+day,2026-11-27,market,ETH 1d,466
+day,2026-11-27,market,ETH 1h,353
+day,2026-11-27,market,ETH 4h,140
+day,2026-11-27,market,ETH 5m,1803
+day,2026-11-27,market,EUR/USD 1d,3
+day,2026-11-27,market,EWY 1d,18
+day,2026-11-27,market,FTSE 100 1d,2
+day,2026-11-27,market,GBP/USD 1d,2
+day,2026-11-27,market,GOOGL 1d,32
+day,2026-11-27,market,Gold 1d,47
+day,2026-11-27,market,HOOD 1d,21
+day,2026-11-27,market,HYPE 15m,148
+day,2026-11-27,market,HYPE 1h,57
+day,2026-11-27,market,HYPE 4h,19
+day,2026-11-27,market,HYPE 5m,221
+day,2026-11-27,market,Hang Seng 1d,9
+day,2026-11-27,market,META 1d,25
+day,2026-11-27,market,MSFT 1d,40
+day,2026-11-27,market,MU 1d,19
+day,2026-11-27,market,NFLX 1d,13
+day,2026-11-27,market,NVDA 1d,84
+day,2026-11-27,market,NYSE Comp 1d,2
+day,2026-11-27,market,Nat Gas 15m,21
+day,2026-11-27,market,Nat Gas 1d,3
+day,2026-11-27,market,Nat Gas 1h,23
+day,2026-11-27,market,Nikkei 1d,8
+day,2026-11-27,market,OPEN 1d,4
+day,2026-11-27,market,PLTR 1d,17
+day,2026-11-27,market,RKLB 1d,11
+day,2026-11-27,market,Russell 2000 1d,6
+day,2026-11-27,market,S&P 500 1d,153
+day,2026-11-27,market,SOL 15m,494
+day,2026-11-27,market,SOL 1d,194
+day,2026-11-27,market,SOL 1h,187
+day,2026-11-27,market,SOL 4h,94
+day,2026-11-27,market,SOL 5m,1059
+day,2026-11-27,market,SPCX 1d,12
+day,2026-11-27,market,Silver 1d,12
+day,2026-11-27,market,TSLA 1d,46
+day,2026-11-27,market,USD/BRL 1d,8
+day,2026-11-27,market,USD/CHF 1d,2
+day,2026-11-27,market,USD/JPY 1d,3
+day,2026-11-27,market,USD/KRW 1d,3
+day,2026-11-27,market,USD/MXN 1d,4
+day,2026-11-27,market,USD/NOK 1d,2
+day,2026-11-27,market,USD/SEK 1d,2
+day,2026-11-27,market,USD/TRY 1d,2
+day,2026-11-27,market,USD/ZAR 1d,2
+day,2026-11-27,market,WTI Oil 15m,37
+day,2026-11-27,market,WTI Oil 1h,27
+day,2026-11-27,market,XRP 15m,350
+day,2026-11-27,market,XRP 1d,124
+day,2026-11-27,market,XRP 1h,131
+day,2026-11-27,market,XRP 4h,82
+day,2026-11-27,market,XRP 5m,607
+day,2026-11-27,market,ZEC 15m,21
+day,2026-11-27,market,ZEC 4h,3
+day,2026-11-27,market,ZEC 5m,20
+day,2026-11-27,total,All,12518
+day,2026-11-27,type,Range,500
+day,2026-11-27,type,Strike,1552
+day,2026-11-27,type,Up/Down,11151
+day,2026-11-28,asset,AAPL,6
+day,2026-11-28,asset,BNB,488
+day,2026-11-28,asset,BTC,10335
+day,2026-11-28,asset,DOGE,537
+day,2026-11-28,asset,ETH,2737
+day,2026-11-28,asset,GBP/USD,2
+day,2026-11-28,asset,GOOGL,4
+day,2026-11-28,asset,Gold,3
+day,2026-11-28,asset,HYPE,313
+day,2026-11-28,asset,META,3
+day,2026-11-28,asset,MSFT,4
+day,2026-11-28,asset,NVDA,20
+day,2026-11-28,asset,PLTR,2
+day,2026-11-28,asset,S&P 500,14
+day,2026-11-28,asset,SOL,1571
+day,2026-11-28,asset,TSLA,2
+day,2026-11-28,asset,USD/MXN,2
+day,2026-11-28,asset,USD/SEK,2
+day,2026-11-28,asset,XRP,1016
+day,2026-11-28,asset,ZEC,41
+day,2026-11-28,class,Commodities,3
+day,2026-11-28,class,Crypto,11198
+day,2026-11-28,class,Equities,41
+day,2026-11-28,class,FX & Rates,2
+day,2026-11-28,duration,15m,2972
+day,2026-11-28,duration,1d,1048
+day,2026-11-28,duration,1h,923
+day,2026-11-28,duration,4h,320
+day,2026-11-28,duration,5m,8599
+day,2026-11-28,market,AAPL 1d,6
+day,2026-11-28,market,BNB 15m,198
+day,2026-11-28,market,BNB 1h,87
+day,2026-11-28,market,BNB 4h,50
+day,2026-11-28,market,BNB 5m,324
+day,2026-11-28,market,BTC 15m,2655
+day,2026-11-28,market,BTC 1d,872
+day,2026-11-28,market,BTC 1h,788
+day,2026-11-28,market,BTC 4h,264
+day,2026-11-28,market,BTC 5m,7910
+day,2026-11-28,market,DOGE 15m,197
+day,2026-11-28,market,DOGE 1h,62
+day,2026-11-28,market,DOGE 4h,40
+day,2026-11-28,market,DOGE 5m,380
+day,2026-11-28,market,ETH 15m,936
+day,2026-11-28,market,ETH 1d,337
+day,2026-11-28,market,ETH 1h,336
+day,2026-11-28,market,ETH 4h,138
+day,2026-11-28,market,ETH 5m,1749
+day,2026-11-28,market,GBP/USD 1d,2
+day,2026-11-28,market,GOOGL 1d,4
+day,2026-11-28,market,Gold 1d,3
+day,2026-11-28,market,HYPE 15m,154
+day,2026-11-28,market,HYPE 1h,28
+day,2026-11-28,market,HYPE 4h,18
+day,2026-11-28,market,HYPE 5m,211
+day,2026-11-28,market,META 1d,3
+day,2026-11-28,market,MSFT 1d,4
+day,2026-11-28,market,NVDA 1d,20
+day,2026-11-28,market,PLTR 1d,2
+day,2026-11-28,market,S&P 500 1d,14
+day,2026-11-28,market,SOL 15m,434
+day,2026-11-28,market,SOL 1d,150
+day,2026-11-28,market,SOL 1h,157
+day,2026-11-28,market,SOL 4h,85
+day,2026-11-28,market,SOL 5m,1114
+day,2026-11-28,market,TSLA 1d,2
+day,2026-11-28,market,USD/MXN 1d,2
+day,2026-11-28,market,USD/SEK 1d,2
+day,2026-11-28,market,XRP 15m,312
+day,2026-11-28,market,XRP 1d,119
+day,2026-11-28,market,XRP 1h,136
+day,2026-11-28,market,XRP 4h,96
+day,2026-11-28,market,XRP 5m,632
+day,2026-11-28,market,ZEC 15m,25
+day,2026-11-28,market,ZEC 4h,3
+day,2026-11-28,market,ZEC 5m,30
+day,2026-11-28,total,All,11221
+day,2026-11-28,type,Range,312
+day,2026-11-28,type,Strike,939
+day,2026-11-28,type,Up/Down,10325
+day,2026-11-29,asset,AAPL,3
+day,2026-11-29,asset,AMZN,7
+day,2026-11-29,asset,BNB,507
+day,2026-11-29,asset,BTC,10662
+day,2026-11-29,asset,DAX,2
+day,2026-11-29,asset,DOGE,575
+day,2026-11-29,asset,ETH,2881
+day,2026-11-29,asset,GBP/USD,7
+day,2026-11-29,asset,GOOGL,6
+day,2026-11-29,asset,Gold,5
+day,2026-11-29,asset,HYPE,301
+day,2026-11-29,asset,META,2
+day,2026-11-29,asset,MSFT,8
+day,2026-11-29,asset,NVDA,21
+day,2026-11-29,asset,Nat Gas,2
+day,2026-11-29,asset,OPEN,5
+day,2026-11-29,asset,S&P 500,46
+day,2026-11-29,asset,SOL,1571
+day,2026-11-29,asset,SPCX,10
+day,2026-11-29,asset,Silver,2
+day,2026-11-29,asset,TSLA,8
+day,2026-11-29,asset,USD/JPY,2
+day,2026-11-29,asset,USD/MXN,7
+day,2026-11-29,asset,USD/SEK,7
+day,2026-11-29,asset,WTI Oil,3
+day,2026-11-29,asset,XRP,995
+day,2026-11-29,asset,ZEC,44
+day,2026-11-29,class,Commodities,12
+day,2026-11-29,class,Crypto,11793
+day,2026-11-29,class,Equities,91
+day,2026-11-29,class,FX & Rates,9
+day,2026-11-29,duration,15m,2968
+day,2026-11-29,duration,1d,1578
+day,2026-11-29,duration,1h,963
+day,2026-11-29,duration,4h,363
+day,2026-11-29,duration,5m,8641
+day,2026-11-29,market,AAPL 1d,3
+day,2026-11-29,market,AMZN 1d,7
+day,2026-11-29,market,BNB 15m,209
+day,2026-11-29,market,BNB 1h,98
+day,2026-11-29,market,BNB 4h,71
+day,2026-11-29,market,BNB 5m,335
+day,2026-11-29,market,BTC 15m,2592
+day,2026-11-29,market,BTC 1d,1320
+day,2026-11-29,market,BTC 1h,809
+day,2026-11-29,market,BTC 4h,287
+day,2026-11-29,market,BTC 5m,7909
+day,2026-11-29,market,DAX 1d,2
+day,2026-11-29,market,DOGE 15m,221
+day,2026-11-29,market,DOGE 1h,71
+day,2026-11-29,market,DOGE 4h,56
+day,2026-11-29,market,DOGE 5m,393
+day,2026-11-29,market,ETH 15m,1011
+day,2026-11-29,market,ETH 1d,434
+day,2026-11-29,market,ETH 1h,353
+day,2026-11-29,market,ETH 4h,142
+day,2026-11-29,market,ETH 5m,1840
+day,2026-11-29,market,GBP/USD 1d,7
+day,2026-11-29,market,GOOGL 1d,6
+day,2026-11-29,market,Gold 1d,5
+day,2026-11-29,market,HYPE 15m,141
+day,2026-11-29,market,HYPE 1h,39
+day,2026-11-29,market,HYPE 4h,17
+day,2026-11-29,market,HYPE 5m,208
+day,2026-11-29,market,META 1d,2
+day,2026-11-29,market,MSFT 1d,8
+day,2026-11-29,market,NVDA 1d,21
+day,2026-11-29,market,Nat Gas 15m,2
+day,2026-11-29,market,OPEN 1d,5
+day,2026-11-29,market,S&P 500 1d,46
+day,2026-11-29,market,SOL 15m,502
+day,2026-11-29,market,SOL 1d,168
+day,2026-11-29,market,SOL 1h,202
+day,2026-11-29,market,SOL 4h,100
+day,2026-11-29,market,SOL 5m,1054
+day,2026-11-29,market,SPCX 1d,10
+day,2026-11-29,market,Silver 1d,2
+day,2026-11-29,market,TSLA 1d,8
+day,2026-11-29,market,USD/JPY 1d,2
+day,2026-11-29,market,USD/MXN 1d,7
+day,2026-11-29,market,USD/SEK 1d,7
+day,2026-11-29,market,WTI Oil 15m,3
+day,2026-11-29,market,XRP 15m,387
+day,2026-11-29,market,XRP 1d,108
+day,2026-11-29,market,XRP 1h,155
+day,2026-11-29,market,XRP 4h,95
+day,2026-11-29,market,XRP 5m,595
+day,2026-11-29,market,ZEC 15m,29
+day,2026-11-29,market,ZEC 4h,7
+day,2026-11-29,market,ZEC 5m,29
+day,2026-11-29,total,All,11916
+day,2026-11-29,type,Range,336
+day,2026-11-29,type,Strike,1483
+day,2026-11-29,type,Up/Down,10296
+day,2026-11-30,asset,AAPL,62
+day,2026-11-30,asset,ABNB,3
+day,2026-11-30,asset,AMZN,44
+day,2026-11-30,asset,BNB,540
+day,2026-11-30,asset,BTC,11213
+day,2026-11-30,asset,COIN,14
+day,2026-11-30,asset,DAX,6
+day,2026-11-30,asset,DOGE,636
+day,2026-11-30,asset,DXY,3
+day,2026-11-30,asset,Dow,5
+day,2026-11-30,asset,ETH,2938
+day,2026-11-30,asset,EUR/USD,3
+day,2026-11-30,asset,EWY,11
+day,2026-11-30,asset,FTSE 100,2
+day,2026-11-30,asset,GBP/USD,8
+day,2026-11-30,asset,GOOGL,68
+day,2026-11-30,asset,Gold,40
+day,2026-11-30,asset,HOOD,8
+day,2026-11-30,asset,HYPE,329
+day,2026-11-30,asset,Hang Seng,5
+day,2026-11-30,asset,META,75
+day,2026-11-30,asset,MSFT,62
+day,2026-11-30,asset,MU,31
+day,2026-11-30,asset,NFLX,35
+day,2026-11-30,asset,NVDA,125
+day,2026-11-30,asset,NYSE Comp,2
+day,2026-11-30,asset,Nat Gas,60
+day,2026-11-30,asset,Nikkei,4
+day,2026-11-30,asset,OPEN,19
+day,2026-11-30,asset,PLTR,47
+day,2026-11-30,asset,RKLB,14
+day,2026-11-30,asset,Russell 2000,15
+day,2026-11-30,asset,S&P 500,215
+day,2026-11-30,asset,SOL,1575
+day,2026-11-30,asset,SPCX,33
+day,2026-11-30,asset,Silver,13
+day,2026-11-30,asset,TSLA,77
+day,2026-11-30,asset,USD/BRL,2
+day,2026-11-30,asset,USD/CHF,2
+day,2026-11-30,asset,USD/JPY,2
+day,2026-11-30,asset,USD/KRW,2
+day,2026-11-30,asset,USD/MXN,8
+day,2026-11-30,asset,USD/NOK,2
+day,2026-11-30,asset,USD/SEK,7
+day,2026-11-30,asset,USD/TRY,2
+day,2026-11-30,asset,USD/ZAR,2
+day,2026-11-30,asset,WTI Oil,70
+day,2026-11-30,asset,XRP,1051
+day,2026-11-30,asset,ZEC,45
+day,2026-11-30,class,Commodities,130
+day,2026-11-30,class,Crypto,12192
+day,2026-11-30,class,Equities,386
+day,2026-11-30,class,FX & Rates,11
+day,2026-11-30,duration,15m,2999
+day,2026-11-30,duration,1d,1758
+day,2026-11-30,duration,1h,1079
+day,2026-11-30,duration,4h,398
+day,2026-11-30,duration,5m,9119
+day,2026-11-30,market,AAPL 1d,62
+day,2026-11-30,market,ABNB 1d,3
+day,2026-11-30,market,AMZN 1d,44
+day,2026-11-30,market,BNB 15m,232
+day,2026-11-30,market,BNB 1h,107
+day,2026-11-30,market,BNB 4h,49
+day,2026-11-30,market,BNB 5m,340
+day,2026-11-30,market,BTC 15m,2560
+day,2026-11-30,market,BTC 1d,1279
+day,2026-11-30,market,BTC 1h,855
+day,2026-11-30,market,BTC 4h,313
+day,2026-11-30,market,BTC 5m,8393
+day,2026-11-30,market,COIN 1d,14
+day,2026-11-30,market,DAX 1d,6
+day,2026-11-30,market,DOGE 15m,261
+day,2026-11-30,market,DOGE 1h,108
+day,2026-11-30,market,DOGE 4h,33
+day,2026-11-30,market,DOGE 5m,431
+day,2026-11-30,market,DXY 1d,3
+day,2026-11-30,market,Dow 1d,5
+day,2026-11-30,market,ETH 15m,1059
+day,2026-11-30,market,ETH 1d,480
+day,2026-11-30,market,ETH 1h,383
+day,2026-11-30,market,ETH 4h,147
+day,2026-11-30,market,ETH 5m,1855
+day,2026-11-30,market,EUR/USD 1d,3
+day,2026-11-30,market,EWY 1d,11
+day,2026-11-30,market,FTSE 100 1d,2
+day,2026-11-30,market,GBP/USD 1d,8
+day,2026-11-30,market,GOOGL 1d,68
+day,2026-11-30,market,Gold 1d,40
+day,2026-11-30,market,HOOD 1d,8
+day,2026-11-30,market,HYPE 15m,144
+day,2026-11-30,market,HYPE 1h,61
+day,2026-11-30,market,HYPE 4h,16
+day,2026-11-30,market,HYPE 5m,229
+day,2026-11-30,market,Hang Seng 1d,5
+day,2026-11-30,market,META 1d,75
+day,2026-11-30,market,MSFT 1d,62
+day,2026-11-30,market,MU 1d,31
+day,2026-11-30,market,NFLX 1d,35
+day,2026-11-30,market,NVDA 1d,125
+day,2026-11-30,market,NYSE Comp 1d,2
+day,2026-11-30,market,Nat Gas 15m,29
+day,2026-11-30,market,Nat Gas 1d,3
+day,2026-11-30,market,Nat Gas 1h,36
+day,2026-11-30,market,Nikkei 1d,4
+day,2026-11-30,market,OPEN 1d,19
+day,2026-11-30,market,PLTR 1d,47
+day,2026-11-30,market,RKLB 1d,14
+day,2026-11-30,market,Russell 2000 1d,15
+day,2026-11-30,market,S&P 500 1d,215
+day,2026-11-30,market,SOL 15m,534
+day,2026-11-30,market,SOL 1d,169
+day,2026-11-30,market,SOL 1h,196
+day,2026-11-30,market,SOL 4h,100
+day,2026-11-30,market,SOL 5m,1066
+day,2026-11-30,market,SPCX 1d,33
+day,2026-11-30,market,Silver 1d,13
+day,2026-11-30,market,TSLA 1d,77
+day,2026-11-30,market,USD/BRL 1d,2
+day,2026-11-30,market,USD/CHF 1d,2
+day,2026-11-30,market,USD/JPY 1d,2
+day,2026-11-30,market,USD/KRW 1d,2
+day,2026-11-30,market,USD/MXN 1d,8
+day,2026-11-30,market,USD/NOK 1d,2
+day,2026-11-30,market,USD/SEK 1d,7
+day,2026-11-30,market,USD/TRY 1d,2
+day,2026-11-30,market,USD/ZAR 1d,2
+day,2026-11-30,market,WTI Oil 15m,45
+day,2026-11-30,market,WTI Oil 1h,32
+day,2026-11-30,market,XRP 15m,402
+day,2026-11-30,market,XRP 1d,109
+day,2026-11-30,market,XRP 1h,134
+day,2026-11-30,market,XRP 4h,90
+day,2026-11-30,market,XRP 5m,642
+day,2026-11-30,market,ZEC 15m,28
+day,2026-11-30,market,ZEC 4h,8
+day,2026-11-30,market,ZEC 5m,22
+day,2026-11-30,total,All,12474
+day,2026-11-30,type,Range,317
+day,2026-11-30,type,Strike,1552
+day,2026-11-30,type,Up/Down,10959
+day,2026-12-01,asset,AAPL,69
+day,2026-12-01,asset,ABNB,10
+day,2026-12-01,asset,AMZN,44
+day,2026-12-01,asset,BNB,560
+day,2026-12-01,asset,BTC,10822
+day,2026-12-01,asset,COIN,13
+day,2026-12-01,asset,DAX,2
+day,2026-12-01,asset,DOGE,625
+day,2026-12-01,asset,DXY,7
+day,2026-12-01,asset,Dow,10
+day,2026-12-01,asset,ETH,3012
+day,2026-12-01,asset,EUR/USD,3
+day,2026-12-01,asset,EWY,16
+day,2026-12-01,asset,FTSE 100,2
+day,2026-12-01,asset,GBP/USD,12
+day,2026-12-01,asset,GOOGL,50
+day,2026-12-01,asset,Gold,62
+day,2026-12-01,asset,HOOD,6
+day,2026-12-01,asset,HYPE,361
+day,2026-12-01,asset,Hang Seng,6
+day,2026-12-01,asset,META,46
+day,2026-12-01,asset,MSFT,48
+day,2026-12-01,asset,MU,56
+day,2026-12-01,asset,NFLX,18
+day,2026-12-01,asset,NVDA,92
+day,2026-12-01,asset,NYSE Comp,2
+day,2026-12-01,asset,Nat Gas,60
+day,2026-12-01,asset,Nikkei,4
+day,2026-12-01,asset,OPEN,3
+day,2026-12-01,asset,PLTR,14
+day,2026-12-01,asset,RKLB,13
+day,2026-12-01,asset,Russell 2000,23
+day,2026-12-01,asset,S&P 500,220
+day,2026-12-01,asset,SOL,1709
+day,2026-12-01,asset,SPCX,18
+day,2026-12-01,asset,Silver,36
+day,2026-12-01,asset,TSLA,47
+day,2026-12-01,asset,USD/BRL,2
+day,2026-12-01,asset,USD/CHF,2
+day,2026-12-01,asset,USD/JPY,2
+day,2026-12-01,asset,USD/KRW,3
+day,2026-12-01,asset,USD/MXN,13
+day,2026-12-01,asset,USD/NOK,2
+day,2026-12-01,asset,USD/SEK,11
+day,2026-12-01,asset,USD/TRY,2
+day,2026-12-01,asset,USD/ZAR,2
+day,2026-12-01,asset,WTI Oil,83
+day,2026-12-01,asset,XRP,1059
+day,2026-12-01,asset,ZEC,46
+day,2026-12-01,class,Commodities,175
+day,2026-12-01,class,Crypto,11977
+day,2026-12-01,class,Equities,346
+day,2026-12-01,class,FX & Rates,22
+day,2026-12-01,duration,15m,2996
+day,2026-12-01,duration,1d,2017
+day,2026-12-01,duration,1h,1112
+day,2026-12-01,duration,4h,393
+day,2026-12-01,duration,5m,8778
+day,2026-12-01,market,AAPL 1d,69
+day,2026-12-01,market,ABNB 1d,10
+day,2026-12-01,market,AMZN 1d,44
+day,2026-12-01,market,BNB 15m,242
+day,2026-12-01,market,BNB 1h,85
+day,2026-12-01,market,BNB 4h,51
+day,2026-12-01,market,BNB 5m,391
+day,2026-12-01,market,BTC 15m,2557
+day,2026-12-01,market,BTC 1d,1493
+day,2026-12-01,market,BTC 1h,892
+day,2026-12-01,market,BTC 4h,285
+day,2026-12-01,market,BTC 5m,8008
+day,2026-12-01,market,COIN 1d,13
+day,2026-12-01,market,DAX 1d,2
+day,2026-12-01,market,DOGE 15m,261
+day,2026-12-01,market,DOGE 1h,73
+day,2026-12-01,market,DOGE 4h,60
+day,2026-12-01,market,DOGE 5m,430
+day,2026-12-01,market,DXY 1d,7
+day,2026-12-01,market,Dow 1d,10
+day,2026-12-01,market,ETH 15m,1003
+day,2026-12-01,market,ETH 1d,507
+day,2026-12-01,market,ETH 1h,360
+day,2026-12-01,market,ETH 4h,120
+day,2026-12-01,market,ETH 5m,1901
+day,2026-12-01,market,EUR/USD 1d,3
+day,2026-12-01,market,EWY 1d,16
+day,2026-12-01,market,FTSE 100 1d,2
+day,2026-12-01,market,GBP/USD 1d,12
+day,2026-12-01,market,GOOGL 1d,50
+day,2026-12-01,market,Gold 1d,62
+day,2026-12-01,market,HOOD 1d,6
+day,2026-12-01,market,HYPE 15m,168
+day,2026-12-01,market,HYPE 1h,50
+day,2026-12-01,market,HYPE 4h,18
+day,2026-12-01,market,HYPE 5m,253
+day,2026-12-01,market,Hang Seng 1d,6
+day,2026-12-01,market,META 1d,46
+day,2026-12-01,market,MSFT 1d,48
+day,2026-12-01,market,MU 1d,56
+day,2026-12-01,market,NFLX 1d,18
+day,2026-12-01,market,NVDA 1d,92
+day,2026-12-01,market,NYSE Comp 1d,2
+day,2026-12-01,market,Nat Gas 15m,26
+day,2026-12-01,market,Nat Gas 1d,6
+day,2026-12-01,market,Nat Gas 1h,37
+day,2026-12-01,market,Nikkei 1d,4
+day,2026-12-01,market,OPEN 1d,3
+day,2026-12-01,market,PLTR 1d,14
+day,2026-12-01,market,RKLB 1d,13
+day,2026-12-01,market,Russell 2000 1d,23
+day,2026-12-01,market,S&P 500 1d,220
+day,2026-12-01,market,SOL 15m,535
+day,2026-12-01,market,SOL 1d,206
+day,2026-12-01,market,SOL 1h,187
+day,2026-12-01,market,SOL 4h,99
+day,2026-12-01,market,SOL 5m,1148
+day,2026-12-01,market,SPCX 1d,18
+day,2026-12-01,market,Silver 1d,36
+day,2026-12-01,market,TSLA 1d,47
+day,2026-12-01,market,USD/BRL 1d,2
+day,2026-12-01,market,USD/CHF 1d,2
+day,2026-12-01,market,USD/JPY 1d,2
+day,2026-12-01,market,USD/KRW 1d,3
+day,2026-12-01,market,USD/MXN 1d,13
+day,2026-12-01,market,USD/NOK 1d,2
+day,2026-12-01,market,USD/SEK 1d,11
+day,2026-12-01,market,USD/TRY 1d,2
+day,2026-12-01,market,USD/ZAR 1d,2
+day,2026-12-01,market,WTI Oil 15m,48
+day,2026-12-01,market,WTI Oil 1h,43
+day,2026-12-01,market,XRP 15m,425
+day,2026-12-01,market,XRP 1d,84
+day,2026-12-01,market,XRP 1h,131
+day,2026-12-01,market,XRP 4h,94
+day,2026-12-01,market,XRP 5m,664
+day,2026-12-01,market,ZEC 15m,31
+day,2026-12-01,market,ZEC 4h,3
+day,2026-12-01,market,ZEC 5m,25
+day,2026-12-01,total,All,12215
+day,2026-12-01,type,Range,375
+day,2026-12-01,type,Strike,1770
+day,2026-12-01,type,Up/Down,10683
+day,2026-12-02,asset,AAPL,27
+day,2026-12-02,asset,ABNB,2
+day,2026-12-02,asset,AMZN,23
+day,2026-12-02,asset,BNB,567
+day,2026-12-02,asset,BTC,9604
+day,2026-12-02,asset,COIN,3
+day,2026-12-02,asset,DAX,2
+day,2026-12-02,asset,DOGE,620
+day,2026-12-02,asset,DXY,2
+day,2026-12-02,asset,Dow,3
+day,2026-12-02,asset,ETH,2742
+day,2026-12-02,asset,EUR/USD,3
+day,2026-12-02,asset,EWY,12
+day,2026-12-02,asset,FTSE 100,2
+day,2026-12-02,asset,GBP/USD,2
+day,2026-12-02,asset,GOOGL,10
+day,2026-12-02,asset,Gold,56
+day,2026-12-02,asset,HOOD,3
+day,2026-12-02,asset,HYPE,330
+day,2026-12-02,asset,Hang Seng,2
+day,2026-12-02,asset,META,25
+day,2026-12-02,asset,MSFT,25
+day,2026-12-02,asset,MU,21
+day,2026-12-02,asset,NFLX,7
+day,2026-12-02,asset,NVDA,67
+day,2026-12-02,asset,NYSE Comp,2
+day,2026-12-02,asset,Nat Gas,40
+day,2026-12-02,asset,Nikkei,7
+day,2026-12-02,asset,OPEN,2
+day,2026-12-02,asset,PLTR,12
+day,2026-12-02,asset,RKLB,15
+day,2026-12-02,asset,Russell 2000,6
+day,2026-12-02,asset,S&P 500,175
+day,2026-12-02,asset,SOL,1648
+day,2026-12-02,asset,SPCX,11
+day,2026-12-02,asset,Silver,21
+day,2026-12-02,asset,TSLA,54
+day,2026-12-02,asset,USD/BRL,2
+day,2026-12-02,asset,USD/CHF,3
+day,2026-12-02,asset,USD/JPY,2
+day,2026-12-02,asset,USD/KRW,2
+day,2026-12-02,asset,USD/MXN,4
+day,2026-12-02,asset,USD/NOK,2
+day,2026-12-02,asset,USD/SEK,2
+day,2026-12-02,asset,USD/TRY,2
+day,2026-12-02,asset,USD/ZAR,5
+day,2026-12-02,asset,WTI Oil,48
+day,2026-12-02,asset,XRP,1010
+day,2026-12-02,asset,ZEC,36
+day,2026-12-02,class,Commodities,116
+day,2026-12-02,class,Crypto,10640
+day,2026-12-02,class,Equities,244
+day,2026-12-02,class,FX & Rates,8
+day,2026-12-02,duration,15m,2580
+day,2026-12-02,duration,1d,1799
+day,2026-12-02,duration,1h,945
+day,2026-12-02,duration,4h,342
+day,2026-12-02,duration,5m,7841
+day,2026-12-02,market,AAPL 1d,27
+day,2026-12-02,market,ABNB 1d,2
+day,2026-12-02,market,AMZN 1d,23
+day,2026-12-02,market,BNB 15m,243
+day,2026-12-02,market,BNB 1h,77
+day,2026-12-02,market,BNB 4h,44
+day,2026-12-02,market,BNB 5m,413
+day,2026-12-02,market,BTC 15m,2149
+day,2026-12-02,market,BTC 1d,1394
+day,2026-12-02,market,BTC 1h,800
+day,2026-12-02,market,BTC 4h,273
+day,2026-12-02,market,BTC 5m,7133
+day,2026-12-02,market,COIN 1d,3
+day,2026-12-02,market,DAX 1d,2
+day,2026-12-02,market,DOGE 15m,278
+day,2026-12-02,market,DOGE 1h,55
+day,2026-12-02,market,DOGE 4h,44
+day,2026-12-02,market,DOGE 5m,463
+day,2026-12-02,market,DXY 1d,2
+day,2026-12-02,market,Dow 1d,3
+day,2026-12-02,market,ETH 15m,964
+day,2026-12-02,market,ETH 1d,517
+day,2026-12-02,market,ETH 1h,323
+day,2026-12-02,market,ETH 4h,116
+day,2026-12-02,market,ETH 5m,1664
+day,2026-12-02,market,EUR/USD 1d,3
+day,2026-12-02,market,EWY 1d,12
+day,2026-12-02,market,FTSE 100 1d,2
+day,2026-12-02,market,GBP/USD 1d,2
+day,2026-12-02,market,GOOGL 1d,10
+day,2026-12-02,market,Gold 1d,56
+day,2026-12-02,market,HOOD 1d,3
+day,2026-12-02,market,HYPE 15m,173
+day,2026-12-02,market,HYPE 1h,32
+day,2026-12-02,market,HYPE 4h,11
+day,2026-12-02,market,HYPE 5m,252
+day,2026-12-02,market,Hang Seng 1d,2
+day,2026-12-02,market,META 1d,25
+day,2026-12-02,market,MSFT 1d,25
+day,2026-12-02,market,MU 1d,21
+day,2026-12-02,market,NFLX 1d,7
+day,2026-12-02,market,NVDA 1d,67
+day,2026-12-02,market,NYSE Comp 1d,2
+day,2026-12-02,market,Nat Gas 15m,31
+day,2026-12-02,market,Nat Gas 1d,3
+day,2026-12-02,market,Nat Gas 1h,14
+day,2026-12-02,market,Nikkei 1d,7
+day,2026-12-02,market,OPEN 1d,2
+day,2026-12-02,market,PLTR 1d,12
+day,2026-12-02,market,RKLB 1d,15
+day,2026-12-02,market,Russell 2000 1d,6
+day,2026-12-02,market,S&P 500 1d,175
+day,2026-12-02,market,SOL 15m,559
+day,2026-12-02,market,SOL 1d,175
+day,2026-12-02,market,SOL 1h,137
+day,2026-12-02,market,SOL 4h,81
+day,2026-12-02,market,SOL 5m,1162
+day,2026-12-02,market,SPCX 1d,11
+day,2026-12-02,market,Silver 1d,21
+day,2026-12-02,market,TSLA 1d,54
+day,2026-12-02,market,USD/BRL 1d,2
+day,2026-12-02,market,USD/CHF 1d,3
+day,2026-12-02,market,USD/JPY 1d,2
+day,2026-12-02,market,USD/KRW 1d,2
+day,2026-12-02,market,USD/MXN 1d,4
+day,2026-12-02,market,USD/NOK 1d,2
+day,2026-12-02,market,USD/SEK 1d,2
+day,2026-12-02,market,USD/TRY 1d,2
+day,2026-12-02,market,USD/ZAR 1d,5
+day,2026-12-02,market,WTI Oil 15m,40
+day,2026-12-02,market,WTI Oil 1h,17
+day,2026-12-02,market,XRP 15m,438
+day,2026-12-02,market,XRP 1d,97
+day,2026-12-02,market,XRP 1h,107
+day,2026-12-02,market,XRP 4h,82
+day,2026-12-02,market,XRP 5m,639
+day,2026-12-02,market,ZEC 15m,24
+day,2026-12-02,market,ZEC 4h,3
+day,2026-12-02,market,ZEC 5m,19
+day,2026-12-02,total,All,10814
+day,2026-12-02,type,Range,392
+day,2026-12-02,type,Strike,1560
+day,2026-12-02,type,Up/Down,9331
 month,2025-09-01,asset,BTC,17101
 month,2025-09-01,asset,ETH,11737
 month,2025-09-01,asset,PENGU,27
@@ -40447,101 +44271,292 @@ month,2026-10-01,total,All,76560
 month,2026-10-01,type,Range,3974
 month,2026-10-01,type,Strike,14859
 month,2026-10-01,type,Up/Down,63435
-month,2026-11-01,asset,AAPL,2
-month,2026-11-01,asset,AMZN,11
-month,2026-11-01,asset,BNB,575
-month,2026-11-01,asset,BTC,10345
-month,2026-11-01,asset,DOGE,548
-month,2026-11-01,asset,ETH,2805
-month,2026-11-01,asset,EWY,2
-month,2026-11-01,asset,GBP/USD,3
-month,2026-11-01,asset,GOOGL,17
-month,2026-11-01,asset,Gold,7
-month,2026-11-01,asset,HYPE,320
-month,2026-11-01,asset,META,7
-month,2026-11-01,asset,MSFT,13
-month,2026-11-01,asset,NFLX,2
-month,2026-11-01,asset,NVDA,14
-month,2026-11-01,asset,RKLB,2
-month,2026-11-01,asset,S&P 500,36
-month,2026-11-01,asset,SOL,1436
-month,2026-11-01,asset,SPCX,2
-month,2026-11-01,asset,Silver,7
-month,2026-11-01,asset,TSLA,7
-month,2026-11-01,asset,USD/MXN,2
-month,2026-11-01,asset,USD/SEK,3
-month,2026-11-01,asset,WTI Oil,53
-month,2026-11-01,asset,XRP,993
-month,2026-11-01,asset,ZEC,38
-month,2026-11-01,class,Commodities,57
-month,2026-11-01,class,Crypto,11367
-month,2026-11-01,class,Equities,70
-month,2026-11-01,class,FX & Rates,3
-month,2026-11-01,duration,15m,2989
-month,2026-11-01,duration,1d,2119
-month,2026-11-01,duration,1h,992
-month,2026-11-01,duration,4h,235
-month,2026-11-01,duration,5m,7606
-month,2026-11-01,market,AAPL 1d,2
-month,2026-11-01,market,AMZN 1d,11
-month,2026-11-01,market,BNB 15m,248
-month,2026-11-01,market,BNB 1d,21
-month,2026-11-01,market,BNB 1h,108
-month,2026-11-01,market,BNB 4h,26
-month,2026-11-01,market,BNB 5m,372
-month,2026-11-01,market,BTC 15m,2692
-month,2026-11-01,market,BTC 1d,1650
-month,2026-11-01,market,BTC 1h,866
-month,2026-11-01,market,BTC 4h,186
-month,2026-11-01,market,BTC 5m,7039
-month,2026-11-01,market,DOGE 15m,219
-month,2026-11-01,market,DOGE 1d,12
-month,2026-11-01,market,DOGE 1h,53
-month,2026-11-01,market,DOGE 4h,21
-month,2026-11-01,market,DOGE 5m,386
-month,2026-11-01,market,ETH 15m,869
-month,2026-11-01,market,ETH 1d,724
-month,2026-11-01,market,ETH 1h,359
-month,2026-11-01,market,ETH 4h,91
-month,2026-11-01,market,ETH 5m,1520
-month,2026-11-01,market,EWY 1d,2
-month,2026-11-01,market,GBP/USD 1d,3
-month,2026-11-01,market,GOOGL 1d,17
-month,2026-11-01,market,Gold 1d,7
-month,2026-11-01,market,HYPE 15m,163
-month,2026-11-01,market,HYPE 1d,2
-month,2026-11-01,market,HYPE 1h,14
-month,2026-11-01,market,HYPE 4h,8
-month,2026-11-01,market,HYPE 5m,222
-month,2026-11-01,market,META 1d,7
-month,2026-11-01,market,MSFT 1d,13
-month,2026-11-01,market,NFLX 1d,2
-month,2026-11-01,market,NVDA 1d,14
-month,2026-11-01,market,RKLB 1d,2
-month,2026-11-01,market,S&P 500 1d,36
-month,2026-11-01,market,SOL 15m,460
-month,2026-11-01,market,SOL 1d,189
-month,2026-11-01,market,SOL 1h,168
-month,2026-11-01,market,SOL 4h,44
-month,2026-11-01,market,SOL 5m,964
-month,2026-11-01,market,SPCX 1d,2
-month,2026-11-01,market,Silver 1d,7
-month,2026-11-01,market,TSLA 1d,7
-month,2026-11-01,market,USD/MXN 1d,2
-month,2026-11-01,market,USD/SEK 1d,3
-month,2026-11-01,market,WTI Oil 1d,53
-month,2026-11-01,market,XRP 15m,385
-month,2026-11-01,market,XRP 1d,99
-month,2026-11-01,market,XRP 1h,120
-month,2026-11-01,market,XRP 4h,51
-month,2026-11-01,market,XRP 5m,621
-month,2026-11-01,market,ZEC 15m,17
-month,2026-11-01,market,ZEC 4h,7
-month,2026-11-01,market,ZEC 5m,30
-month,2026-11-01,total,All,11449
-month,2026-11-01,type,Range,299
-month,2026-11-01,type,Strike,1789
-month,2026-11-01,type,Up/Down,9880
+month,2026-11-01,asset,AAPL,373
+month,2026-11-01,asset,ABNB,50
+month,2026-11-01,asset,AMZN,344
+month,2026-11-01,asset,BNB,3227
+month,2026-11-01,asset,BTC,62400
+month,2026-11-01,asset,COIN,81
+month,2026-11-01,asset,DAX,22
+month,2026-11-01,asset,DOGE,3702
+month,2026-11-01,asset,DXY,30
+month,2026-11-01,asset,Dow,77
+month,2026-11-01,asset,ETH,16722
+month,2026-11-01,asset,EUR/USD,21
+month,2026-11-01,asset,EWY,74
+month,2026-11-01,asset,FTSE 100,18
+month,2026-11-01,asset,GBP/USD,27
+month,2026-11-01,asset,GOOGL,347
+month,2026-11-01,asset,Gold,335
+month,2026-11-01,asset,HOOD,109
+month,2026-11-01,asset,HYPE,2393
+month,2026-11-01,asset,Hang Seng,22
+month,2026-11-01,asset,META,322
+month,2026-11-01,asset,MSFT,424
+month,2026-11-01,asset,MU,166
+month,2026-11-01,asset,NFLX,132
+month,2026-11-01,asset,NVDA,889
+month,2026-11-01,asset,NYSE Comp,9
+month,2026-11-01,asset,Nat Gas,207
+month,2026-11-01,asset,Nikkei,18
+month,2026-11-01,asset,OPEN,76
+month,2026-11-01,asset,PLTR,144
+month,2026-11-01,asset,RKLB,91
+month,2026-11-01,asset,Russell 2000,76
+month,2026-11-01,asset,S&P 500,1721
+month,2026-11-01,asset,SOL,8744
+month,2026-11-01,asset,SPCX,126
+month,2026-11-01,asset,Silver,157
+month,2026-11-01,asset,TSLA,355
+month,2026-11-01,asset,USD/BRL,23
+month,2026-11-01,asset,USD/CHF,12
+month,2026-11-01,asset,USD/JPY,15
+month,2026-11-01,asset,USD/KRW,10
+month,2026-11-01,asset,USD/MXN,25
+month,2026-11-01,asset,USD/NOK,12
+month,2026-11-01,asset,USD/SEK,19
+month,2026-11-01,asset,USD/TRY,12
+month,2026-11-01,asset,USD/ZAR,12
+month,2026-11-01,asset,WTI Oil,653
+month,2026-11-01,asset,XRP,5968
+month,2026-11-01,asset,ZEC,383
+month,2026-11-01,class,Commodities,977
+month,2026-11-01,class,Crypto,66736
+month,2026-11-01,class,Equities,2545
+month,2026-11-01,class,FX & Rates,82
+month,2026-11-01,duration,15m,17214
+month,2026-11-01,duration,1d,15693
+month,2026-11-01,duration,1h,6361
+month,2026-11-01,duration,4h,2254
+month,2026-11-01,duration,5m,51429
+month,2026-11-01,market,AAPL 1d,373
+month,2026-11-01,market,ABNB 1d,50
+month,2026-11-01,market,AMZN 1d,344
+month,2026-11-01,market,BNB 15m,1299
+month,2026-11-01,market,BNB 1d,115
+month,2026-11-01,market,BNB 1h,651
+month,2026-11-01,market,BNB 4h,303
+month,2026-11-01,market,BNB 5m,2258
+month,2026-11-01,market,BTC 15m,15836
+month,2026-11-01,market,BTC 1d,11632
+month,2026-11-01,market,BTC 1h,5700
+month,2026-11-01,market,BTC 4h,1867
+month,2026-11-01,market,BTC 5m,49096
+month,2026-11-01,market,COIN 1d,81
+month,2026-11-01,market,DAX 1d,22
+month,2026-11-01,market,DOGE 15m,1360
+month,2026-11-01,market,DOGE 1d,84
+month,2026-11-01,market,DOGE 1h,534
+month,2026-11-01,market,DOGE 4h,219
+month,2026-11-01,market,DOGE 5m,2808
+month,2026-11-01,market,DXY 1d,30
+month,2026-11-01,market,Dow 1d,77
+month,2026-11-01,market,ETH 15m,4976
+month,2026-11-01,market,ETH 1d,4933
+month,2026-11-01,market,ETH 1h,2070
+month,2026-11-01,market,ETH 4h,653
+month,2026-11-01,market,ETH 5m,9544
+month,2026-11-01,market,EUR/USD 1d,21
+month,2026-11-01,market,EWY 1d,74
+month,2026-11-01,market,FTSE 100 1d,18
+month,2026-11-01,market,GBP/USD 1d,27
+month,2026-11-01,market,GOOGL 1d,347
+month,2026-11-01,market,Gold 1d,335
+month,2026-11-01,market,HOOD 1d,109
+month,2026-11-01,market,HYPE 15m,992
+month,2026-11-01,market,HYPE 1d,23
+month,2026-11-01,market,HYPE 1h,338
+month,2026-11-01,market,HYPE 4h,138
+month,2026-11-01,market,HYPE 5m,1744
+month,2026-11-01,market,Hang Seng 1d,22
+month,2026-11-01,market,META 1d,322
+month,2026-11-01,market,MSFT 1d,424
+month,2026-11-01,market,MU 1d,166
+month,2026-11-01,market,NFLX 1d,132
+month,2026-11-01,market,NVDA 1d,889
+month,2026-11-01,market,NYSE Comp 1d,9
+month,2026-11-01,market,Nat Gas 15m,85
+month,2026-11-01,market,Nat Gas 1d,58
+month,2026-11-01,market,Nat Gas 1h,91
+month,2026-11-01,market,Nikkei 1d,18
+month,2026-11-01,market,OPEN 1d,76
+month,2026-11-01,market,PLTR 1d,144
+month,2026-11-01,market,RKLB 1d,91
+month,2026-11-01,market,Russell 2000 1d,76
+month,2026-11-01,market,S&P 500 1d,1721
+month,2026-11-01,market,SOL 15m,2919
+month,2026-11-01,market,SOL 1d,1307
+month,2026-11-01,market,SOL 1h,1088
+month,2026-11-01,market,SOL 4h,444
+month,2026-11-01,market,SOL 5m,6031
+month,2026-11-01,market,SPCX 1d,126
+month,2026-11-01,market,Silver 1d,157
+month,2026-11-01,market,TSLA 1d,355
+month,2026-11-01,market,USD/BRL 1d,23
+month,2026-11-01,market,USD/CHF 1d,12
+month,2026-11-01,market,USD/JPY 1d,15
+month,2026-11-01,market,USD/KRW 1d,10
+month,2026-11-01,market,USD/MXN 1d,25
+month,2026-11-01,market,USD/NOK 1d,12
+month,2026-11-01,market,USD/SEK 1d,19
+month,2026-11-01,market,USD/TRY 1d,12
+month,2026-11-01,market,USD/ZAR 1d,12
+month,2026-11-01,market,WTI Oil 15m,150
+month,2026-11-01,market,WTI Oil 1d,441
+month,2026-11-01,market,WTI Oil 1h,116
+month,2026-11-01,market,XRP 15m,2197
+month,2026-11-01,market,XRP 1d,850
+month,2026-11-01,market,XRP 1h,912
+month,2026-11-01,market,XRP 4h,361
+month,2026-11-01,market,XRP 5m,4027
+month,2026-11-01,market,ZEC 15m,183
+month,2026-11-01,market,ZEC 4h,49
+month,2026-11-01,market,ZEC 5m,259
+month,2026-11-01,total,All,68793
+month,2026-11-01,type,Range,3008
+month,2026-11-01,type,Strike,12081
+month,2026-11-01,type,Up/Down,58909
+month,2026-12-01,asset,AAPL,85
+month,2026-12-01,asset,ABNB,11
+month,2026-12-01,asset,AMZN,57
+month,2026-12-01,asset,BNB,737
+month,2026-12-01,asset,BTC,13747
+month,2026-12-01,asset,COIN,15
+month,2026-12-01,asset,DAX,3
+month,2026-12-01,asset,DOGE,813
+month,2026-12-01,asset,DXY,7
+month,2026-12-01,asset,Dow,11
+month,2026-12-01,asset,ETH,3803
+month,2026-12-01,asset,EUR/USD,3
+month,2026-12-01,asset,EWY,21
+month,2026-12-01,asset,FTSE 100,2
+month,2026-12-01,asset,GBP/USD,13
+month,2026-12-01,asset,GOOGL,53
+month,2026-12-01,asset,Gold,87
+month,2026-12-01,asset,HOOD,8
+month,2026-12-01,asset,HYPE,466
+month,2026-12-01,asset,Hang Seng,7
+month,2026-12-01,asset,META,56
+month,2026-12-01,asset,MSFT,61
+month,2026-12-01,asset,MU,63
+month,2026-12-01,asset,NFLX,22
+month,2026-12-01,asset,NVDA,125
+month,2026-12-01,asset,NYSE Comp,3
+month,2026-12-01,asset,Nat Gas,76
+month,2026-12-01,asset,Nikkei,7
+month,2026-12-01,asset,OPEN,4
+month,2026-12-01,asset,PLTR,21
+month,2026-12-01,asset,RKLB,24
+month,2026-12-01,asset,Russell 2000,25
+month,2026-12-01,asset,S&P 500,296
+month,2026-12-01,asset,SOL,2175
+month,2026-12-01,asset,SPCX,23
+month,2026-12-01,asset,Silver,44
+month,2026-12-01,asset,TSLA,83
+month,2026-12-01,asset,USD/BRL,3
+month,2026-12-01,asset,USD/CHF,3
+month,2026-12-01,asset,USD/JPY,3
+month,2026-12-01,asset,USD/KRW,4
+month,2026-12-01,asset,USD/MXN,16
+month,2026-12-01,asset,USD/NOK,3
+month,2026-12-01,asset,USD/SEK,12
+month,2026-12-01,asset,USD/TRY,3
+month,2026-12-01,asset,USD/ZAR,5
+month,2026-12-01,asset,WTI Oil,102
+month,2026-12-01,asset,XRP,1390
+month,2026-12-01,asset,ZEC,62
+month,2026-12-01,class,Commodities,226
+month,2026-12-01,class,Crypto,15109
+month,2026-12-01,class,Equities,438
+month,2026-12-01,class,FX & Rates,22
+month,2026-12-01,duration,15m,3776
+month,2026-12-01,duration,1d,2742
+month,2026-12-01,duration,1h,1440
+month,2026-12-01,duration,4h,531
+month,2026-12-01,duration,5m,11009
+month,2026-12-01,market,AAPL 1d,85
+month,2026-12-01,market,ABNB 1d,11
+month,2026-12-01,market,AMZN 1d,57
+month,2026-12-01,market,BNB 15m,314
+month,2026-12-01,market,BNB 1h,120
+month,2026-12-01,market,BNB 4h,67
+month,2026-12-01,market,BNB 5m,535
+month,2026-12-01,market,BTC 15m,3230
+month,2026-12-01,market,BTC 1d,2094
+month,2026-12-01,market,BTC 1h,1178
+month,2026-12-01,market,BTC 4h,408
+month,2026-12-01,market,BTC 5m,10144
+month,2026-12-01,market,COIN 1d,15
+month,2026-12-01,market,DAX 1d,3
+month,2026-12-01,market,DOGE 15m,359
+month,2026-12-01,market,DOGE 1h,98
+month,2026-12-01,market,DOGE 4h,74
+month,2026-12-01,market,DOGE 5m,584
+month,2026-12-01,market,DXY 1d,7
+month,2026-12-01,market,Dow 1d,11
+month,2026-12-01,market,ETH 15m,1309
+month,2026-12-01,market,ETH 1d,724
+month,2026-12-01,market,ETH 1h,464
+month,2026-12-01,market,ETH 4h,164
+month,2026-12-01,market,ETH 5m,2358
+month,2026-12-01,market,EUR/USD 1d,3
+month,2026-12-01,market,EWY 1d,21
+month,2026-12-01,market,FTSE 100 1d,2
+month,2026-12-01,market,GBP/USD 1d,13
+month,2026-12-01,market,GOOGL 1d,53
+month,2026-12-01,market,Gold 1d,87
+month,2026-12-01,market,HOOD 1d,8
+month,2026-12-01,market,HYPE 15m,232
+month,2026-12-01,market,HYPE 1h,64
+month,2026-12-01,market,HYPE 4h,23
+month,2026-12-01,market,HYPE 5m,340
+month,2026-12-01,market,Hang Seng 1d,7
+month,2026-12-01,market,META 1d,56
+month,2026-12-01,market,MSFT 1d,61
+month,2026-12-01,market,MU 1d,63
+month,2026-12-01,market,NFLX 1d,22
+month,2026-12-01,market,NVDA 1d,125
+month,2026-12-01,market,NYSE Comp 1d,3
+month,2026-12-01,market,Nat Gas 15m,41
+month,2026-12-01,market,Nat Gas 1d,7
+month,2026-12-01,market,Nat Gas 1h,39
+month,2026-12-01,market,Nikkei 1d,7
+month,2026-12-01,market,OPEN 1d,4
+month,2026-12-01,market,PLTR 1d,21
+month,2026-12-01,market,RKLB 1d,24
+month,2026-12-01,market,Russell 2000 1d,25
+month,2026-12-01,market,S&P 500 1d,296
+month,2026-12-01,market,SOL 15m,727
+month,2026-12-01,market,SOL 1d,276
+month,2026-12-01,market,SOL 1h,233
+month,2026-12-01,market,SOL 4h,133
+month,2026-12-01,market,SOL 5m,1510
+month,2026-12-01,market,SPCX 1d,23
+month,2026-12-01,market,Silver 1d,44
+month,2026-12-01,market,TSLA 1d,83
+month,2026-12-01,market,USD/BRL 1d,3
+month,2026-12-01,market,USD/CHF 1d,3
+month,2026-12-01,market,USD/JPY 1d,3
+month,2026-12-01,market,USD/KRW 1d,4
+month,2026-12-01,market,USD/MXN 1d,16
+month,2026-12-01,market,USD/NOK 1d,3
+month,2026-12-01,market,USD/SEK 1d,12
+month,2026-12-01,market,USD/TRY 1d,3
+month,2026-12-01,market,USD/ZAR 1d,5
+month,2026-12-01,market,WTI Oil 15m,65
+month,2026-12-01,market,WTI Oil 1h,47
+month,2026-12-01,market,XRP 15m,567
+month,2026-12-01,market,XRP 1d,139
+month,2026-12-01,market,XRP 1h,168
+month,2026-12-01,market,XRP 4h,128
+month,2026-12-01,market,XRP 5m,869
+month,2026-12-01,market,ZEC 15m,37
+month,2026-12-01,market,ZEC 4h,3
+month,2026-12-01,market,ZEC 5m,37
+month,2026-12-01,total,All,15382
+month,2026-12-01,type,Range,516
+month,2026-12-01,type,Strike,2378
+month,2026-12-01,type,Up/Down,13202
 week,2025-09-01,asset,BTC,4830
 week,2025-09-01,asset,ETH,3427
 week,2025-09-01,asset,PENGU,9
@@ -46664,3 +50679,711 @@ week,2026-10-26,total,All,29334
 week,2026-10-26,type,Range,804
 week,2026-10-26,type,Strike,5143
 week,2026-10-26,type,Up/Down,25092
+week,2026-11-02,asset,AAPL,149
+week,2026-11-02,asset,ABNB,16
+week,2026-11-02,asset,AMZN,154
+week,2026-11-02,asset,BNB,1358
+week,2026-11-02,asset,BTC,27392
+week,2026-11-02,asset,COIN,39
+week,2026-11-02,asset,DAX,16
+week,2026-11-02,asset,DOGE,1518
+week,2026-11-02,asset,DXY,9
+week,2026-11-02,asset,Dow,41
+week,2026-11-02,asset,ETH,6841
+week,2026-11-02,asset,EUR/USD,2
+week,2026-11-02,asset,EWY,37
+week,2026-11-02,asset,FTSE 100,16
+week,2026-11-02,asset,GBP/USD,4
+week,2026-11-02,asset,GOOGL,165
+week,2026-11-02,asset,Gold,123
+week,2026-11-02,asset,HOOD,58
+week,2026-11-02,asset,HYPE,900
+week,2026-11-02,asset,Hang Seng,12
+week,2026-11-02,asset,META,125
+week,2026-11-02,asset,MSFT,147
+week,2026-11-02,asset,MU,49
+week,2026-11-02,asset,NFLX,53
+week,2026-11-02,asset,NVDA,233
+week,2026-11-02,asset,NYSE Comp,4
+week,2026-11-02,asset,Nat Gas,16
+week,2026-11-02,asset,Nikkei,9
+week,2026-11-02,asset,OPEN,25
+week,2026-11-02,asset,PLTR,55
+week,2026-11-02,asset,RKLB,32
+week,2026-11-02,asset,Russell 2000,28
+week,2026-11-02,asset,S&P 500,977
+week,2026-11-02,asset,SOL,3575
+week,2026-11-02,asset,SPCX,44
+week,2026-11-02,asset,Silver,57
+week,2026-11-02,asset,TSLA,146
+week,2026-11-02,asset,USD/BRL,7
+week,2026-11-02,asset,USD/CHF,5
+week,2026-11-02,asset,USD/JPY,3
+week,2026-11-02,asset,USD/KRW,6
+week,2026-11-02,asset,USD/MXN,12
+week,2026-11-02,asset,USD/NOK,4
+week,2026-11-02,asset,USD/SEK,4
+week,2026-11-02,asset,USD/TRY,7
+week,2026-11-02,asset,USD/ZAR,6
+week,2026-11-02,asset,WTI Oil,321
+week,2026-11-02,asset,XRP,2598
+week,2026-11-02,asset,ZEC,131
+week,2026-11-02,class,Commodities,407
+week,2026-11-02,class,Crypto,29423
+week,2026-11-02,class,Equities,1260
+week,2026-11-02,class,FX & Rates,20
+week,2026-11-02,duration,15m,7366
+week,2026-11-02,duration,1d,7024
+week,2026-11-02,duration,1h,2933
+week,2026-11-02,duration,4h,716
+week,2026-11-02,duration,5m,21211
+week,2026-11-02,market,AAPL 1d,149
+week,2026-11-02,market,ABNB 1d,16
+week,2026-11-02,market,AMZN 1d,154
+week,2026-11-02,market,BNB 15m,555
+week,2026-11-02,market,BNB 1d,64
+week,2026-11-02,market,BNB 1h,270
+week,2026-11-02,market,BNB 4h,97
+week,2026-11-02,market,BNB 5m,928
+week,2026-11-02,market,BTC 15m,6711
+week,2026-11-02,market,BTC 1d,5124
+week,2026-11-02,market,BTC 1h,2583
+week,2026-11-02,market,BTC 4h,613
+week,2026-11-02,market,BTC 5m,19894
+week,2026-11-02,market,COIN 1d,39
+week,2026-11-02,market,DAX 1d,16
+week,2026-11-02,market,DOGE 15m,591
+week,2026-11-02,market,DOGE 1d,33
+week,2026-11-02,market,DOGE 1h,215
+week,2026-11-02,market,DOGE 4h,63
+week,2026-11-02,market,DOGE 5m,1119
+week,2026-11-02,market,DXY 1d,9
+week,2026-11-02,market,Dow 1d,41
+week,2026-11-02,market,ETH 15m,2017
+week,2026-11-02,market,ETH 1d,1890
+week,2026-11-02,market,ETH 1h,977
+week,2026-11-02,market,ETH 4h,237
+week,2026-11-02,market,ETH 5m,3775
+week,2026-11-02,market,EUR/USD 1d,2
+week,2026-11-02,market,EWY 1d,37
+week,2026-11-02,market,FTSE 100 1d,16
+week,2026-11-02,market,GBP/USD 1d,4
+week,2026-11-02,market,GOOGL 1d,165
+week,2026-11-02,market,Gold 1d,123
+week,2026-11-02,market,HOOD 1d,58
+week,2026-11-02,market,HYPE 15m,418
+week,2026-11-02,market,HYPE 1d,12
+week,2026-11-02,market,HYPE 1h,94
+week,2026-11-02,market,HYPE 4h,29
+week,2026-11-02,market,HYPE 5m,665
+week,2026-11-02,market,Hang Seng 1d,12
+week,2026-11-02,market,META 1d,125
+week,2026-11-02,market,MSFT 1d,147
+week,2026-11-02,market,MU 1d,49
+week,2026-11-02,market,NFLX 1d,53
+week,2026-11-02,market,NVDA 1d,233
+week,2026-11-02,market,NYSE Comp 1d,4
+week,2026-11-02,market,Nat Gas 1d,16
+week,2026-11-02,market,Nikkei 1d,9
+week,2026-11-02,market,OPEN 1d,25
+week,2026-11-02,market,PLTR 1d,55
+week,2026-11-02,market,RKLB 1d,32
+week,2026-11-02,market,Russell 2000 1d,28
+week,2026-11-02,market,S&P 500 1d,977
+week,2026-11-02,market,SOL 15m,1182
+week,2026-11-02,market,SOL 1d,476
+week,2026-11-02,market,SOL 1h,473
+week,2026-11-02,market,SOL 4h,126
+week,2026-11-02,market,SOL 5m,2439
+week,2026-11-02,market,SPCX 1d,44
+week,2026-11-02,market,Silver 1d,57
+week,2026-11-02,market,TSLA 1d,146
+week,2026-11-02,market,USD/BRL 1d,7
+week,2026-11-02,market,USD/CHF 1d,5
+week,2026-11-02,market,USD/JPY 1d,3
+week,2026-11-02,market,USD/KRW 1d,6
+week,2026-11-02,market,USD/MXN 1d,12
+week,2026-11-02,market,USD/NOK 1d,4
+week,2026-11-02,market,USD/SEK 1d,4
+week,2026-11-02,market,USD/TRY 1d,7
+week,2026-11-02,market,USD/ZAR 1d,6
+week,2026-11-02,market,WTI Oil 1d,321
+week,2026-11-02,market,XRP 15m,928
+week,2026-11-02,market,XRP 1d,360
+week,2026-11-02,market,XRP 1h,386
+week,2026-11-02,market,XRP 4h,130
+week,2026-11-02,market,XRP 5m,1659
+week,2026-11-02,market,ZEC 15m,69
+week,2026-11-02,market,ZEC 4h,9
+week,2026-11-02,market,ZEC 5m,101
+week,2026-11-02,total,All,30385
+week,2026-11-02,type,Range,709
+week,2026-11-02,type,Strike,5544
+week,2026-11-02,type,Up/Down,26109
+week,2026-11-09,asset,AAPL,136
+week,2026-11-09,asset,ABNB,25
+week,2026-11-09,asset,AMZN,129
+week,2026-11-09,asset,BNB,1333
+week,2026-11-09,asset,BTC,27582
+week,2026-11-09,asset,COIN,41
+week,2026-11-09,asset,DAX,6
+week,2026-11-09,asset,DOGE,1412
+week,2026-11-09,asset,DXY,7
+week,2026-11-09,asset,Dow,26
+week,2026-11-09,asset,ETH,6984
+week,2026-11-09,asset,EUR/USD,10
+week,2026-11-09,asset,EWY,27
+week,2026-11-09,asset,FTSE 100,11
+week,2026-11-09,asset,GBP/USD,8
+week,2026-11-09,asset,GOOGL,136
+week,2026-11-09,asset,Gold,126
+week,2026-11-09,asset,HOOD,35
+week,2026-11-09,asset,HYPE,932
+week,2026-11-09,asset,Hang Seng,5
+week,2026-11-09,asset,META,123
+week,2026-11-09,asset,MSFT,170
+week,2026-11-09,asset,MU,68
+week,2026-11-09,asset,NFLX,61
+week,2026-11-09,asset,NVDA,426
+week,2026-11-09,asset,NYSE Comp,5
+week,2026-11-09,asset,Nat Gas,13
+week,2026-11-09,asset,Nikkei,8
+week,2026-11-09,asset,OPEN,23
+week,2026-11-09,asset,PLTR,61
+week,2026-11-09,asset,RKLB,44
+week,2026-11-09,asset,Russell 2000,37
+week,2026-11-09,asset,S&P 500,721
+week,2026-11-09,asset,SOL,3618
+week,2026-11-09,asset,SPCX,47
+week,2026-11-09,asset,Silver,55
+week,2026-11-09,asset,TSLA,159
+week,2026-11-09,asset,USD/BRL,4
+week,2026-11-09,asset,USD/CHF,3
+week,2026-11-09,asset,USD/JPY,2
+week,2026-11-09,asset,USD/KRW,3
+week,2026-11-09,asset,USD/MXN,5
+week,2026-11-09,asset,USD/NOK,3
+week,2026-11-09,asset,USD/SEK,3
+week,2026-11-09,asset,USD/TRY,3
+week,2026-11-09,asset,USD/ZAR,4
+week,2026-11-09,asset,WTI Oil,208
+week,2026-11-09,asset,XRP,2538
+week,2026-11-09,asset,ZEC,112
+week,2026-11-09,class,Commodities,286
+week,2026-11-09,class,Crypto,30284
+week,2026-11-09,class,Equities,1117
+week,2026-11-09,class,FX & Rates,24
+week,2026-11-09,duration,15m,7493
+week,2026-11-09,duration,1d,8072
+week,2026-11-09,duration,1h,2832
+week,2026-11-09,duration,4h,781
+week,2026-11-09,duration,5m,20927
+week,2026-11-09,market,AAPL 1d,136
+week,2026-11-09,market,ABNB 1d,25
+week,2026-11-09,market,AMZN 1d,129
+week,2026-11-09,market,BNB 15m,530
+week,2026-11-09,market,BNB 1d,65
+week,2026-11-09,market,BNB 1h,256
+week,2026-11-09,market,BNB 4h,116
+week,2026-11-09,market,BNB 5m,867
+week,2026-11-09,market,BTC 15m,6607
+week,2026-11-09,market,BTC 1d,5959
+week,2026-11-09,market,BTC 1h,2523
+week,2026-11-09,market,BTC 4h,660
+week,2026-11-09,market,BTC 5m,19927
+week,2026-11-09,market,COIN 1d,41
+week,2026-11-09,market,DAX 1d,6
+week,2026-11-09,market,DOGE 15m,513
+week,2026-11-09,market,DOGE 1d,41
+week,2026-11-09,market,DOGE 1h,238
+week,2026-11-09,market,DOGE 4h,89
+week,2026-11-09,market,DOGE 5m,1039
+week,2026-11-09,market,DXY 1d,7
+week,2026-11-09,market,Dow 1d,26
+week,2026-11-09,market,ETH 15m,2094
+week,2026-11-09,market,ETH 1d,2204
+week,2026-11-09,market,ETH 1h,972
+week,2026-11-09,market,ETH 4h,246
+week,2026-11-09,market,ETH 5m,3576
+week,2026-11-09,market,EUR/USD 1d,10
+week,2026-11-09,market,EWY 1d,27
+week,2026-11-09,market,FTSE 100 1d,11
+week,2026-11-09,market,GBP/USD 1d,8
+week,2026-11-09,market,GOOGL 1d,136
+week,2026-11-09,market,Gold 1d,126
+week,2026-11-09,market,HOOD 1d,35
+week,2026-11-09,market,HYPE 15m,403
+week,2026-11-09,market,HYPE 1d,10
+week,2026-11-09,market,HYPE 1h,138
+week,2026-11-09,market,HYPE 4h,47
+week,2026-11-09,market,HYPE 5m,676
+week,2026-11-09,market,Hang Seng 1d,5
+week,2026-11-09,market,META 1d,123
+week,2026-11-09,market,MSFT 1d,170
+week,2026-11-09,market,MU 1d,68
+week,2026-11-09,market,NFLX 1d,61
+week,2026-11-09,market,NVDA 1d,426
+week,2026-11-09,market,NYSE Comp 1d,5
+week,2026-11-09,market,Nat Gas 1d,13
+week,2026-11-09,market,Nikkei 1d,8
+week,2026-11-09,market,OPEN 1d,23
+week,2026-11-09,market,PLTR 1d,61
+week,2026-11-09,market,RKLB 1d,44
+week,2026-11-09,market,Russell 2000 1d,37
+week,2026-11-09,market,S&P 500 1d,721
+week,2026-11-09,market,SOL 15m,1251
+week,2026-11-09,market,SOL 1d,564
+week,2026-11-09,market,SOL 1h,508
+week,2026-11-09,market,SOL 4h,159
+week,2026-11-09,market,SOL 5m,2318
+week,2026-11-09,market,SPCX 1d,47
+week,2026-11-09,market,Silver 1d,55
+week,2026-11-09,market,TSLA 1d,159
+week,2026-11-09,market,USD/BRL 1d,4
+week,2026-11-09,market,USD/CHF 1d,3
+week,2026-11-09,market,USD/JPY 1d,2
+week,2026-11-09,market,USD/KRW 1d,3
+week,2026-11-09,market,USD/MXN 1d,5
+week,2026-11-09,market,USD/NOK 1d,3
+week,2026-11-09,market,USD/SEK 1d,3
+week,2026-11-09,market,USD/TRY 1d,3
+week,2026-11-09,market,USD/ZAR 1d,4
+week,2026-11-09,market,WTI Oil 1d,208
+week,2026-11-09,market,XRP 15m,939
+week,2026-11-09,market,XRP 1d,383
+week,2026-11-09,market,XRP 1h,408
+week,2026-11-09,market,XRP 4h,148
+week,2026-11-09,market,XRP 5m,1531
+week,2026-11-09,market,ZEC 15m,71
+week,2026-11-09,market,ZEC 4h,11
+week,2026-11-09,market,ZEC 5m,74
+week,2026-11-09,total,All,30779
+week,2026-11-09,type,Range,1440
+week,2026-11-09,type,Strike,6166
+week,2026-11-09,type,Up/Down,25347
+week,2026-11-16,asset,AAPL,166
+week,2026-11-16,asset,ABNB,37
+week,2026-11-16,asset,AMZN,134
+week,2026-11-16,asset,BNB,1324
+week,2026-11-16,asset,BTC,25711
+week,2026-11-16,asset,COIN,36
+week,2026-11-16,asset,DAX,9
+week,2026-11-16,asset,DOGE,1438
+week,2026-11-16,asset,DXY,14
+week,2026-11-16,asset,Dow,43
+week,2026-11-16,asset,ETH,6212
+week,2026-11-16,asset,EUR/USD,5
+week,2026-11-16,asset,EWY,34
+week,2026-11-16,asset,FTSE 100,7
+week,2026-11-16,asset,GBP/USD,5
+week,2026-11-16,asset,GOOGL,142
+week,2026-11-16,asset,Gold,152
+week,2026-11-16,asset,HOOD,53
+week,2026-11-16,asset,HYPE,967
+week,2026-11-16,asset,Hang Seng,7
+week,2026-11-16,asset,META,163
+week,2026-11-16,asset,MSFT,212
+week,2026-11-16,asset,MU,88
+week,2026-11-16,asset,NFLX,56
+week,2026-11-16,asset,NVDA,362
+week,2026-11-16,asset,NYSE Comp,7
+week,2026-11-16,asset,Nat Gas,89
+week,2026-11-16,asset,Nikkei,6
+week,2026-11-16,asset,OPEN,43
+week,2026-11-16,asset,PLTR,68
+week,2026-11-16,asset,RKLB,52
+week,2026-11-16,asset,Russell 2000,48
+week,2026-11-16,asset,S&P 500,749
+week,2026-11-16,asset,SOL,3541
+week,2026-11-16,asset,SPCX,49
+week,2026-11-16,asset,Silver,80
+week,2026-11-16,asset,TSLA,144
+week,2026-11-16,asset,USD/BRL,15
+week,2026-11-16,asset,USD/CHF,6
+week,2026-11-16,asset,USD/JPY,13
+week,2026-11-16,asset,USD/KRW,7
+week,2026-11-16,asset,USD/MXN,9
+week,2026-11-16,asset,USD/NOK,7
+week,2026-11-16,asset,USD/SEK,7
+week,2026-11-16,asset,USD/TRY,6
+week,2026-11-16,asset,USD/ZAR,8
+week,2026-11-16,asset,WTI Oil,80
+week,2026-11-16,asset,XRP,2560
+week,2026-11-16,asset,ZEC,137
+week,2026-11-16,class,Commodities,300
+week,2026-11-16,class,Crypto,27424
+week,2026-11-16,class,Equities,1131
+week,2026-11-16,class,FX & Rates,31
+week,2026-11-16,duration,15m,7233
+week,2026-11-16,duration,1d,5687
+week,2026-11-16,duration,1h,2455
+week,2026-11-16,duration,4h,863
+week,2026-11-16,duration,5m,19843
+week,2026-11-16,market,AAPL 1d,166
+week,2026-11-16,market,ABNB 1d,37
+week,2026-11-16,market,AMZN 1d,134
+week,2026-11-16,market,BNB 15m,478
+week,2026-11-16,market,BNB 1d,43
+week,2026-11-16,market,BNB 1h,269
+week,2026-11-16,market,BNB 4h,131
+week,2026-11-16,market,BNB 5m,901
+week,2026-11-16,market,BTC 15m,6551
+week,2026-11-16,market,BTC 1d,4098
+week,2026-11-16,market,BTC 1h,2189
+week,2026-11-16,market,BTC 4h,682
+week,2026-11-16,market,BTC 5m,18847
+week,2026-11-16,market,COIN 1d,36
+week,2026-11-16,market,DAX 1d,9
+week,2026-11-16,market,DOGE 15m,516
+week,2026-11-16,market,DOGE 1d,40
+week,2026-11-16,market,DOGE 1h,213
+week,2026-11-16,market,DOGE 4h,98
+week,2026-11-16,market,DOGE 5m,1036
+week,2026-11-16,market,DXY 1d,14
+week,2026-11-16,market,Dow 1d,43
+week,2026-11-16,market,ETH 15m,1940
+week,2026-11-16,market,ETH 1d,1580
+week,2026-11-16,market,ETH 1h,852
+week,2026-11-16,market,ETH 4h,258
+week,2026-11-16,market,ETH 5m,3554
+week,2026-11-16,market,EUR/USD 1d,5
+week,2026-11-16,market,EWY 1d,34
+week,2026-11-16,market,FTSE 100 1d,7
+week,2026-11-16,market,GBP/USD 1d,5
+week,2026-11-16,market,GOOGL 1d,142
+week,2026-11-16,market,Gold 1d,152
+week,2026-11-16,market,HOOD 1d,53
+week,2026-11-16,market,HYPE 15m,403
+week,2026-11-16,market,HYPE 1d,10
+week,2026-11-16,market,HYPE 1h,124
+week,2026-11-16,market,HYPE 4h,63
+week,2026-11-16,market,HYPE 5m,697
+week,2026-11-16,market,Hang Seng 1d,7
+week,2026-11-16,market,META 1d,163
+week,2026-11-16,market,MSFT 1d,212
+week,2026-11-16,market,MU 1d,88
+week,2026-11-16,market,NFLX 1d,56
+week,2026-11-16,market,NVDA 1d,362
+week,2026-11-16,market,NYSE Comp 1d,7
+week,2026-11-16,market,Nat Gas 15m,22
+week,2026-11-16,market,Nat Gas 1d,46
+week,2026-11-16,market,Nat Gas 1h,34
+week,2026-11-16,market,Nikkei 1d,6
+week,2026-11-16,market,OPEN 1d,43
+week,2026-11-16,market,PLTR 1d,68
+week,2026-11-16,market,RKLB 1d,52
+week,2026-11-16,market,Russell 2000 1d,48
+week,2026-11-16,market,S&P 500 1d,749
+week,2026-11-16,market,SOL 15m,1185
+week,2026-11-16,market,SOL 1d,540
+week,2026-11-16,market,SOL 1h,430
+week,2026-11-16,market,SOL 4h,196
+week,2026-11-16,market,SOL 5m,2390
+week,2026-11-16,market,SPCX 1d,49
+week,2026-11-16,market,Silver 1d,80
+week,2026-11-16,market,TSLA 1d,144
+week,2026-11-16,market,USD/BRL 1d,15
+week,2026-11-16,market,USD/CHF 1d,6
+week,2026-11-16,market,USD/JPY 1d,13
+week,2026-11-16,market,USD/KRW 1d,7
+week,2026-11-16,market,USD/MXN 1d,9
+week,2026-11-16,market,USD/NOK 1d,7
+week,2026-11-16,market,USD/SEK 1d,7
+week,2026-11-16,market,USD/TRY 1d,6
+week,2026-11-16,market,USD/ZAR 1d,8
+week,2026-11-16,market,WTI Oil 15m,41
+week,2026-11-16,market,WTI Oil 1h,50
+week,2026-11-16,market,XRP 15m,950
+week,2026-11-16,market,XRP 1d,361
+week,2026-11-16,market,XRP 1h,390
+week,2026-11-16,market,XRP 4h,180
+week,2026-11-16,market,XRP 5m,1610
+week,2026-11-16,market,ZEC 15m,59
+week,2026-11-16,market,ZEC 4h,25
+week,2026-11-16,market,ZEC 5m,89
+week,2026-11-16,total,All,28301
+week,2026-11-16,type,Range,816
+week,2026-11-16,type,Strike,4647
+week,2026-11-16,type,Up/Down,24895
+week,2026-11-23,asset,AAPL,135
+week,2026-11-23,asset,ABNB,20
+week,2026-11-23,asset,AMZN,115
+week,2026-11-23,asset,BNB,1187
+week,2026-11-23,asset,BTC,25447
+week,2026-11-23,asset,COIN,31
+week,2026-11-23,asset,DAX,5
+week,2026-11-23,asset,DOGE,1288
+week,2026-11-23,asset,DXY,20
+week,2026-11-23,asset,Dow,19
+week,2026-11-23,asset,ETH,6491
+week,2026-11-23,asset,EUR/USD,10
+week,2026-11-23,asset,EWY,26
+week,2026-11-23,asset,FTSE 100,6
+week,2026-11-23,asset,GBP/USD,19
+week,2026-11-23,asset,GOOGL,101
+week,2026-11-23,asset,Gold,127
+week,2026-11-23,asset,HOOD,34
+week,2026-11-23,asset,HYPE,837
+week,2026-11-23,asset,Hang Seng,13
+week,2026-11-23,asset,META,110
+week,2026-11-23,asset,MSFT,120
+week,2026-11-23,asset,MU,53
+week,2026-11-23,asset,NFLX,44
+week,2026-11-23,asset,NVDA,360
+week,2026-11-23,asset,NYSE Comp,5
+week,2026-11-23,asset,Nat Gas,112
+week,2026-11-23,asset,Nikkei,11
+week,2026-11-23,asset,OPEN,28
+week,2026-11-23,asset,PLTR,35
+week,2026-11-23,asset,RKLB,38
+week,2026-11-23,asset,Russell 2000,30
+week,2026-11-23,asset,S&P 500,469
+week,2026-11-23,asset,SOL,3490
+week,2026-11-23,asset,SPCX,52
+week,2026-11-23,asset,Silver,79
+week,2026-11-23,asset,TSLA,109
+week,2026-11-23,asset,USD/BRL,13
+week,2026-11-23,asset,USD/CHF,7
+week,2026-11-23,asset,USD/JPY,5
+week,2026-11-23,asset,USD/KRW,6
+week,2026-11-23,asset,USD/MXN,13
+week,2026-11-23,asset,USD/NOK,11
+week,2026-11-23,asset,USD/SEK,14
+week,2026-11-23,asset,USD/TRY,3
+week,2026-11-23,asset,USD/ZAR,8
+week,2026-11-23,asset,WTI Oil,184
+week,2026-11-23,asset,XRP,2289
+week,2026-11-23,asset,ZEC,111
+week,2026-11-23,class,Commodities,371
+week,2026-11-23,class,Crypto,26861
+week,2026-11-23,class,Equities,823
+week,2026-11-23,class,FX & Rates,49
+week,2026-11-23,duration,15m,6967
+week,2026-11-23,duration,1d,5275
+week,2026-11-23,duration,1h,2361
+week,2026-11-23,duration,4h,974
+week,2026-11-23,duration,5m,19829
+week,2026-11-23,market,AAPL 1d,135
+week,2026-11-23,market,ABNB 1d,20
+week,2026-11-23,market,AMZN 1d,115
+week,2026-11-23,market,BNB 15m,497
+week,2026-11-23,market,BNB 1h,254
+week,2026-11-23,market,BNB 4h,137
+week,2026-11-23,market,BNB 5m,786
+week,2026-11-23,market,BTC 15m,6290
+week,2026-11-23,market,BTC 1d,4217
+week,2026-11-23,market,BTC 1h,2052
+week,2026-11-23,market,BTC 4h,803
+week,2026-11-23,market,BTC 5m,18550
+week,2026-11-23,market,COIN 1d,31
+week,2026-11-23,market,DAX 1d,5
+week,2026-11-23,market,DOGE 15m,548
+week,2026-11-23,market,DOGE 1h,179
+week,2026-11-23,market,DOGE 4h,91
+week,2026-11-23,market,DOGE 5m,945
+week,2026-11-23,market,DXY 1d,20
+week,2026-11-23,market,Dow 1d,19
+week,2026-11-23,market,ETH 15m,2132
+week,2026-11-23,market,ETH 1d,1333
+week,2026-11-23,market,ETH 1h,804
+week,2026-11-23,market,ETH 4h,300
+week,2026-11-23,market,ETH 5m,3983
+week,2026-11-23,market,EUR/USD 1d,10
+week,2026-11-23,market,EWY 1d,26
+week,2026-11-23,market,FTSE 100 1d,6
+week,2026-11-23,market,GBP/USD 1d,19
+week,2026-11-23,market,GOOGL 1d,101
+week,2026-11-23,market,Gold 1d,127
+week,2026-11-23,market,HOOD 1d,34
+week,2026-11-23,market,HYPE 15m,354
+week,2026-11-23,market,HYPE 1h,120
+week,2026-11-23,market,HYPE 4h,57
+week,2026-11-23,market,HYPE 5m,577
+week,2026-11-23,market,Hang Seng 1d,13
+week,2026-11-23,market,META 1d,110
+week,2026-11-23,market,MSFT 1d,120
+week,2026-11-23,market,MU 1d,53
+week,2026-11-23,market,NFLX 1d,44
+week,2026-11-23,market,NVDA 1d,360
+week,2026-11-23,market,NYSE Comp 1d,5
+week,2026-11-23,market,Nat Gas 15m,61
+week,2026-11-23,market,Nat Gas 1d,6
+week,2026-11-23,market,Nat Gas 1h,61
+week,2026-11-23,market,Nikkei 1d,11
+week,2026-11-23,market,OPEN 1d,28
+week,2026-11-23,market,PLTR 1d,35
+week,2026-11-23,market,RKLB 1d,38
+week,2026-11-23,market,Russell 2000 1d,30
+week,2026-11-23,market,S&P 500 1d,469
+week,2026-11-23,market,SOL 15m,1150
+week,2026-11-23,market,SOL 1d,511
+week,2026-11-23,market,SOL 1h,435
+week,2026-11-23,market,SOL 4h,205
+week,2026-11-23,market,SOL 5m,2387
+week,2026-11-23,market,SPCX 1d,52
+week,2026-11-23,market,Silver 1d,79
+week,2026-11-23,market,TSLA 1d,109
+week,2026-11-23,market,USD/BRL 1d,13
+week,2026-11-23,market,USD/CHF 1d,7
+week,2026-11-23,market,USD/JPY 1d,5
+week,2026-11-23,market,USD/KRW 1d,6
+week,2026-11-23,market,USD/MXN 1d,13
+week,2026-11-23,market,USD/NOK 1d,11
+week,2026-11-23,market,USD/SEK 1d,14
+week,2026-11-23,market,USD/TRY 1d,3
+week,2026-11-23,market,USD/ZAR 1d,8
+week,2026-11-23,market,WTI Oil 15m,103
+week,2026-11-23,market,WTI Oil 1h,98
+week,2026-11-23,market,XRP 15m,817
+week,2026-11-23,market,XRP 1d,314
+week,2026-11-23,market,XRP 1h,363
+week,2026-11-23,market,XRP 4h,177
+week,2026-11-23,market,XRP 5m,1446
+week,2026-11-23,market,ZEC 15m,57
+week,2026-11-23,market,ZEC 4h,16
+week,2026-11-23,market,ZEC 5m,75
+week,2026-11-23,total,All,27421
+week,2026-11-23,type,Range,1253
+week,2026-11-23,type,Strike,4481
+week,2026-11-23,type,Up/Down,23339
+week,2026-11-30,asset,AAPL,115
+week,2026-11-30,asset,ABNB,11
+week,2026-11-30,asset,AMZN,76
+week,2026-11-30,asset,BNB,879
+week,2026-11-30,asset,BTC,16710
+week,2026-11-30,asset,COIN,22
+week,2026-11-30,asset,DAX,7
+week,2026-11-30,asset,DOGE,992
+week,2026-11-30,asset,DXY,7
+week,2026-11-30,asset,Dow,12
+week,2026-11-30,asset,ETH,4531
+week,2026-11-30,asset,EUR/USD,4
+week,2026-11-30,asset,EWY,25
+week,2026-11-30,asset,FTSE 100,3
+week,2026-11-30,asset,GBP/USD,18
+week,2026-11-30,asset,GOOGL,97
+week,2026-11-30,asset,Gold,102
+week,2026-11-30,asset,HOOD,15
+week,2026-11-30,asset,HYPE,575
+week,2026-11-30,asset,Hang Seng,7
+week,2026-11-30,asset,META,97
+week,2026-11-30,asset,MSFT,99
+week,2026-11-30,asset,MU,76
+week,2026-11-30,asset,NFLX,47
+week,2026-11-30,asset,NVDA,193
+week,2026-11-30,asset,NYSE Comp,3
+week,2026-11-30,asset,Nat Gas,103
+week,2026-11-30,asset,Nikkei,7
+week,2026-11-30,asset,OPEN,21
+week,2026-11-30,asset,PLTR,56
+week,2026-11-30,asset,RKLB,31
+week,2026-11-30,asset,Russell 2000,27
+week,2026-11-30,asset,S&P 500,353
+week,2026-11-30,asset,SOL,2487
+week,2026-11-30,asset,SPCX,45
+week,2026-11-30,asset,Silver,49
+week,2026-11-30,asset,TSLA,117
+week,2026-11-30,asset,USD/BRL,3
+week,2026-11-30,asset,USD/CHF,4
+week,2026-11-30,asset,USD/JPY,4
+week,2026-11-30,asset,USD/KRW,5
+week,2026-11-30,asset,USD/MXN,19
+week,2026-11-30,asset,USD/NOK,4
+week,2026-11-30,asset,USD/SEK,17
+week,2026-11-30,asset,USD/TRY,3
+week,2026-11-30,asset,USD/ZAR,6
+week,2026-11-30,asset,WTI Oil,136
+week,2026-11-30,asset,XRP,1617
+week,2026-11-30,asset,ZEC,85
+week,2026-11-30,class,Commodities,275
+week,2026-11-30,class,Crypto,18163
+week,2026-11-30,class,Equities,575
+week,2026-11-30,class,FX & Rates,25
+week,2026-11-30,duration,15m,4584
+week,2026-11-30,duration,1d,3266
+week,2026-11-30,duration,1h,1700
+week,2026-11-30,duration,4h,656
+week,2026-11-30,duration,5m,13238
+week,2026-11-30,market,AAPL 1d,115
+week,2026-11-30,market,ABNB 1d,11
+week,2026-11-30,market,AMZN 1d,76
+week,2026-11-30,market,BNB 15m,378
+week,2026-11-30,market,BNB 1h,172
+week,2026-11-30,market,BNB 4h,80
+week,2026-11-30,market,BNB 5m,605
+week,2026-11-30,market,BTC 15m,3967
+week,2026-11-30,market,BTC 1d,2472
+week,2026-11-30,market,BTC 1h,1408
+week,2026-11-30,market,BTC 4h,521
+week,2026-11-30,market,BTC 5m,12292
+week,2026-11-30,market,COIN 1d,22
+week,2026-11-30,market,DAX 1d,7
+week,2026-11-30,market,DOGE 15m,418
+week,2026-11-30,market,DOGE 1h,151
+week,2026-11-30,market,DOGE 4h,79
+week,2026-11-30,market,DOGE 5m,699
+week,2026-11-30,market,DXY 1d,7
+week,2026-11-30,market,Dow 1d,12
+week,2026-11-30,market,ETH 15m,1562
+week,2026-11-30,market,ETH 1d,850
+week,2026-11-30,market,ETH 1h,573
+week,2026-11-30,market,ETH 4h,214
+week,2026-11-30,market,ETH 5m,2782
+week,2026-11-30,market,EUR/USD 1d,4
+week,2026-11-30,market,EWY 1d,25
+week,2026-11-30,market,FTSE 100 1d,3
+week,2026-11-30,market,GBP/USD 1d,18
+week,2026-11-30,market,GOOGL 1d,97
+week,2026-11-30,market,Gold 1d,102
+week,2026-11-30,market,HOOD 1d,15
+week,2026-11-30,market,HYPE 15m,272
+week,2026-11-30,market,HYPE 1h,96
+week,2026-11-30,market,HYPE 4h,32
+week,2026-11-30,market,HYPE 5m,402
+week,2026-11-30,market,Hang Seng 1d,7
+week,2026-11-30,market,META 1d,97
+week,2026-11-30,market,MSFT 1d,99
+week,2026-11-30,market,MU 1d,76
+week,2026-11-30,market,NFLX 1d,47
+week,2026-11-30,market,NVDA 1d,193
+week,2026-11-30,market,NYSE Comp 1d,3
+week,2026-11-30,market,Nat Gas 15m,51
+week,2026-11-30,market,Nat Gas 1d,7
+week,2026-11-30,market,Nat Gas 1h,57
+week,2026-11-30,market,Nikkei 1d,7
+week,2026-11-30,market,OPEN 1d,21
+week,2026-11-30,market,PLTR 1d,56
+week,2026-11-30,market,RKLB 1d,31
+week,2026-11-30,market,Russell 2000 1d,27
+week,2026-11-30,market,S&P 500 1d,353
+week,2026-11-30,market,SOL 15m,852
+week,2026-11-30,market,SOL 1d,334
+week,2026-11-30,market,SOL 1h,305
+week,2026-11-30,market,SOL 4h,163
+week,2026-11-30,market,SOL 5m,1704
+week,2026-11-30,market,SPCX 1d,45
+week,2026-11-30,market,Silver 1d,49
+week,2026-11-30,market,TSLA 1d,117
+week,2026-11-30,market,USD/BRL 1d,3
+week,2026-11-30,market,USD/CHF 1d,4
+week,2026-11-30,market,USD/JPY 1d,4
+week,2026-11-30,market,USD/KRW 1d,5
+week,2026-11-30,market,USD/MXN 1d,19
+week,2026-11-30,market,USD/NOK 1d,4
+week,2026-11-30,market,USD/SEK 1d,17
+week,2026-11-30,market,USD/TRY 1d,3
+week,2026-11-30,market,USD/ZAR 1d,6
+week,2026-11-30,market,WTI Oil 15m,87
+week,2026-11-30,market,WTI Oil 1h,60
+week,2026-11-30,market,XRP 15m,650
+week,2026-11-30,market,XRP 1d,187
+week,2026-11-30,market,XRP 1h,205
+week,2026-11-30,market,XRP 4h,149
+week,2026-11-30,market,XRP 5m,1011
+week,2026-11-30,market,ZEC 15m,46
+week,2026-11-30,market,ZEC 4h,9
+week,2026-11-30,market,ZEC 5m,50
+week,2026-11-30,total,All,18552
+week,2026-11-30,type,Range,595
+week,2026-11-30,type,Strike,2890
+week,2026-11-30,type,Up/Down,15747

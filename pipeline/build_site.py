@@ -6,8 +6,10 @@ import shutil
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from . import hyperliquid_stats
 from .kalshi_series import load as load_kalshi_series
 from .rebates import pmus_coef, poly_rate
+from .rewards import CATEGORIES as REWARD_CATEGORIES
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DATA = os.path.join(ROOT, "data")
@@ -24,12 +26,46 @@ def f(x):
     return float(x) if x not in ("", None) else 0.0
 
 
+def rewards_block():
+    """Daily liquidity rewards per venue and category, over the days both venues have."""
+    sources = {"kalshi": rows("kalshi_rewards_daily.csv"), "polymarket": rows("poly_rewards_daily.csv")}
+    if not all(sources.values()):
+        return None
+    start = date.fromisoformat(min(r["d"] for src in sources.values() for r in src))
+    end = date.fromisoformat(min(max(r["d"] for r in src) for src in sources.values()))
+    days = [str(start + timedelta(days=i)) for i in range((end - start).days + 1)]
+    at = {d: i for i, d in enumerate(days)}
+    block = {"days": days, "categories": REWARD_CATEGORIES}
+    for venue, src in sources.items():
+        block[venue] = {c: [0] * len(days) for c in REWARD_CATEGORIES}
+        block[f"{venue}_first"] = min(r["d"] for r in src)
+        for r in src:
+            if r["d"] in at:
+                block[venue][r["category"]][at[r["d"]]] = round(f(r["usd"]))
+    # from the first saved snapshot, split Polymarket's actual payouts by its posted reward rates;
+    # a day without a snapshot (a missed run) uses the latest one before it
+    snapshots = defaultdict(dict)
+    for r in rows("poly_reward_rates_daily.csv"):
+        snapshots[r["d"]][r["category"]] = f(r["rate"])
+    block["poly_rates_from"] = min(snapshots) if snapshots else None
+    poly, latest = block["polymarket"], None
+    for d, i in at.items():
+        latest = snapshots.get(d, latest)
+        if latest:
+            paid = sum(poly[c][i] for c in REWARD_CATEGORIES)
+            total_rate = sum(latest.values())
+            for c in REWARD_CATEGORIES:
+                poly[c][i] = round(paid * latest.get(c, 0) / total_rate)
+    return block
+
+
 def build():
     pv, pt, ptot, kv = rows("poly_volume_daily.csv"), rows("poly_traders.csv"), rows("poly_totals_daily.csv"), rows("kalshi_series_daily.csv")
     us = rows("pmus_daily.csv")
     pf = rows("poly_fees_daily.csv")
     prv, prt, prtot = rows("predict_volume_daily.csv"), rows("predict_traders.csv"), rows("predict_totals_daily.csv")
     flows, poly_paid = rows("predict_fee_flows.csv"), rows("poly_rebates_daily.csv")
+    hv, htot = rows("hyperliquid_volume_daily.csv"), rows("hyperliquid_totals_daily.csv")
     ks = load_kalshi_series()
     all_days = sorted({r["d"] for r in pv} | {r["d"] for r in kv if r["series"] == "__TOTAL__"} | {r["d"] for r in ptot})
     if not all_days:
@@ -59,6 +95,19 @@ def build():
     poly_series = series_block(pv + [r for r in pf if r["asset"] != "__TOTAL__"],
                                lambda r: (r["asset"], r["dur"], r["ctype"], r["asset_class"]),
                                {"notional": "notional", "cash": "cash", "trades": "trades", "fees": "fees"})
+
+    # Hyperliquid volume is collected live from the first full UTC day of collection (pipeline/hyperliquid.py)
+    hl_state = os.path.join(DATA, "hyperliquid", "state.json")
+    hl_from = None
+    if hv and os.path.exists(hl_state):
+        started = datetime.fromtimestamp(json.load(open(hl_state))["started"], timezone.utc)
+        hl_from = (started.date() + timedelta(days=0 if started.time() == datetime.min.time() else 1)).isoformat()
+    hl_series = series_block([r for r in hv if hl_from and r["d"] >= hl_from], lambda r: (r["asset"], r["dur"], r["ctype"], r["asset_class"]),
+                             {"notional": "notional", "cash": "cash", "fees": "fees"})
+    # wallets, and so fees, come from the trade feed: fees need positions seen from a market's
+    # listing, so they start the day after the feed's first full day (daily markets list a day ahead)
+    hl_feed = hyperliquid_stats.feed_from()
+    hl_fees_from = (hl_feed + timedelta(days=1)).isoformat() if hl_feed else None
 
     def kkey(r):
         m = ks.get(r["series"])
@@ -106,6 +155,12 @@ def build():
     us_combo = totals(us, lambda r: r["key"] == "__COMBO__", "notional", "cash")
     us_totals["combo_notional"], us_totals["combo_cash"] = us_combo["notional"], us_combo["cash"]
     predict_totals = totals(prtot, lambda r: True, "notional", "cash")
+    # Hyperliquid's platform totals are the whole exchange: perps, spot and outcome markets
+    hl_totals = totals(htot, lambda r: hl_from and r["d"] >= hl_from, "notional_all", "cash_all", "fees_all")
+    hl_totals.pop("traders")
+    for arrs in [hl_totals] + hl_series:  # no fee figures before the feed could estimate them
+        arrs["fees"] = [v if hl_fees_from and days[i] >= hl_fees_from else None for i, v in enumerate(arrs["fees"])]
+        arrs["fees_net"] = list(arrs["fees"])  # outcome trading has no maker rebates
 
     # --- net of maker rebates (fees_net); Kalshi has none, so the page uses its gross for net ---
     for s_ in poly_series:
@@ -173,7 +228,7 @@ def build():
     # stable ordering of entities by total notional across both platforms (drives color slots)
     def order(field):
         tot = defaultdict(float)
-        for s in poly_series + kalshi_series + us_series + predict_series:
+        for s in poly_series + kalshi_series + us_series + predict_series + hl_series:
             k = f"{s['asset']} {s['dur']}" if field == "market" else s[field]
             tot[k] += sum(v or 0 for v in s["notional"])
         keys = sorted(tot, key=lambda k: -tot[k])
@@ -191,6 +246,11 @@ def build():
         "polymarket_us": {"series": us_series, "totals": us_totals},
         "predict": {"series": predict_series, "totals": predict_totals, "traders": predict_traders},
         "kalshi_series_map": ks,
+        **({"hyperliquid": {"series": hl_series, "totals": hl_totals, "collected_from": hl_from,
+                            "traders": hyperliquid_stats.traders(hl_feed, date.fromisoformat(days[-1])) if hl_feed and str(hl_feed) <= days[-1] else {},
+                            "traders_from": str(hl_feed) if hl_feed else None, "fees_from": hl_fees_from}}
+           if hl_from and hl_from <= days[-1] else {}),
+        "rewards": rewards_block(),
     }
     os.makedirs(SITE, exist_ok=True)
     path = os.path.join(SITE, "metrics.json")

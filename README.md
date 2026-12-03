@@ -1,6 +1,6 @@
 # Short-Term Price Markets dashboard
 
-Polymarket vs Kalshi vs Predict.fun metrics for contracts that settle on a financial price within one day:
+Polymarket vs Kalshi vs Predict.fun vs Hyperliquid metrics for contracts that settle on a financial price within one day:
 Up/Down (5m, 15m, 1h, 4h, daily), above/below strike ladders, price ranges and same-day
 touch markets, across crypto, equities, commodities, and FX/rates.
 
@@ -9,7 +9,7 @@ The site is static (`site/`) and served by GitHub Pages. Two GitHub Actions keep
 | Workflow | Schedule | What it does |
 |---|---|---|
 | `daily.yml` | triggered from cron (13:40, 16:40, 19:40, 22:40 UTC) and by the order-book chain when data is stale | Runs `pipeline/refresh.py`, which picks **full** (first run of the UTC day: Dune history, fees, Kalshi, Polymarket US, Predict.fun, leaderboards), **light** (a source is still missing yesterday: re-pull Kalshi and Polymarket US, ~1 credit, plus Predict.fun if it's the one missing; max 4 attempts/day) or **skip**. Then commits and deploys |
-| `orderbook.yml` | continuous: each run dispatches the next (cron every 3h restarts the chain if it breaks) | Samples the live 15m BTC/ETH/SOL/XRP/BNB order books (Polymarket, Kalshi, Predict.fun) once a minute for ~54 minutes, commits, deploys, and after 13:40 UTC triggers `daily.yml` if data is stale |
+| `orderbook.yml` | continuous: each run dispatches the next (cron every 3h restarts the chain if it breaks) | Also collects Hyperliquid outcome-market volume every 10s and follows its trade feed (`pipeline/hyperliquid.py`), since its API keeps no history. Samples the live 15m BTC/ETH/SOL/XRP/BNB order books (Polymarket, Kalshi, Predict.fun) once a minute for ~54 minutes, commits, deploys, and after 13:40 UTC triggers `daily.yml` if data is stale |
 | `deploy.yml` | on pushes to `site/` code | Redeploys the page |
 
 GitHub's cron is best-effort (runs can be hours late or dropped), which is why the daily refresh has several triggers and decides for itself whether to do anything. State lives in `data/refresh_state.json`. To force a run, use **Actions → Daily refresh → Run workflow** and pick a mode.
@@ -21,18 +21,65 @@ GitHub's cron is best-effort (runs can be hours late or dropped), which is why t
 - **Share of platform volume**: in-scope volume as a % of each venue's total (Polymarket Intl, Polymarket US, Kalshi, Predict.fun), plus a head-to-head of the venues.
 - **Volume concentration**: how Polymarket Intl and Predict.fun volume is spread across wallets (7d and 30d windows): share of volume by the top X% of wallets, percentile tiers, wallet-size bands, Gini, and a weekly trend of top 1% / 5% / 10% share. Refreshed weekly by `pipeline/concentration.py`.
 - **Top traders**: Polymarket and Predict.fun wallets ranked from on-chain fills, with realized PnL, contracts, maker %, and names / linked X handles from each venue's profiles. 7d (daily) and 30d (weekly) are exact rolling queries; 8 weeks, 13 weeks and all time are sums of stored weekly top lists (`data/leaders_weekly/`, each week queried once when it completes; top 1,000 per week, 2,000 for weeks before 2026-10-26), so a wallet's weeks outside a week's list aren't counted (the page shows the largest such cut-off). Kalshi uses its public Crypto and Financials leaderboards. Predict.fun has no outcome table on Dune, so its PnL reads each token's outcome from mint order (the exchange splits collateral as [Up, Down]). It is net of the fees actually paid, adding back `FeeRefunded` and `MakerRebateDistributed` per wallet; referral payouts go to the referrer and aren't counted (see `queries._predict_pnl_ctes`).
+- **Trader types**: each Polymarket, Predict.fun and Hyperliquid wallet in those tables gets a Bot or Manual guess with a confidence (`pipeline/trader_kind.py`), scored from how its orders were spaced in the latest 7 days it traded: orders per active hour, the most in one minute, median time between taker orders, hours a day active and longest pause, taker orders in different markets within 2 seconds, markets per day, median order size, and (Polymarket) whether it trades from a plain wallet, which only the API allows. Evidence weights are set by hand, not fitted to known bots. Polymarket and Predict.fun order times come from Dune (`queries.poly_rhythm` / `predict_rhythm`, the listed wallets only); Hyperliquid's from the collector, which records each wallet's orders in `data/hyperliquid/orders/` (backfilled from `userFillsByTime` before December 2026). Each wallet's latest week is kept in `data/trader_rhythm.json`; a wallet with none is scored from its weekly totals, with confidence capped at 80%.
 - **Fees**: Gross or Net of maker rebates (`pipeline/rebates.py`). Net subtracts maker rebates only, not referrals, taker rebates, liquidity rewards or market-maker programmes. Polymarket Intl uses its rate by date (100% through 2026-01-14, then 20% crypto, 25% finance) and on-chain payouts for the platform total; Predict.fun uses rebates measured from its fee contracts; Polymarket US uses its filed coefficient, assuming the top tier since 2026-10-19; Kalshi has no per-fill maker rebate on in-scope series, so net = gross. Predict.fun's gross is the recorded fee minus the refund in the same transaction (`queries.predict_fee_flows`), since `OrderFilled.fee` is only the most an order could be charged.
+- **Liquidity rewards**: what Kalshi and Polymarket Intl pay for resting orders across their whole platforms, daily, weekly or monthly, by category (`pipeline/rewards.py`). Kalshi is the size of its reward pools (an upper limit). Polymarket is actual on-chain payouts; the category split comes from its posted reward rates (saved daily since 2026-11-09) and, before that, each paid wallet's maker volume.
 - **Order book liquidity**: dollars at the best bid and offer, depth within 5¢, spread, and how depth evolves through the 15-minute window.
+
+## Trader overlap page (`site/overlap/`)
+
+A second page, served at `/overlap/`, asks how many traders use both prediction markets and perps on
+the same venue. It is built by hand, not by the scheduled workflows:
+
+```bash
+python3 -m pipeline.overlap_poly deposits    # Dune: every Perps account and the wallet that funded it (~25 credits)
+python3 -m pipeline.overlap_poly wallets     # Dune: every Polymarket wallet each account owns (~25 credits)
+python3 -m pipeline.overlap_poly crawl       # Perps API: weekly fills per account (resumable, ~100 minutes)
+python3 -m pipeline.overlap_poly queries     # Dune: overlap against prediction-market trades (~4 queries)
+python3 -m pipeline.overlap_hl sample        # Hyperliquid: latest trades on every live outcome market
+python3 -m pipeline.overlap_hl portfolios    # Hyperliquid: perps volume per outcome wallet (60 a minute)
+python3 -m pipeline.overlap_hl leaderboard
+python3 -m pipeline.overlap_hl holders       # Hyperliquid: which active perps accounts hold outcome positions (~40 minutes)
+python3 -m pipeline.overlap_hl firsts        # Hyperliquid: each outcome wallet's own fill history, by week (several hours)
+python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
+```
+
+- **Polymarket.** Perps match off-chain, but collateral only enters through the Perps exchange
+  contract on Polygon (`0xDCa4…17d2`, from `/v1/info/exchange`). Its Deposit event names the paying
+  wallet and the Perps account credited, which lists every account. A Perps account is the user's
+  signer address, and a user can own several wallets, so `wallets` finds them all on-chain: deposit
+  wallets (factory `0x0000…cc07`, whose creation event carries the owner), Safes
+  (`polymarket_polygon.users_safe_proxies`) and email-login proxies (address derived with CREATE2,
+  then checked against `users_magic_wallet_proxies`, which has no owner column). Each account's
+  weekly activity comes from the public Perps API (`/v1/info/fills?address=`); the leaderboard there
+  only lists the top 1,000 per window, so it can't enumerate accounts.
+- **Dune limits that shaped the queries.** This plan can't upload private tables and a query can't
+  exceed about 1 MB, so the account list travels inside the SQL as 6-byte wallet prefixes (base64)
+  and weekly bitmasks (`overlap_poly._cte`). Results are billed by size (about 10 credits per MB), so
+  per-account results come back packed, 1,000 accounts to a row.
+- **Hyperliquid.** Outcome markets and perps share one account. Outcome traders come from this
+  repo's trade feed (price markets, since 2026-11-12) plus one snapshot of the trades the websocket
+  replays for every live outcome market. `portfolio` gives each wallet's perps volume over the
+  trailing day, week, month and all time. For the other direction, `spotClearinghouseState` lists
+  outcome positions as `+<id>` balances at 2 weight a request, so every leaderboard account with
+  perps volume in the last month is checked for a current outcome position.
 
 ## Data sources
 
 | Data | Source |
 |---|---|
-| Polymarket Intl (on-chain) trades, markets, resolutions | Dune `polymarket_polygon.market_trades` / `market_details` |
+| Polymarket Intl (on-chain) trades, markets, resolutions | Dune `polymarket_polygon.market_trades_raw`, `polymarket.gamma_markets_0001` (event and market slugs), `polymarket.markets_raw` (tags, winning tokens) |
 | Polymarket US (CFTC-regulated, off-chain) trades | Public daily time-and-sales files: `polymarketexchange.com/files/time-and-sales/manifest.json` |
 | Kalshi per-series daily contracts and cash volume, platform totals | Dune `kalshi.market_report` / `kalshi.trade_report` |
 | Predict.fun (BNB Chain) fills, Up/Down markets, platform totals | Dune `predict_bnb.*` (decoded contracts): `ctfexchange_evt_orderfilled`, the Chainlink Up/Down adapter's `roundcreated`, UMA `questioninitialized` titles, `conditionpreparation`, `tokenregistered` |
 | Kalshi series metadata | `api.elections.kalshi.com/trade-api/v2/series` |
+| Hyperliquid outcome-market volume (HIP-4) | Collected live from `api.hyperliquid.xyz/info` `spotMetaAndAssetCtxs` (24h volume per market) and `outcomeMeta`; state in `data/hyperliquid/state.json` |
+| Hyperliquid wallets, trader counts, top traders, concentration, estimated fees | Public trades websocket (`wss://api.hyperliquid.xyz/ws`, both wallets on every fill) followed by the same job; per-wallet daily totals in `data/hyperliquid/wallets/`, positions in `state.json`; `pipeline/hyperliquid_stats.py` |
+| Hyperliquid platform totals (whole exchange) and fees | DefiLlama `api.llama.fi/summary/dexs/hyperliquid-outcomes` and `dexs/hyperliquid-spot-orderbook` (volume), `summary/fees/hyperliquid-perps`, `-spot-orderbook` and `-outcomes` (fees); perps volume from `api.hyperliquid.xyz/info` `candleSnapshot` (hourly, every perp on every dex), kept in `data/hyperliquid_perps_daily.csv` |
+| Hyperliquid 15-minute order books | `l2Book` for the busiest 15m strike market per asset (BTC, ETH) |
+| Kalshi liquidity reward pools | `api.elections.kalshi.com/trade-api/v2/incentive_programs` (public; liquidity pools from 2025-09-24) |
+| Polymarket Intl liquidity rewards | Dune `erc20_polygon.evt_Transfer` from its two reward wallets, split using `market_trades_raw` and `polymarket.markets_raw` tags |
+| Polymarket Intl posted reward rates (saved daily) | `clob.polymarket.com/rewards/markets/current`, with tags from `gamma-api.polymarket.com/markets` |
 | Kalshi leaderboard | `api.elections.kalshi.com/v1/social/leaderboard` (unofficial) |
 | Polymarket profiles (name, X handle) | `gamma-api.polymarket.com/public-profile` |
 | Order books | Polymarket CLOB `/book`, Kalshi `/markets/{ticker}/orderbook`, Predict.fun GraphQL `category(id: slug) { markets { orderbook } }` |
@@ -92,6 +139,7 @@ about 35k datapoints and ~40 execution credits on Mondays (30-day leaderboards, 
 leaderboard piece per venue, concentration). Check `dune.com` usage (or `POST /api/v1/usage`)
 before any large backfill, and log its result size first.
 
+- **Trader types:** the 7-day order-timing queries for listed wallets cost about 3 execution credits each for Polymarket and Predict.fun (~6 a day, plus ~0.4 MB of results); the one-time backfill, walking back a week at a time to each listed wallet's latest week, cost about 270 credits in December 2026 (almost all execution: each week costs 1.3–4 credits whatever the wallet count).
 - **Fee flows:** Predict.fun's refunds and rebates add about 4 execution credits a day (last 5 days re-read); its one-time backfill cost about 170, with very few result rows. Polymarket's rebate payouts add about 1 a day.
 - **One-time backfills:** Predict.fun volume ~75 execution credits + ~170 for results; weekly
   leaderboard pieces ~240 execution + roughly 2,000 for results (2,000 wallets per week at the time).

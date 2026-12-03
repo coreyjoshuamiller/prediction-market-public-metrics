@@ -2,17 +2,38 @@
 from datetime import date, timedelta
 
 from .markets import assets_values_sql, poly_classify_sql, predict_assets_values_sql
+from .rewards import poly_category_sql
 
-SLUG = "regexp_extract(polymarket_link, 'event/([^/?''\"]+)', 1)"
+# Dune's public Polymarket tables (polymarket_polygon.market_details and market_trades went private
+# on 2026-11-12): market_trades_raw has the same fills; polymarket.gamma_markets_0001 and
+# polymarket.markets_raw are Polymarket's own market listings (slugs, tags, outcome tokens, winners).
+TRADES = "polymarket_polygon.market_trades_raw"
+
+# per outcome token, its payout once the market has resolved (1 = winner, 0 = loser, 0.5 = 50/50)
+_RES = """res AS (
+  SELECT tok, max(payout) AS payout FROM (
+    SELECT token_1_id AS tok, CASE WHEN is_50_50_outcome THEN 0.5 WHEN token_1_winner THEN 1.0 ELSE 0.0 END AS payout
+    FROM polymarket.markets_raw WHERE token_1_winner OR token_2_winner OR is_50_50_outcome
+    UNION ALL
+    SELECT token_2_id, CASE WHEN is_50_50_outcome THEN 0.5 WHEN token_2_winner THEN 1.0 ELSE 0.0 END
+    FROM polymarket.markets_raw WHERE token_1_winner OR token_2_winner OR is_50_50_outcome
+  ) GROUP BY 1
+)"""
 
 
 def _poly_markets_cte():
     tok, dur, typ = poly_classify_sql("slug")
+    ev_tok = poly_classify_sql("event_slug")[0]
     return f"""
 mk AS (
-  -- market_details keys are hex strings; market_trades keys are varbinary
-  SELECT from_hex(substr(condition_id, 3)) AS condition_id, max({SLUG}) AS slug
-  FROM polymarket_polygon.market_details
+  -- the listing's keys are hex strings; the trades' keys are varbinary. Classify by the event's
+  -- slug, or by the market's own when the event's doesn't fit a pattern (e.g. the daily
+  -- "will-bitcoin-reach-X-on-<day>" markets sit in "what-price-will-bitcoin-hit-..." events).
+  -- Weekly markets ("nvda-above-170-week-november-13") can sit in daily-looking events: out of scope.
+  SELECT from_hex(substr(condition_id, 3)) AS condition_id,
+    max(CASE WHEN market_slug LIKE '%-week-%' THEN market_slug
+             WHEN {ev_tok} IS NOT NULL THEN event_slug ELSE market_slug END) AS slug
+  FROM polymarket.gamma_markets_0001
   GROUP BY 1
 ),
 cls AS (
@@ -35,7 +56,7 @@ def _recent_days(days_from):
 def poly_activity(start, end, days_from=None):
     """Volume + unique traders for in-scope markets, plus platform totals, over [start, end).
 
-    Each row of market_trades is one trader's side of a fill: `maker` is that trader.
+    Each row of the trades table is one trader's side of a fill: `maker` is that trader.
     Notional = shares on the taker leg (one row per match), cash = USDC on the taker leg.
     """
     dims = ["asset, dur", "asset", "dur", "asset_class", "ctype", ""]
@@ -54,7 +75,7 @@ t AS (
     date(date_trunc('month', tr.block_time)) AS mo,
     cm.asset, cm.asset_class, cm.dur, cm.ctype,
     tr.maker AS trader, tr.is_taker_side, tr.shares, tr.amount
-  FROM polymarket_polygon.market_trades tr
+  FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 )
@@ -78,7 +99,7 @@ SELECT date(block_time) AS d,
   sum(shares) FILTER (WHERE is_taker_side) AS notional,
   sum(amount) FILTER (WHERE is_taker_side) AS cash,
   approx_distinct(maker) AS traders
-FROM polymarket_polygon.market_trades
+FROM {TRADES}
 WHERE block_time >= timestamp '{start}' AND block_time < timestamp '{end}'
 GROUP BY 1
 """
@@ -150,7 +171,7 @@ def poly_fees(start, end):
 WITH {_poly_markets_cte()},
 t AS (
   SELECT date(tr.block_time) AS d, cm.asset, cm.asset_class, cm.dur, cm.ctype, coalesce(tr.fee, 0) AS fee
-  FROM polymarket_polygon.market_trades tr
+  FROM {TRADES} tr
   LEFT JOIN cm ON cm.condition_id = tr.condition_id
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 )
@@ -176,6 +197,48 @@ GROUP BY 1
 """
 
 
+def poly_rewards_paid(start, end):
+    """Liquidity rewards paid on dates in [start, end), per day earned (a day's rewards are paid just
+    after midnight UTC) and estimated category. Distributors as in DefiLlama's Polymarket adapter, less
+    sweeps to the protocol fee wallet and pUSD. Each wallet's payout is split by its maker volume that
+    day; short-term Up/Down markets carry almost no rewards, so they don't count. A wallet with no
+    fills that day has no category."""
+    fills_from, fills_to = start - timedelta(days=1), end - timedelta(days=1)
+    return f"""
+WITH pay AS (
+  SELECT date(evt_block_time) - interval '1' day AS d, "to" AS wallet, sum(cast(value AS double)) / 1e6 AS usd
+  FROM erc20_polygon.evt_Transfer
+  WHERE evt_block_date >= DATE '{start}' AND evt_block_date < DATE '{end}'
+    AND "from" IN (0xc288480574783BD7615170660d71753378159c47, 0x2c2795EA295d5Eb51F9121B728eD2eA4e936a709)
+    AND contract_address IN (0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174, 0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB)
+    AND "to" NOT IN (0x2d507657cA4EBCc8F9a38F6764c07310B66DEA54, 0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB)
+  GROUP BY 1, 2
+),
+md AS (
+  SELECT from_hex(substr(condition_id, 3)) AS condition_id, arbitrary(tags) AS t
+  FROM polymarket.markets_raw
+  GROUP BY 1
+),
+cat AS (
+  SELECT condition_id, {poly_category_sql()} AS category FROM md WHERE NOT contains(t, 'Up or Down')
+),
+f AS (
+  SELECT date(tr.block_time) AS d, tr.maker AS wallet, c.category, sum(tr.amount) AS vol
+  FROM {TRADES} tr
+  JOIN cat c ON c.condition_id = tr.condition_id
+  WHERE tr.block_time >= timestamp '{fills_from}' AND tr.block_time < timestamp '{fills_to}' AND NOT tr.is_taker_side
+  GROUP BY 1, 2, 3
+),
+s AS (
+  SELECT d, wallet, category, vol / sum(vol) OVER (PARTITION BY d, wallet) AS sh FROM f
+)
+SELECT p.d, coalesce(s.category, 'Not attributed') AS category, sum(p.usd * coalesce(s.sh, 1)) AS usd
+FROM pay p
+LEFT JOIN s ON s.d = p.d AND s.wallet = p.wallet
+GROUP BY 1, 2
+"""
+
+
 def _poly_wallet_volume(start, end, by_week=False):
     """CTEs ending in `w`: dollars each wallet traded in in-scope markets over [start, end),
     counting its own side of every fill (maker or taker), so wallets sum to 2x taker cash."""
@@ -184,7 +247,7 @@ def _poly_wallet_volume(start, end, by_week=False):
 WITH {_poly_markets_cte()},
 t AS (
   SELECT {wk}tr.maker AS trader, tr.amount, tr.is_taker_side
-  FROM polymarket_polygon.market_trades tr
+  FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 ),
@@ -273,22 +336,16 @@ def poly_leaders(start, end, limit=150):
     and realized PnL on markets that have resolved (cashflows + $1 per winning share held)."""
     return f"""
 WITH {_poly_markets_cte()},
-res AS (  -- settlement_value is the per-token payout (1 = winning outcome, 0 = losing)
-  SELECT from_hex(substr(condition_id, 3)) AS condition_id, lower(token_outcome) AS tok_out,
-    max(cast(settlement_value AS double)) AS payout
-  FROM polymarket_polygon.market_details
-  WHERE settlement_value IS NOT NULL
-  GROUP BY 1, 2
-),
+{_RES},
 t AS (
-  SELECT tr.maker AS trader, tr.condition_id, lower(tr.token_outcome) AS tok_out,
+  SELECT tr.maker AS trader, tr.condition_id, tr.asset_id AS tok,
     cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount, coalesce(tr.fee, 0) AS fee
-  FROM polymarket_polygon.market_trades tr
+  FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 ),
 pos AS (  -- per trader, per market outcome token
-  SELECT trader, condition_id, tok_out,
+  SELECT trader, condition_id, tok,
     sum(CASE WHEN maker_side = 'BUY' THEN -amount ELSE amount END) - sum(fee) AS cashflow,
     sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares
   FROM t GROUP BY 1, 2, 3
@@ -296,7 +353,7 @@ pos AS (  -- per trader, per market outcome token
 pnl AS (
   SELECT p.trader,
     sum(p.cashflow + p.net_shares * r.payout) AS realized_pnl
-  FROM pos p JOIN res r ON r.condition_id = p.condition_id AND r.tok_out = p.tok_out
+  FROM pos p JOIN res r ON r.tok = p.tok
   GROUP BY 1
 ),
 agg AS (
@@ -328,29 +385,23 @@ def poly_leaders_weekly(start, end, per_week=2000):
     PnL is linear in fills and these markets resolve within a day, so weekly PnL sums too."""
     return f"""
 WITH {_poly_markets_cte()},
-res AS (
-  SELECT from_hex(substr(condition_id, 3)) AS condition_id, lower(token_outcome) AS tok_out,
-    max(cast(settlement_value AS double)) AS payout
-  FROM polymarket_polygon.market_details
-  WHERE settlement_value IS NOT NULL
-  GROUP BY 1, 2
-),
+{_RES},
 t AS (
-  SELECT date(date_trunc('week', tr.block_time)) AS wk, tr.maker AS trader, tr.condition_id, lower(tr.token_outcome) AS tok_out,
+  SELECT date(date_trunc('week', tr.block_time)) AS wk, tr.maker AS trader, tr.condition_id, tr.asset_id AS tok,
     cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount, coalesce(tr.fee, 0) AS fee
-  FROM polymarket_polygon.market_trades tr
+  FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 ),
 pos AS (
-  SELECT wk, trader, condition_id, tok_out,
+  SELECT wk, trader, condition_id, tok,
     sum(CASE WHEN maker_side = 'BUY' THEN -amount ELSE amount END) - sum(fee) AS cashflow,
     sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares
   FROM t GROUP BY 1, 2, 3, 4
 ),
 pnl AS (
   SELECT p.wk, p.trader, sum(p.cashflow + p.net_shares * r.payout) AS realized_pnl
-  FROM pos p JOIN res r ON r.condition_id = p.condition_id AND r.tok_out = p.tok_out
+  FROM pos p JOIN res r ON r.tok = p.tok
   GROUP BY 1, 2
 ),
 agg AS (
@@ -729,3 +780,68 @@ WHERE f.tok <> 0
 GROUP BY GROUPING SETS ((f.d, s.dur), (f.d))
 HAVING grouping(s.dur) = 1 OR s.dur IS NOT NULL
 """
+
+
+# --- trading rhythm, for telling automated traders from people clicking ----------------------
+
+def _wallet_list(wallets):
+    """CTE `wl`: the given 0x addresses, passed inline as one string (Dune has no private uploads here)."""
+    joined = ",".join(sorted({a.lower() for a in wallets}))
+    return f"wl AS (SELECT from_hex(substr(x, 3)) AS trader FROM UNNEST(split('{joined}', ',')) AS u(x))"
+
+
+# Given `o`, one row per order (trader, ts = its first fill, mkt, taker, usd): per wallet, how many
+# orders it filled and how they were spaced (pipeline/trader_kind.py has the same in Python). Everything comes from one pass over `o`,
+# because Dune re-runs a CTE's scan for every reference to it.
+_RHYTHM = """
+seq AS (
+  SELECT trader, ts, mkt, usd, taker,
+    lag(ts) OVER (PARTITION BY trader, taker ORDER BY ts) AS prev_ts,
+    lag(mkt) OVER (PARTITION BY trader, taker ORDER BY ts) AS prev_mkt,
+    lag(ts) OVER (PARTITION BY trader ORDER BY ts) AS prev_any,
+    count(*) OVER (PARTITION BY trader, date_trunc('minute', ts)) AS in_minute
+  FROM o
+)
+SELECT trader,
+  count(*) AS orders,
+  count(*) FILTER (WHERE taker) AS taker_orders,
+  count(DISTINCT mkt) AS markets,
+  count(DISTINCT date(ts)) AS active_days,
+  count(DISTINCT date_trunc('hour', ts)) AS active_hours,
+  max(in_minute) AS peak_minute,
+  count(*) FILTER (WHERE taker AND prev_mkt <> mkt AND date_diff('millisecond', prev_ts, ts) <= 2000) AS fast_switches,
+  round(approx_percentile(usd, 0.5), 2) AS median_order,
+  round(approx_percentile(date_diff('millisecond', prev_ts, ts) / 1e3, 0.5) FILTER (WHERE taker AND prev_ts IS NOT NULL), 1) AS median_taker_gap,
+  round(max(date_diff('second', prev_any, ts)) / 3600e0, 2) AS max_gap_h
+FROM seq GROUP BY 1
+"""
+
+
+def poly_rhythm(start, end, wallets):
+    """Per listed wallet, its orders in in-scope markets over [start, end) and how they were spaced.
+    An order is its order_hash: a taker order's fills all land in one transaction."""
+    return f"""
+WITH {_poly_markets_cte()},
+{_wallet_list(wallets)},
+o AS (
+  SELECT tr.maker AS trader, tr.order_hash, min(tr.block_time) AS ts, arbitrary(tr.condition_id) AS mkt,
+    bool_or(tr.is_taker_side) AS taker, sum(tr.amount) AS usd
+  FROM {TRADES} tr
+  JOIN cm ON cm.condition_id = tr.condition_id
+  JOIN wl ON wl.trader = tr.maker
+  WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
+  GROUP BY 1, 2
+),{_RHYTHM}"""
+
+
+def predict_rhythm(start, end, wallets):
+    """predict.fun counterpart of poly_rhythm."""
+    extra = ",\n    f.orderHash AS order_hash, f.evt_block_time AS ts"
+    return f"""{_predict_fills(start, end, extra=extra)},
+{_wallet_list(wallets)},
+o AS (
+  SELECT t.trader, t.order_hash, min(t.ts) AS ts, arbitrary(t.conditionId) AS mkt,
+    bool_or(t.is_taker) AS taker, sum(t.amount) AS usd
+  FROM t JOIN wl ON wl.trader = t.trader
+  GROUP BY 1, 2
+),{_RHYTHM}"""
