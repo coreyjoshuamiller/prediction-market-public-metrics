@@ -546,28 +546,29 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-02,WTI Oil,Commodities,1d,Strike,18753.0,13957.93,9.57
 2026-12-02,WTI Oil,Commodities,1h,Strike,3.0,3.0,0.0
 2026-12-02,XYZ100,Equities,1d,Strike,8341.0,2181.54,5.27
-2026-12-03,Anthropic,Equities,15m,Strike,4.0,3.7,0.0
-2026-12-03,Anthropic,Equities,1d,Strike,2917.0,1424.69,0.78
+2026-12-03,Anthropic,Equities,15m,Strike,6.0,3.7,0.0
+2026-12-03,Anthropic,Equities,1d,Strike,2987.0,1475.68,0.78
 2026-12-03,Anthropic,Equities,1h,Strike,318.0,232.3,0.61
-2026-12-03,BTC,Crypto,15m,Strike,34505.0,14058.17,37.94
-2026-12-03,BTC,Crypto,1d,Range,37.0,11.0,25.94
-2026-12-03,BTC,Crypto,1d,Strike,91835.0,27878.51,99.44
-2026-12-03,BTC,Crypto,1h,Strike,5956.0,2601.76,4.34
+2026-12-03,BTC,Crypto,15m,Strike,37328.0,15637.39,41.68
+2026-12-03,BTC,Crypto,1d,Range,51.0,18.0,25.94
+2026-12-03,BTC,Crypto,1d,Strike,100963.0,31596.14,102.26
+2026-12-03,BTC,Crypto,1h,Strike,6106.0,2688.84,4.62
 2026-12-03,BTC,Crypto,4h,Strike,120.0,119.97,0.47
-2026-12-03,BTC,Crypto,5m,Strike,83.0,47.91,0.07
-2026-12-03,ETH,Crypto,15m,Strike,10777.0,5405.95,14.12
-2026-12-03,ETH,Crypto,1d,Strike,15276.0,6040.56,14.33
-2026-12-03,Gold,Commodities,1d,Strike,5700.0,2815.61,1.6
-2026-12-03,HYPE,Crypto,15m,Strike,13193.0,5924.46,16.99
-2026-12-03,HYPE,Crypto,1d,Strike,4977.0,2330.76,6.65
+2026-12-03,BTC,Crypto,5m,Strike,360.0,271.88,0.46
+2026-12-03,ETH,Crypto,15m,Strike,12099.0,6344.89,15.82
+2026-12-03,ETH,Crypto,1d,Strike,16139.0,6461.28,14.67
+2026-12-03,Gold,Commodities,1d,Strike,6260.0,3080.73,1.78
+2026-12-03,HYPE,Crypto,15m,Strike,14840.0,7322.96,19.14
+2026-12-03,HYPE,Crypto,1d,Strike,7475.0,3641.51,7.78
 2026-12-03,MU,Equities,1d,Strike,2034.0,1327.14,0.29
-2026-12-03,NVDA,Equities,1d,Strike,1984.0,999.27,0.69
+2026-12-03,NVDA,Equities,1d,Strike,2288.0,1145.45,0.81
 2026-12-03,S&P 500,Equities,1d,Strike,7111.0,3756.17,0.58
 2026-12-03,SKHY,Equities,1d,Strike,5166.0,3407.86,3.46
 2026-12-03,SNDK,Equities,1d,Strike,1313.0,742.47,0.37
 2026-12-03,SOL,Crypto,1d,Strike,551.0,25.76,3.26
-2026-12-03,SPCX,Equities,1d,Strike,3286.0,1796.22,0.91
-2026-12-03,Silver,Commodities,1d,Strike,9093.0,6254.72,1.9
-2026-12-03,WTI Oil,Commodities,15m,Strike,2.0,2.0,0.0
-2026-12-03,WTI Oil,Commodities,1d,Strike,1037.0,409.81,0.23
-2026-12-03,XYZ100,Equities,1d,Strike,3062.0,1522.59,1.1
+2026-12-03,SPCX,Equities,1d,Strike,4441.0,2435.21,1.29
+2026-12-03,Silver,Commodities,1d,Strike,9531.0,6614.89,1.98
+2026-12-03,WTI Oil,Commodities,15m,Strike,4.0,4.0,0.0
+2026-12-03,WTI Oil,Commodities,1d,Strike,1042.0,411.54,0.23
+2026-12-03,WTI Oil,Commodities,1h,Strike,4.0,0.0,0.01
+2026-12-03,XYZ100,Equities,1d,Strike,3137.0,1567.67,1.1
