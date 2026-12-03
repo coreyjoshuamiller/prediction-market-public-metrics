@@ -1,8 +1,14 @@
 """SQL builders for the Dune queries."""
+import csv
+import json
+import os
 from datetime import date, timedelta
 
 from .markets import assets_values_sql, poly_classify_sql, predict_assets_values_sql
+from .rebates import poly_rate_sql
 from .rewards import poly_category_sql
+
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 
 # Dune's public Polymarket tables (polymarket_polygon.market_details and market_trades went private
 # on 2026-11-12): market_trades_raw has the same fills; polymarket.gamma_markets_0001 and
@@ -331,31 +337,70 @@ FROM r GROUP BY 1
 """
 
 
+def _poly_fee_scale(start, end):
+    """CTE `fk` (d, k): Dune's Polymarket `fee` over-reports before the calibration cutoff (18-40x),
+    so each of those days' fees is scaled to DefiLlama's daily total, as the fee charts are (build_site)."""
+    rows = []
+    try:
+        cal = json.load(open(os.path.join(DATA, "poly_fee_calibration.json")))
+        raw = {r["d"]: float(r["fees"]) for r in csv.DictReader(open(os.path.join(DATA, "poly_fees_daily.csv")))
+               if r["asset"] == "__TOTAL__"}
+        for d, true in cal["daily_total_fees"].items():
+            if str(start) <= d < min(str(end), cal["cutoff"]) and raw.get(d):
+                rows.append(f"(DATE '{d}', {true / raw[d]:.6g})")
+    except (OSError, ValueError, KeyError):
+        pass
+    vals = ", ".join(rows) or "(DATE '1970-01-01', 1.0)"
+    return f"fk AS (SELECT * FROM (VALUES {vals}) AS v(d, k))"
+
+
+# PnL per wallet from `pos` (one row per wallet, market and outcome token): realized on markets that
+# have resolved (cashflows net of fees + $1 per winning share held), plus maker rebates. Polymarket
+# pools each market's taker fees and pays makers their share times its rebate rate (rebates.poly_rate);
+# its payouts aren't labelled by market, so this estimates them by each wallet's share of the maker
+# shares in the market, as the site's Net fees are estimated. Done on `pos` so `t` is read only once.
+def _poly_pnl(keys, part):
+    return f"""pnl AS (
+  SELECT {keys},
+    sum(p.cashflow + p.net_shares * r.payout) FILTER (WHERE r.payout IS NOT NULL) AS realized_pnl,
+    sum(p.rate * p.m_fees * p.maker_shares / p.m_maker_shares) FILTER (WHERE p.m_maker_shares > 0) AS rebate
+  FROM (
+    SELECT *, sum(fees) OVER (PARTITION BY {part}) AS m_fees, sum(maker_shares) OVER (PARTITION BY {part}) AS m_maker_shares
+    FROM pos
+  ) p
+  LEFT JOIN res r ON r.tok = p.tok
+  GROUP BY {keys}
+)"""
+
+
+_POLY_PNL_SUM = "IF(p.realized_pnl IS NULL AND p.rebate IS NULL, NULL, coalesce(p.realized_pnl, 0) + coalesce(p.rebate, 0))"
+
+
 def poly_leaders(start, end, limit=150):
-    """Top traders in in-scope markets over [start, end): volume, trades, maker share,
-    and realized PnL on markets that have resolved (cashflows + $1 per winning share held)."""
+    """Top traders in in-scope markets over [start, end): volume, trades, maker share, and realized
+    PnL: on markets that have resolved, cashflows net of the fees charged + $1 per winning share
+    held, plus the maker rebates earned (_poly_rebates)."""
     return f"""
 WITH {_poly_markets_cte()},
 {_RES},
+{_poly_fee_scale(start, end)},
 t AS (
   SELECT tr.maker AS trader, tr.condition_id, tr.asset_id AS tok,
-    cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount, coalesce(tr.fee, 0) AS fee
+    cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount,
+    coalesce(tr.fee, 0) * coalesce(fk.k, 1) AS fee, {poly_rate_sql("tr.block_time", "cm.asset_class")} AS rebate_rate
   FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
+  LEFT JOIN fk ON fk.d = date(tr.block_time)
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 ),
 pos AS (  -- per trader, per market outcome token
   SELECT trader, condition_id, tok,
     sum(CASE WHEN maker_side = 'BUY' THEN -amount ELSE amount END) - sum(fee) AS cashflow,
-    sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares
+    sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares,
+    sum(fee) AS fees, coalesce(sum(shares) FILTER (WHERE NOT is_taker_side), 0) AS maker_shares, max(rebate_rate) AS rate
   FROM t GROUP BY 1, 2, 3
 ),
-pnl AS (
-  SELECT p.trader,
-    sum(p.cashflow + p.net_shares * r.payout) AS realized_pnl
-  FROM pos p JOIN res r ON r.tok = p.tok
-  GROUP BY 1
-),
+{_poly_pnl("p.trader", "condition_id")},
 agg AS (
   SELECT trader,
     sum(amount) AS volume,
@@ -370,7 +415,8 @@ fav AS (
     row_number() OVER (PARTITION BY trader ORDER BY sum(amount) DESC) AS rn
   FROM t GROUP BY trader, asset, dur
 )
-SELECT a.trader, a.volume, a.notional, a.fills, a.markets, a.maker_share, p.realized_pnl, f.top_market
+SELECT a.trader, a.volume, a.notional, a.fills, a.markets, a.maker_share,
+  {_POLY_PNL_SUM} AS realized_pnl, f.top_market
 FROM agg a
 LEFT JOIN pnl p ON p.trader = a.trader
 LEFT JOIN fav f ON f.trader = a.trader AND f.rn = 1
@@ -379,31 +425,31 @@ LIMIT {limit}
 """
 
 
-def poly_leaders_weekly(start, end, per_week=2000):
+def poly_leaders_weekly(start, end, per_week=2000, pnl_only=False):
     """poly_leaders per Monday-start week in [start, end): each week's top `per_week` wallets,
     with maker and top-market volume (not shares) so weeks can be added up into longer windows.
     PnL is linear in fills and these markets resolve within a day, so weekly PnL sums too."""
     return f"""
 WITH {_poly_markets_cte()},
 {_RES},
+{_poly_fee_scale(start, end)},
 t AS (
   SELECT date(date_trunc('week', tr.block_time)) AS wk, tr.maker AS trader, tr.condition_id, tr.asset_id AS tok,
-    cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount, coalesce(tr.fee, 0) AS fee
+    cm.asset, cm.dur, tr.is_taker_side, tr.maker_side, tr.shares, tr.amount,
+    coalesce(tr.fee, 0) * coalesce(fk.k, 1) AS fee, {poly_rate_sql("tr.block_time", "cm.asset_class")} AS rebate_rate
   FROM {TRADES} tr
   JOIN cm ON cm.condition_id = tr.condition_id
+  LEFT JOIN fk ON fk.d = date(tr.block_time)
   WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
 ),
 pos AS (
   SELECT wk, trader, condition_id, tok,
     sum(CASE WHEN maker_side = 'BUY' THEN -amount ELSE amount END) - sum(fee) AS cashflow,
-    sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares
+    sum(CASE WHEN maker_side = 'BUY' THEN shares ELSE -shares END) AS net_shares,
+    sum(fee) AS fees, coalesce(sum(shares) FILTER (WHERE NOT is_taker_side), 0) AS maker_shares, max(rebate_rate) AS rate
   FROM t GROUP BY 1, 2, 3, 4
 ),
-pnl AS (
-  SELECT p.wk, p.trader, sum(p.cashflow + p.net_shares * r.payout) AS realized_pnl
-  FROM pos p JOIN res r ON r.tok = p.tok
-  GROUP BY 1, 2
-),
+{_poly_pnl("p.wk, p.trader", "wk, condition_id")},
 agg AS (
   SELECT wk, trader, sum(amount) AS volume, sum(shares) AS notional, count(*) AS fills,
     count(DISTINCT condition_id) AS markets, coalesce(sum(amount) FILTER (WHERE NOT is_taker_side), 0) AS maker_vol,
@@ -415,10 +461,10 @@ fav AS (
     row_number() OVER (PARTITION BY wk, trader ORDER BY sum(amount) DESC) AS rn
   FROM t GROUP BY wk, trader, asset, dur
 )
-SELECT a.wk, a.rk, a.trader, a.volume, a.notional, a.fills, a.markets, a.maker_vol, p.realized_pnl, f.top_market, f.top_market_vol
+SELECT a.wk, a.rk, a.trader, {_POLY_PNL_SUM} AS realized_pnl{"" if pnl_only else ", a.volume, a.notional, a.fills, a.markets, a.maker_vol, f.top_market, f.top_market_vol"}
 FROM agg a
-LEFT JOIN pnl p ON p.wk = a.wk AND p.trader = a.trader
-LEFT JOIN fav f ON f.wk = a.wk AND f.trader = a.trader AND f.rn = 1
+LEFT JOIN pnl p ON p.wk = a.wk AND p.trader = a.trader{"" if pnl_only else """
+LEFT JOIN fav f ON f.wk = a.wk AND f.trader = a.trader AND f.rn = 1"""}
 WHERE a.rk <= {per_week}
 """
 
@@ -519,6 +565,46 @@ t AS (
 )"""
 
 
+def _predict_fee_logs(start, end, sig):
+    """WHERE clause for one event from predict.fun's fee modules in [start, end)."""
+    return (f"block_date >= DATE '{start}' AND block_date < DATE '{end}' AND contract_address IN ({_PREDICT_FEE_MODULES}) "
+            f"AND topic0 = keccak(to_utf8('{sig}'))")
+
+
+# Fee refunds and maker rebates, per wallet and token, as rows shaped like predict_leaders' `tt` so
+# they add to positions and pay out like any share. Read from the fee modules' logs in one pass (a
+# second pass over fills would triple the query's cost):
+#   FeeRefunded(orderHash, owner, token, amount, ...): the part of a fill's fee paid back in the same
+#     transaction, in the currency it was charged in: shares for a buyer, USDT for a seller.
+#   MakerRebateDistributed(maker, token, amount): shares of either outcome (often the other side of
+#     the maker's fill), or USDT.
+# Share amounts count when the token is an in-scope market's. USDT can't be tied to a market from the
+# logs: a maker's USDT fee is taken as zero because makers' fees are refunded in full (every maker
+# fill, checked Nov-Dec 2026); USDT rebates all count (token 0, no market), since 97% of share
+# rebates are on Up/Down markets; takers' USDT refunds (about 2% of taker fees) are left out.
+def _predict_fee_rows(start, end, weekly=False):
+    wk = "date(date_trunc('week', l.block_date)) AS wk, " if weekly else ""
+    refund = "keccak(to_utf8('FeeRefunded(bytes32,address,uint256,uint256,uint256)'))"
+    rebate = "keccak(to_utf8('MakerRebateDistributed(address,uint256,uint256)'))"
+    return f"""fr AS (
+  SELECT {wk}l.trader, l.token, m.conditionId, m.asset || ' ' || m.dur AS market,
+    0e0 AS vol, 0e0 AS notional, 0 AS fills, 0e0 AS maker_vol,
+    sum(IF(m.token IS NULL, l.amt, 0e0)) AS cashflow, sum(IF(m.token IS NULL, 0e0, l.amt)) AS net_shares
+  FROM (
+    SELECT block_date, topic0 = {refund} AS is_refund,
+      substr(IF(topic0 = {refund}, topic2, topic1), 13) AS trader,
+      IF(topic0 = {refund}, varbinary_to_uint256(substr(data, 1, 32)), varbinary_to_uint256(topic2)) AS token,
+      CAST(varbinary_to_uint256(IF(topic0 = {refund}, substr(data, 33, 32), substr(data, 1, 32))) AS double) / 1e18 AS amt
+    FROM bnb.logs
+    WHERE block_date >= DATE '{start}' AND block_date < DATE '{end}' AND contract_address IN ({_PREDICT_FEE_MODULES})
+      AND topic0 IN ({refund}, {rebate})
+  ) l
+  LEFT JOIN mk m ON m.token = l.token
+  WHERE m.token IS NOT NULL OR (l.token = 0 AND NOT l.is_refund)
+  GROUP BY {"1, 2, 3, 4, 5" if weekly else "1, 2, 3, 4"}
+)"""
+
+
 def predict_activity(start, end, days_from=None):
     """Like poly_activity for predict.fun Up/Down markets, plus fees, over [start, end).
 
@@ -612,18 +698,28 @@ def predict_leaders(start, end, limit=150):
     ConditionResolution's payoutNumerators then give each token's payout. Cashflows are net of
     fees: a buyer's fee comes out of the shares received, a seller's out of the USDT.
     "Most traded" is the market of the wallet's largest single-outcome position.
+
+    Fees: OrderFilled's fee is the most an order can be charged; the fee modules refund the excess
+    in the same transaction, and pay makers rebates (both added as positions, _predict_fee_rows).
     """
     zero = "0x0000000000000000000000000000000000000000"
     mint_since = date.fromisoformat(str(start)) - timedelta(days=3)  # tokens are minted as they trade
     extra = ",\n    f.makerAssetId = 0 AS is_buy, CAST(f.fee AS double) / 1e18 AS fee_raw"
     return f"""{_predict_fills(start, end, extra=extra)},
-tt AS (  -- per wallet and outcome token
-  SELECT trader, token, conditionId, asset || ' ' || dur AS market,
-    sum(amount) AS vol, sum(shares) AS notional, count(*) AS fills,
-    coalesce(sum(amount) FILTER (WHERE NOT is_taker), 0) AS maker_vol,
-    sum(IF(is_buy, -amount, amount - fee_raw)) AS cashflow,
-    sum(IF(is_buy, shares - fee_raw, -shares)) AS net_shares
-  FROM t GROUP BY 1, 2, 3, 4
+{_predict_fee_rows(start, end)},
+tt AS (  -- per wallet and outcome token, with the refunds and rebates paid in that token
+  SELECT trader, token, conditionId, market,
+    sum(vol) AS vol, sum(notional) AS notional, sum(fills) AS fills, sum(maker_vol) AS maker_vol,
+    sum(cashflow) AS cashflow, sum(net_shares) AS net_shares
+  FROM (
+    SELECT trader, token, conditionId, asset || ' ' || dur AS market,
+      amount AS vol, shares AS notional, 1 AS fills, IF(is_taker, 0e0, amount) AS maker_vol,
+      IF(is_buy, -amount, amount - IF(is_taker, fee_raw, 0e0)) AS cashflow,
+      IF(is_buy, shares - fee_raw, -shares) AS net_shares
+    FROM t
+    UNION ALL
+    SELECT * FROM fr
+  ) GROUP BY 1, 2, 3, 4
 ),
 mints AS (
   SELECT ids FROM predict_bnb.conditionaltokens_evt_transferbatch
@@ -658,7 +754,7 @@ SELECT trader,
   sum(fills) AS fills,
   count(DISTINCT conditionId) AS markets,
   sum(maker_vol) / nullif(sum(vol), 0) AS maker_share,
-  sum(cashflow + net_shares * payout) FILTER (WHERE payout IS NOT NULL) AS realized_pnl,
+  sum(cashflow + coalesce(net_shares * payout, 0)) FILTER (WHERE payout IS NOT NULL OR token = 0) AS realized_pnl,
   max_by(market, vol) AS top_market
 FROM j
 GROUP BY 1
@@ -667,20 +763,27 @@ LIMIT {limit}
 """
 
 
-def predict_leaders_weekly(start, end, per_week=2000):
+def predict_leaders_weekly(start, end, per_week=2000, pnl_only=False):
     """predict_leaders per Monday-start week in [start, end), each week's top `per_week`
     wallets, with maker and top-market volume so weeks add up (see poly_leaders_weekly)."""
     zero = "0x0000000000000000000000000000000000000000"
     mint_since = date.fromisoformat(str(start)) - timedelta(days=3)
     extra = ",\n    f.makerAssetId = 0 AS is_buy, CAST(f.fee AS double) / 1e18 AS fee_raw"
     return f"""{_predict_fills(start, end, extra=extra)},
+{_predict_fee_rows(start, end, weekly=True)},
 tt AS (
-  SELECT w AS wk, trader, token, conditionId, asset || ' ' || dur AS market,
-    sum(amount) AS vol, sum(shares) AS notional, count(*) AS fills,
-    coalesce(sum(amount) FILTER (WHERE NOT is_taker), 0) AS maker_vol,
-    sum(IF(is_buy, -amount, amount - fee_raw)) AS cashflow,
-    sum(IF(is_buy, shares - fee_raw, -shares)) AS net_shares
-  FROM t GROUP BY 1, 2, 3, 4, 5
+  SELECT wk, trader, token, conditionId, market,
+    sum(vol) AS vol, sum(notional) AS notional, sum(fills) AS fills, sum(maker_vol) AS maker_vol,
+    sum(cashflow) AS cashflow, sum(net_shares) AS net_shares
+  FROM (
+    SELECT w AS wk, trader, token, conditionId, asset || ' ' || dur AS market,
+      amount AS vol, shares AS notional, 1 AS fills, IF(is_taker, 0e0, amount) AS maker_vol,
+      IF(is_buy, -amount, amount - IF(is_taker, fee_raw, 0e0)) AS cashflow,
+      IF(is_buy, shares - fee_raw, -shares) AS net_shares
+    FROM t
+    UNION ALL
+    SELECT * FROM fr
+  ) GROUP BY 1, 2, 3, 4, 5
 ),
 mints AS (
   SELECT ids FROM predict_bnb.conditionaltokens_evt_transferbatch
@@ -713,12 +816,12 @@ agg AS (
   SELECT wk, trader,
     sum(vol) AS volume, sum(notional) AS notional, sum(fills) AS fills,
     count(DISTINCT conditionId) AS markets, sum(maker_vol) AS maker_vol,
-    sum(cashflow + net_shares * payout) FILTER (WHERE payout IS NOT NULL) AS realized_pnl,
+    sum(cashflow + coalesce(net_shares * payout, 0)) FILTER (WHERE payout IS NOT NULL OR token = 0) AS realized_pnl,
     max_by(market, vol) AS top_market, max(vol) AS top_market_vol,
     row_number() OVER (PARTITION BY wk ORDER BY sum(vol) DESC) AS rk
   FROM j GROUP BY 1, 2
 )
-SELECT wk, rk, trader, volume, notional, fills, markets, maker_vol, realized_pnl, top_market, top_market_vol
+SELECT wk, rk, trader, realized_pnl{"" if pnl_only else ", volume, notional, fills, markets, maker_vol, top_market, top_market_vol"}
 FROM agg WHERE rk <= {per_week}
 """
 
@@ -828,3 +931,72 @@ o AS (
   FROM t JOIN wl ON wl.trader = t.trader
   GROUP BY 1, 2
 ),{_RHYTHM}"""
+
+
+def predict_positions(start, end, wallets):
+    """Value of each listed wallet's outcome tokens at `end`, for tokens it moved in [start, end):
+    net ERC-1155 transfers in that window (fills, splits, merges, redemptions all move tokens), so a
+    market traded only within the window is counted exactly; tokens bought before it aren't.
+    A token is worth its payout if its market has resolved, otherwise its last fill price."""
+    zero = "0x0000000000000000000000000000000000000000"
+    ctf = ["predict_bnb.conditionaltokens", "predict_bnb.yieldbearingconditionaltokens"]
+    single = "\n  UNION ALL\n".join(
+        f"""  SELECT "to" AS a, "from" AS b, id AS token, CAST(value AS double) AS v FROM {c}_evt_transfersingle
+  WHERE evt_block_date >= DATE '{start}' AND evt_block_date < DATE '{end}'""" for c in ctf)
+    batch = "\n  UNION ALL\n".join(
+        f"""  SELECT "to", "from", u.id, CAST(u.v AS double) FROM {c}_evt_transferbatch CROSS JOIN UNNEST(ids, "values") AS u(id, v)
+  WHERE evt_block_date >= DATE '{start}' AND evt_block_date < DATE '{end}'""" for c in ctf)
+    mint_since = date.fromisoformat(str(start)) - timedelta(days=3)
+    return f"""
+WITH {_wallet_list(wallets)},
+tx AS (
+{single}
+  UNION ALL
+{batch}
+),
+net AS (  -- per wallet and token: received minus sent in the window
+  SELECT trader, token, sum(v) / 1e18 AS shares FROM (
+    SELECT wl.trader, tx.token, tx.v FROM tx JOIN wl ON wl.trader = tx.a
+    UNION ALL
+    SELECT wl.trader, tx.token, -tx.v FROM tx JOIN wl ON wl.trader = tx.b
+  ) GROUP BY 1, 2 HAVING sum(v) > 0
+),
+reg AS (
+  SELECT token0 AS token, conditionId FROM predict_bnb.ctfexchange_evt_tokenregistered
+  UNION SELECT token1, conditionId FROM predict_bnb.ctfexchange_evt_tokenregistered
+),
+mints AS (
+  SELECT ids FROM predict_bnb.conditionaltokens_evt_transferbatch
+  WHERE evt_block_date >= DATE '{mint_since}' AND evt_block_date < DATE '{end}' AND "from" = {zero} AND cardinality(ids) = 2
+  UNION ALL
+  SELECT ids FROM predict_bnb.yieldbearingconditionaltokens_evt_transferbatch
+  WHERE evt_block_date >= DATE '{mint_since}' AND evt_block_date < DATE '{end}' AND "from" = {zero} AND cardinality(ids) = 2
+),
+idx AS (SELECT token, min(i) AS i FROM (SELECT ids[1] AS token, 1 AS i FROM mints UNION ALL SELECT ids[2], 2 FROM mints) GROUP BY 1),
+res AS (
+  SELECT conditionId, max_by(p, ts) AS p FROM (
+    SELECT conditionId, evt_block_time AS ts, transform(payoutNumerators, x -> CAST(x AS double)) AS p
+    FROM predict_bnb.conditionaltokens_evt_conditionresolution
+    UNION ALL
+    SELECT conditionId, evt_block_time, transform(payoutNumerators, x -> CAST(x AS double))
+    FROM predict_bnb.yieldbearingconditionaltokens_evt_conditionresolution
+  ) GROUP BY 1
+),
+px AS (  -- each token's last fill price (USDT per share)
+  SELECT IF(makerAssetId = 0, takerAssetId, makerAssetId) AS token,
+    max_by(CAST(IF(makerAssetId = 0, makerAmountFilled, takerAmountFilled) AS double)
+      / nullif(CAST(IF(makerAssetId = 0, takerAmountFilled, makerAmountFilled) AS double), 0), evt_block_time) AS price
+  FROM predict_bnb.ctfexchange_evt_orderfilled
+  WHERE evt_block_date >= DATE '{start}' AND evt_block_date < DATE '{end}'
+  GROUP BY 1
+)
+SELECT n.trader,
+  sum(n.shares * coalesce(element_at(r.p, idx.i) / nullif(reduce(r.p, 0e0, (a, x) -> a + x, a -> a), 0), px.price, 0)) AS positions,
+  count(*) AS tokens
+FROM net n
+LEFT JOIN reg ON reg.token = n.token
+LEFT JOIN idx ON idx.token = n.token
+LEFT JOIN res r ON r.conditionId = reg.conditionId
+LEFT JOIN px ON px.token = n.token
+GROUP BY 1
+"""

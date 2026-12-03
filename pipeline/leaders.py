@@ -23,7 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .dune import run_sql
 from .net import get_json
-from . import hyperliquid_stats, reach, trader_kind
+from . import hyperliquid_stats, portfolios, reach, trader_kind
 from .predict_api import checksum_address, gql
 from .queries import poly_leaders, poly_leaders_weekly, predict_leaders, predict_leaders_weekly
 
@@ -40,7 +40,11 @@ WEEKS_PER_QUERY = 5  # a month-ish per Dune query: the market metadata is a fixe
 WEEKLY_START = {"polymarket": date(2025, 9, 1), "predict": date(2025, 11, 24)}  # first weeks in scope
 WEEKLY_QUERY = {"polymarket": poly_leaders_weekly, "predict": predict_leaders_weekly}
 LONG_WINDOWS = {"8w": 8, "13w": 13, "all": None}  # complete weeks; None = every stored week
-WEEK_FIELDS = ["rk", "trader", "volume", "notional", "fills", "markets", "maker_vol", "pnl", "top_market", "top_market_vol"]
+WEEK_FIELDS = ["rk", "trader", "volume", "notional", "fills", "markets", "maker_vol", "pnl", "top_market", "top_market_vol", "pnl_v"]
+# PnL definition stored weeks were built with. 2 (December 2026): fees as charged (Polymarket's Dune fee
+# field scaled to its true totals before 2026-04-29; predict.fun's net of refunds) plus maker rebates.
+# Weeks without it subtract fees as recorded and no rebates, so long windows that include one show no PnL.
+PNL_V = "2"
 
 
 def _load(path, default):
@@ -166,7 +170,7 @@ def _complete_weeks(venue, today):
 
 def _week_row(r):
     cents = lambda x: "" if x is None else round(float(x), 2)  # keeps the stored files small
-    return {**r, "pnl": cents(r.get("realized_pnl", r.get("pnl"))),
+    return {**r, "pnl": cents(r.get("realized_pnl", r.get("pnl"))), "pnl_v": PNL_V,
             **{k: cents(r[k]) for k in ("volume", "notional", "maker_vol", "top_market_vol")}}
 
 
@@ -236,11 +240,56 @@ def long_window(venue, weeks, n_weeks):
             if r["top_market"]:
                 a["mkts"][r["top_market"]] += float(r["top_market_vol"] or 0)
     ranked = sorted(acc.items(), key=lambda kv: -kv[1]["volume"])[:POLY_TOP]
+    current = [not weeks[w] or weeks[w][0].get("pnl_v") == PNL_V for w in keys]
+    pnl_ok = all(current)
     rows = [{"trader": t, "volume": a["volume"], "notional": a["notional"], "fills": a["fills"], "markets": a["markets"],
-             "maker_share": a["maker_vol"] / a["volume"] if a["volume"] else None, "realized_pnl": a["pnl"],
+             "maker_share": a["maker_vol"] / a["volume"] if a["volume"] else None,
+             "realized_pnl": a["pnl"] if pnl_ok else None,
              "top_market": max(a["mkts"], key=a["mkts"].get) if a["mkts"] else None} for t, a in ranked]
-    return {"start": str(keys[0]), "end": str(keys[-1] + timedelta(days=7)), "rows": _format(venue, rows),
-            "weekly": {"weeks": len(keys), "per_week": PER_WEEK, "max_unlisted_week_volume": round(cutoff)}}
+    out = {"start": str(keys[0]), "end": str(keys[-1] + timedelta(days=7)), "rows": _format(venue, rows),
+           "weekly": {"weeks": len(keys), "per_week": PER_WEEK, "max_unlisted_week_volume": round(cutoff)}}
+    if not pnl_ok:  # the first week from which every stored week has today's PnL, for the page's note
+        tail = len(current) - (current[::-1].index(False) if False in current else len(current))
+        out["pnl_from"] = str(keys[tail]) if tail < len(keys) else None
+    return out
+
+
+def rebuild_pnl(venue, today, n_weeks):
+    """Recompute PnL in the last `n_weeks` stored weeks with today's definition (PNL_V), keeping
+    each week's wallets and everything else as stored. Weeks are queried WEEKS_PER_QUERY at a time,
+    and only PnL comes back, which keeps the result bytes Dune bills for small."""
+    weeks = [w for w in _complete_weeks(venue, today)[-n_weeks:] if os.path.exists(_week_path(venue, w))]
+    stored = {}
+    for w in weeks:
+        with gzip.open(_week_path(venue, w), "rt") as f:
+            stored[w] = list(csv.DictReader(f))
+    todo = [w for w in weeks if stored[w] and stored[w][0].get("pnl_v") != PNL_V]
+    runs, run = [], []
+    for w in todo:  # consecutive weeks with the same list length, at most WEEKS_PER_QUERY each
+        if run and (w - run[-1] != timedelta(days=7) or len(run) == WEEKS_PER_QUERY or len(stored[w]) != len(stored[run[0]])):
+            runs.append(run)
+            run = []
+        run.append(w)
+    if run:
+        runs.append(run)
+    for run in runs:
+        start, end, n = run[0], run[-1] + timedelta(days=7), len(stored[run[0]])
+        got = defaultdict(dict)
+        # 100 spare ranks: data Dune adds late can nudge a wallet across the cut-off since the week was stored
+        for r in run_sql(WEEKLY_QUERY[venue](start, end, n + 100, pnl_only=True), label=f"{venue} pnl rebuild {start}"):
+            got[str(r["wk"])[:10]][r["trader"]] = r["realized_pnl"]
+        for w in run:
+            pnl = got.get(str(w), {})
+            missing = sum(1 for r in stored[w] if r["trader"] not in pnl)
+            if missing:  # left blank rather than mixing definitions
+                print(f"  {venue} {w}: {missing} stored wallets not in the rebuilt list; their PnL is left blank")
+            rows = [{**r, "pnl": "" if pnl.get(r["trader"]) is None else round(float(pnl[r["trader"]]), 2), "pnl_v": PNL_V}
+                    for r in stored[w]]
+            with gzip.open(_week_path(venue, w), "wt", newline="") as f:
+                wr = csv.DictWriter(f, fieldnames=WEEK_FIELDS, extrasaction="ignore")
+                wr.writeheader()
+                wr.writerows(rows)
+        print(f"  {venue} PnL rebuilt for {len(run)} weeks from {start}")
 
 
 def update_long_windows(data, venue, today):
@@ -338,6 +387,10 @@ def update(today, force_all=False):
         trader_kind.update(data, today)
     except Exception as e:
         print(f"  trader types failed: {e}")
+    try:  # cash plus open positions per listed wallet, as of today
+        portfolios.update(data, today)
+    except Exception as e:
+        print(f"  portfolios failed: {e}")
     data["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
