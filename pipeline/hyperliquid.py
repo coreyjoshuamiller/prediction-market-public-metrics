@@ -15,6 +15,8 @@ the hourly Action and collects them live:
   contracts are its shares and dollars are valued at the Yes price.
 - Per wallet: net position per market (to tell closing fills, the only ones charged, from opening
   ones), estimated fees, and PnL at settlement, totalled per day in data/hyperliquid/wallets/.
+- Per wallet, its orders with their times (data/hyperliquid/orders/), for telling automated traders
+  from people clicking (pipeline/trader_kind.py).
 
 Markets that list and settle entirely between two runs are missed.
 
@@ -42,6 +44,7 @@ VOLUME = os.path.join(DATA, "hyperliquid_volume_daily.csv")
 TOTALS = os.path.join(DATA, "hyperliquid_totals_daily.csv")
 PERPS = os.path.join(DATA, "hyperliquid_perps_daily.csv")
 WALLETS = os.path.join(DATA, "hyperliquid", "wallets")
+ORDERS = os.path.join(DATA, "hyperliquid", "orders")
 FIELDS = ["d", "asset", "asset_class", "dur", "ctype", "notional", "cash", "fees"]
 WS_HOST = "api.hyperliquid.xyz"
 # Estimated outcome fees (charged only when closing or settling a position), from observed fills in
@@ -195,7 +198,44 @@ class Wallets:
         self.markets.clear()
 
 
-def _fill(t, state, outcomes, wallets, added):
+class Orders:
+    """Each wallet's orders in in-scope markets during this run, saved to
+    data/hyperliquid/orders/<day>/<run>.json.gz as {wallet: [[ms, outcome id, taker, dollars, fills]]},
+    dated by the order's first fill. The feed has no order ids, so a wallet's consecutive fills with
+    the same key (the transaction hash for a taker, the market and price for a resting order) make
+    one order. Each run writes only its own files, so a day's orders aren't rewritten every hour."""
+
+    def __init__(self, run):
+        self.run = run
+        self.done = defaultdict(lambda: defaultdict(list))  # day -> wallet -> orders
+        self.open = {}  # wallet -> [key, day, order] for the order its latest fill belongs to
+
+    def add(self, wallet, key, ms, outcome, taker, dollars):
+        cur = self.open.get(wallet)
+        if cur and cur[0] == key:
+            cur[2][3] += dollars
+            cur[2][4] += 1
+            return
+        if cur:
+            self.done[cur[1]][wallet].append(cur[2])
+        self.open[wallet] = [key, _day(ms / 1000), [ms, outcome, int(taker), dollars, 1]]
+
+    def save(self):
+        days = defaultdict(lambda: defaultdict(list))
+        for day, ws in self.done.items():
+            for w, orders in ws.items():
+                days[day][w] += orders
+        for w, (_, day, o) in self.open.items():
+            days[day][w].append(o)
+        for day, ws in days.items():
+            path = os.path.join(ORDERS, day, f"{self.run}.json.gz")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with gzip.open(path, "wt") as fh:
+                json.dump({w: sorted([o[0], o[1], o[2], round(o[3], 2), o[4]] for o in orders) for w, orders in ws.items()},
+                          fh, separators=(",", ":"))
+
+
+def _fill(t, state, outcomes, wallets, added, orders=None):
     """Book one Yes-coin fill: users = [buyer, seller] of Yes. A seller with no Yes is buying No,
     so positions are net Yes shares (negative = No), and a fill that shrinks a position closes it."""
     coin, oid = t["coin"], str(int(t["coin"][1:]) // 10)
@@ -244,6 +284,8 @@ def _fill(t, state, outcomes, wallets, added):
         wallets.markets[day][user].add(int(oid))
         if fee:
             wallets.fees[(day, *key)] += fee
+        if orders is not None and ts >= state["orders_from"]:
+            orders.add(user, t["hash"] if taker else f"{oid}@{t['px']}", t["time"], int(oid), taker, dollars)
     return True
 
 
@@ -312,8 +354,10 @@ def collect(duration, interval, meta_every=60, save_every=300):
     by_id, question_of = {}, {}
     polls = errors = fills = settled = 0
     feed, wallets = TradeFeed(), Wallets()
+    orders = Orders(time.strftime("%H%M%S", time.gmtime()))
     # markets listed after this point are seen by the trade feed from their first fill
     state.setdefault("feed_started", time.time())
+    state.setdefault("orders_from", time.time())  # orders before this were backfilled from fills (trader_kind)
     feed.start()
     while True:
         started = time.time()
@@ -351,7 +395,7 @@ def collect(duration, interval, meta_every=60, save_every=300):
             polls += 1
             bootstrap = False
             while not feed.q.empty():
-                fills += _fill(feed.q.get(), state, outcomes, wallets, added)
+                fills += _fill(feed.q.get(), state, outcomes, wallets, added, orders)
             # Volume comes from the trade feed, which also catches trades in a market's last seconds
             # (often large buys near $1 just before settlement) that the 24h figures miss. Where the
             # 24h figures have run ahead of the feed for 30s+ (a reconnect, or before the feed), add the gap.
@@ -389,6 +433,7 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 del outcomes[k]
                 state["pos"].pop(k, None)
             wallets.save()
+            orders.save()
             _save(state, added, wallets.fees)
             saved_at = time.time()
         if time.time() >= end:

@@ -763,3 +763,68 @@ WHERE f.tok <> 0
 GROUP BY GROUPING SETS ((f.d, s.dur), (f.d))
 HAVING grouping(s.dur) = 1 OR s.dur IS NOT NULL
 """
+
+
+# --- trading rhythm, for telling automated traders from people clicking ----------------------
+
+def _wallet_list(wallets):
+    """CTE `wl`: the given 0x addresses, passed inline as one string (Dune has no private uploads here)."""
+    joined = ",".join(sorted({a.lower() for a in wallets}))
+    return f"wl AS (SELECT from_hex(substr(x, 3)) AS trader FROM UNNEST(split('{joined}', ',')) AS u(x))"
+
+
+# Given `o`, one row per order (trader, ts = its first fill, mkt, taker, usd): per wallet, how many
+# orders it filled and how they were spaced (pipeline/trader_kind.py has the same in Python). Everything comes from one pass over `o`,
+# because Dune re-runs a CTE's scan for every reference to it.
+_RHYTHM = """
+seq AS (
+  SELECT trader, ts, mkt, usd, taker,
+    lag(ts) OVER (PARTITION BY trader, taker ORDER BY ts) AS prev_ts,
+    lag(mkt) OVER (PARTITION BY trader, taker ORDER BY ts) AS prev_mkt,
+    lag(ts) OVER (PARTITION BY trader ORDER BY ts) AS prev_any,
+    count(*) OVER (PARTITION BY trader, date_trunc('minute', ts)) AS in_minute
+  FROM o
+)
+SELECT trader,
+  count(*) AS orders,
+  count(*) FILTER (WHERE taker) AS taker_orders,
+  count(DISTINCT mkt) AS markets,
+  count(DISTINCT date(ts)) AS active_days,
+  count(DISTINCT date_trunc('hour', ts)) AS active_hours,
+  max(in_minute) AS peak_minute,
+  count(*) FILTER (WHERE taker AND prev_mkt <> mkt AND date_diff('millisecond', prev_ts, ts) <= 2000) AS fast_switches,
+  round(approx_percentile(usd, 0.5), 2) AS median_order,
+  round(approx_percentile(date_diff('millisecond', prev_ts, ts) / 1e3, 0.5) FILTER (WHERE taker AND prev_ts IS NOT NULL), 1) AS median_taker_gap,
+  round(max(date_diff('second', prev_any, ts)) / 3600e0, 2) AS max_gap_h
+FROM seq GROUP BY 1
+"""
+
+
+def poly_rhythm(start, end, wallets):
+    """Per listed wallet, its orders in in-scope markets over [start, end) and how they were spaced.
+    An order is its order_hash: a taker order's fills all land in one transaction."""
+    return f"""
+WITH {_poly_markets_cte()},
+{_wallet_list(wallets)},
+o AS (
+  SELECT tr.maker AS trader, tr.order_hash, min(tr.block_time) AS ts, arbitrary(tr.condition_id) AS mkt,
+    bool_or(tr.is_taker_side) AS taker, sum(tr.amount) AS usd
+  FROM {TRADES} tr
+  JOIN cm ON cm.condition_id = tr.condition_id
+  JOIN wl ON wl.trader = tr.maker
+  WHERE tr.block_time >= timestamp '{start}' AND tr.block_time < timestamp '{end}'
+  GROUP BY 1, 2
+),{_RHYTHM}"""
+
+
+def predict_rhythm(start, end, wallets):
+    """predict.fun counterpart of poly_rhythm."""
+    extra = ",\n    f.orderHash AS order_hash, f.evt_block_time AS ts"
+    return f"""{_predict_fills(start, end, extra=extra)},
+{_wallet_list(wallets)},
+o AS (
+  SELECT t.trader, t.order_hash, min(t.ts) AS ts, arbitrary(t.conditionId) AS mkt,
+    bool_or(t.is_taker) AS taker, sum(t.amount) AS usd
+  FROM t JOIN wl ON wl.trader = t.trader
+  GROUP BY 1, 2
+),{_RHYTHM}"""

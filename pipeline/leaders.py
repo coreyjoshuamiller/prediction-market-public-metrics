@@ -23,7 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .dune import run_sql
 from .net import get_json
-from . import hyperliquid_stats, reach
+from . import hyperliquid_stats, reach, trader_kind
 from .predict_api import checksum_address, gql
 from .queries import poly_leaders, poly_leaders_weekly, predict_leaders, predict_leaders_weekly
 
@@ -334,6 +334,10 @@ def update(today, force_all=False):
         for cat in ("Crypto", "Financials")
         for per in ("monthly", "all_time")
     }
+    try:  # a guess at which wallets are run by programs; it shouldn't cost the leaderboard
+        trader_kind.update(data, today)
+    except Exception as e:
+        print(f"  trader types failed: {e}")
     data["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
