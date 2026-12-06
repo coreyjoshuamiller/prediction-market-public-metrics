@@ -829,6 +829,28 @@
     { k: "kind", t: "Type", render: kindCell },
     { k: "kind_conf", t: "Confidence", num: true, f: (v) => (v == null ? "–" : `${Math.round(v * 100)}%`) },
   ];
+  // cash plus open positions now, read once a day (pipeline/portfolios.py)
+  function portfolioCell(r) {
+    const s = document.createElement("span");
+    s.textContent = fmtUsd(r.portfolio);
+    if (r.portfolio != null) {
+      const asOf = L.portfolios?.as_of?.[state.lbPlatform];
+      s.title = (r.pf_cash != null ? `Cash ${fmtUsd(r.pf_cash)} + open positions ${fmtUsd(r.pf_pos)}` : "Whole account value")
+        + (asOf ? `, as of ${asOf.replace("T", " ").replace("Z", "")} UTC` : "");
+    }
+    return s;
+  }
+  const PORTFOLIO_COL = { k: "portfolio", t: "Portfolio", num: true, render: portfolioCell };
+  const PORTFOLIO_NOTE = {
+    polymarket: "cash (pUSD and USDC in the wallet) plus the current value of its open positions in every Polymarket market, from Polymarket's data API",
+    predict: "USDT in the wallet plus its outcome tokens at their payout, or last price if the market is still open; only tokens it moved in the last 7 days count, which covers every short-term market but can miss older positions in longer ones",
+    hyperliquid: "the whole Hyperliquid account: spot balances and outcome positions at mark price plus perps margin with unrealized PnL, on every perp exchange",
+  };
+  function portfolioNote() {
+    const asOf = L.portfolios?.as_of?.[state.lbPlatform];
+    if (!asOf) return "";
+    return ` “Portfolio” is what the wallet holds now, as of ${asOf.replace("T", " ").replace("Z", "")} UTC: ${PORTFOLIO_NOTE[state.lbPlatform]}. Hover it for the split. It's the whole wallet, not only short-term markets.`;
+  }
   function kindNote(rows) {
     const kinds = L.kinds?.[state.lbPlatform] || {};
     const scored = rows.map((r) => kinds[r.address]).filter(Boolean);
@@ -839,8 +861,11 @@
   // long windows are sums of stored weekly top lists (pipeline/leaders.py)
   function weeklyNote(w) {
     if (!w?.weekly) return "";
+    const pnl = "pnl_from" in w
+      ? ` PnL is blank in this window for now: weeks before ${w.pnl_from || "December 2026"} were stored before fees were corrected and rebates added, and are being rebuilt.`
+      : "";
     const last = new Date(w.end + "T00:00:00Z"); last.setUTCDate(last.getUTCDate() - 1);
-    return ` This window adds up ${w.weekly.weeks} complete Monday–Sunday weeks, ${w.start} to ${last.toISOString().slice(0, 10)}. Each week keeps at least its top ${fmtInt(w.weekly.per_week)} wallets, so a wallet's weeks outside that list aren't counted; that's at most ${fmtUsd(w.weekly.max_unlisted_week_volume)} in any one week, which only matters near the bottom of the table.`;
+    return ` This window adds up ${w.weekly.weeks} complete Monday–Sunday weeks, ${w.start} to ${last.toISOString().slice(0, 10)}. Each week keeps at least its top ${fmtInt(w.weekly.per_week)} wallets, so a wallet's weeks outside that list aren't counted; that's at most ${fmtUsd(w.weekly.max_unlisted_week_volume)} in any one week, which only matters near the bottom of the table.${pnl}`;
   }
 
   function renderLeaders() {
@@ -863,11 +888,11 @@
     let cols, rows;
     if (state.lbPlatform === "polymarket") {
       const w = L.polymarket?.[state.lbWindow];
-      lede.textContent = `Wallets ranked by dollars traded in short-term price markets (all asset classes), ${w ? `${w.start} to ${w.end}` : ""}. “Volume” is the USDC the wallet paid or received on its own side of every fill, buys and sells, as maker or taker; “Contracts” is the shares on those fills, each worth $1 at settlement, so a wallet buying cheap contracts has far more contracts than dollars. PnL is realized on markets that resolved in the window: trade cashflows plus $1 per winning share, net of fees. “Maker %” is the share of a wallet's volume from resting orders; near 100% usually means a market maker. The X link appears when the trader has connected X to their Polymarket profile.`;
+      lede.textContent = `Wallets ranked by dollars traded in short-term price markets (all asset classes), ${w ? `${w.start} to ${w.end}` : ""}. “Volume” is the USDC the wallet paid or received on its own side of every fill, buys and sells, as maker or taker; “Contracts” is the shares on those fills, each worth $1 at settlement, so a wallet buying cheap contracts has far more contracts than dollars. PnL is realized on markets that resolved in the window: trade cashflows plus $1 per winning share, net of the fees the wallet paid, plus the maker rebates its resting orders earned. Polymarket pays rebates daily without naming the market, so they're estimated the way it pools them: its rebate rate (20% of taker fees on crypto, 25% on finance, all of them before January 15, 2026) times the market's fees, shared by each wallet's part of the market's maker volume. “Maker %” is the share of a wallet's volume from resting orders; near 100% usually means a market maker. The X link appears when the trader has connected X to their Polymarket profile.`;
       rows = w?.rows || [];
       const withX = rows.filter((r) => r.x).length, withXmtp = rows.filter((r) => r.xmtp).length;
       const withProf = rows.filter((r) => r.profiles?.length).length, email = rows.filter((r) => r.account === "email").length;
-      lede.textContent += ` ${withX} of these ${rows.length} wallets link an X account, ${withXmtp} can be messaged over XMTP, and ${withProf} have a public ENS/Farcaster/Lens profile. ${email} use Polymarket's email login, whose custodied key can't hold either. Contact only shows channels traders opted into; nothing is traced or de-anonymized.` + kindNote(rows) + weeklyNote(w);
+      lede.textContent += ` ${withX} of these ${rows.length} wallets link an X account, ${withXmtp} can be messaged over XMTP, and ${withProf} have a public ENS/Farcaster/Lens profile. ${email} use Polymarket's email login, whose custodied key can't hold either. Contact only shows channels traders opted into; nothing is traced or de-anonymized.` + portfolioNote() + kindNote(rows) + weeklyNote(w);
       cols = [
         { k: "rank", t: "#", num: true },
         { k: "name", t: "Trader", render: traderCell },
@@ -876,6 +901,7 @@
         { k: "volume", t: "Volume", num: true, f: fmtUsd },
         { k: "notional", t: "Contracts", num: true, f: fmtCompact },
         { k: "pnl", t: "Realized PnL", num: true, f: fmtUsd, cls: (r) => (r.pnl > 0 ? "pos" : r.pnl < 0 ? "neg" : "") },
+        PORTFOLIO_COL,
         { k: "fills", t: "Fills", num: true, f: fmtInt },
         { k: "markets", t: "Markets", num: true, f: fmtInt },
         { k: "maker_share", t: "Maker %", num: true, f: (v) => (v == null ? "–" : `${Math.round(v * 100)}%`) },
@@ -885,7 +911,7 @@
       const w = L.predict?.[state.lbWindow];
       rows = w?.rows || [];
       const withX = rows.filter((r) => r.x).length, named = rows.filter((r) => r.name).length;
-      lede.textContent = `Wallets ranked by dollars (USDT) traded in Predict.fun's Up/Down markets, ${w ? `${w.start} to ${w.end}` : ""}, counting the wallet's own side of every fill, buys and sells; “Contracts” is the shares on those fills, each worth $1 at settlement. PnL is realized on markets that resolved: trade cashflows plus $1 per winning share, net of the fees actually paid (the fee recorded on a fill is a ceiling, and Predict.fun's fee contracts refund the rest in the same transaction), plus maker rebates, with each share's outcome read from the order Predict.fun mints them in. Referral payouts go to the referrer and aren't counted. “Maker %” is the share of a wallet's volume from resting orders. Names and X handles are what traders set on their Predict.fun accounts (${named} of these ${rows.length} have a name, ${withX} link X). The trader link opens the wallet on BscScan.` + kindNote(rows) + weeklyNote(w);
+      lede.textContent = `Wallets ranked by dollars (USDT) traded in Predict.fun's Up/Down markets, ${w ? `${w.start} to ${w.end}` : ""}, counting the wallet's own side of every fill, buys and sells; “Contracts” is the shares on those fills, each worth $1 at settlement. PnL is realized on markets that resolved: trade cashflows plus $1 per winning share, net of the fees actually charged, plus maker rebates, with each share's outcome read from the order Predict.fun mints them in. Fills record the most an order can be charged and Predict.fun's fee contracts refund the rest in the same transaction (all of a maker's fee), so refunds and rebates are read from those contracts. “Maker %” is the share of a wallet's volume from resting orders. Names and X handles are what traders set on their Predict.fun accounts (${named} of these ${rows.length} have a name, ${withX} link X). The trader link opens the wallet on BscScan.` + portfolioNote() + kindNote(rows) + weeklyNote(w);
       cols = [
         { k: "rank", t: "#", num: true },
         { k: "name", t: "Trader", render: traderCell },
@@ -894,6 +920,7 @@
         { k: "volume", t: "Volume", num: true, f: fmtUsd },
         { k: "notional", t: "Contracts", num: true, f: fmtCompact },
         { k: "pnl", t: "Realized PnL", num: true, f: fmtUsd, cls: (r) => (r.pnl > 0 ? "pos" : r.pnl < 0 ? "neg" : "") },
+        PORTFOLIO_COL,
         { k: "fills", t: "Fills", num: true, f: fmtInt },
         { k: "markets", t: "Markets", num: true, f: fmtInt },
         { k: "maker_share", t: "Maker %", num: true, f: (v) => (v == null ? "–" : `${Math.round(v * 100)}%`) },
@@ -902,7 +929,7 @@
     } else if (state.lbPlatform === "hyperliquid") {
       const w = L.hyperliquid?.[state.lbWindow];
       rows = w?.rows || [];
-      lede.textContent = `Wallets ranked by dollars traded in Hyperliquid's short-term price outcome markets, ${w ? `${w.start} to ${w.end}` : "once the trade feed has a full day"}. Hyperliquid keeps no history of these trades, so this is built from its public trade feed, collected since ${w ? w.start : "November 2026"} while the hourly job runs. “Volume” is the dollars on the wallet's own side of every fill (a No buyer pays 1 minus the Yes price); “Contracts” is the shares on those fills, each worth $1 at settlement. PnL is realized on markets that settled: trade cashflows plus the payout, net of estimated fees, and only for markets the feed saw from listing to settlement. “Maker %” is the share of a wallet's volume from resting orders. Hyperliquid accounts have no public names; the link opens the wallet in Hyperliquid's explorer.` + kindNote(rows);
+      lede.textContent = `Wallets ranked by dollars traded in Hyperliquid's short-term price outcome markets, ${w ? `${w.start} to ${w.end}` : "once the trade feed has a full day"}. Hyperliquid keeps no history of these trades, so this is built from its public trade feed, collected since ${w ? w.start : "November 2026"} while the hourly job runs. “Volume” is the dollars on the wallet's own side of every fill (a No buyer pays 1 minus the Yes price); “Contracts” is the shares on those fills, each worth $1 at settlement. PnL is realized on markets that settled: trade cashflows plus the payout, net of estimated fees, and only for markets the feed saw from listing to settlement. Hyperliquid pays no maker rebates on these markets. “Maker %” is the share of a wallet's volume from resting orders. Hyperliquid accounts have no public names; the link opens the wallet in Hyperliquid's explorer.` + portfolioNote() + kindNote(rows);
       cols = [
         { k: "rank", t: "#", num: true },
         { k: "name", t: "Trader", render: traderCell },
@@ -910,6 +937,7 @@
         { k: "volume", t: "Volume", num: true, f: fmtUsd },
         { k: "notional", t: "Contracts", num: true, f: fmtCompact },
         { k: "pnl", t: "Realized PnL", num: true, f: fmtUsd, cls: (r) => (r.pnl > 0 ? "pos" : r.pnl < 0 ? "neg" : "") },
+        PORTFOLIO_COL,
         { k: "fills", t: "Fills", num: true, f: fmtInt },
         { k: "markets", t: "Markets", num: true, f: fmtInt },
         { k: "maker_share", t: "Maker %", num: true, f: (v) => (v == null ? "–" : `${Math.round(v * 100)}%`) },
@@ -926,10 +954,11 @@
         { k: "pnl", t: "PnL", num: true, f: fmtUsd, cls: (r) => (r.pnl > 0 ? "pos" : r.pnl < 0 ? "neg" : "") },
       ];
     }
-    const kinds = L.kinds?.[state.lbPlatform];
-    if (kinds) rows = rows.map((r) => {
-      const k = kinds[r.address];
-      return k ? { ...r, kind: k[0], kind_conf: k[1], kind_why: k[2], kind_basis: k[3] } : r;
+    const kinds = L.kinds?.[state.lbPlatform], pfs = L.portfolios?.[state.lbPlatform];
+    if (kinds || pfs) rows = rows.map((r) => {
+      const k = kinds?.[r.address], p = pfs?.[r.address];
+      return { ...r, ...(k && { kind: k[0], kind_conf: k[1], kind_why: k[2], kind_basis: k[3] }),
+        ...(p && { portfolio: p[0], pf_cash: p[1], pf_pos: p[2] }) };
     });
     const sortCol = cols.find((c) => c.k === lbSort.key) ? lbSort.key : "rank";
     rows = [...rows].sort((a, b) => {
@@ -1143,6 +1172,7 @@
       <p><b>Liquidity rewards.</b> Rewards for resting orders across each venue's whole platform, not only the short-term price markets above. Maker rebates, referrals, holding rewards and volume incentives aren't included. <i>Kalshi</i> lists a reward pool for each market. Each pool that was marked paid, is still running or ended in the last two days is spread evenly over its period and assigned to its series' category. Kalshi publishes pool sizes but not amounts paid, and a market without two-sided depth pays less than its pool, so these are upper limits. Kalshi's list starts with pools from September 24, 2025. <i>Polymarket Intl</i> totals are actual on-chain payouts from its two reward wallets, dated to the day earned, without transfers to its own treasury. They include occasional extra batches paid to thousands of wallets, such as $563K on August 7, 2026. Payouts don't name a market, so the category split is an estimate made two ways, with a dashed line on the chart where the method changes. From November 9, 2026, each day's payouts are split by the reward rates Polymarket posts for each market, saved once a day, so markets that open and close between saves are missed. Polymarket doesn't keep those rates for closed markets, so before that date each wallet's payout is split by where it made markets that day. That favors markets that fill often: in a check in early November 2026, politics was 53% of this estimate and 38% of posted reward rates. Wallets with no fills that day are shown as <i>Not attributed</i>. Polymarket US rewards aren't public. Categories combine each venue's own labels, so they line up only approximately.</p>
       <p><b>Traders.</b> Unique Polymarket Intl and Predict.fun wallets, makers and takers, from on-chain fills. Counts use approximate distinct counting, accurate to about 2%. Hyperliquid counts are exact over its public trade feed, which misses trades in the minute or two between hourly runs, so they can be slightly low. Kalshi doesn't publish account-level trades.</p>
       <p><b>Concentration.</b> Each Polymarket Intl or Predict.fun wallet's volume is the dollars (USDC or USDT) it paid or received on its own side of every fill in these markets, as maker or taker, the same measure as the Top traders table. Every fill has two sides, so wallet volumes add up to about 2× the taker-side cash shown in the volume charts. Wallets are ranked by exact volume; percentile tiers round up, so the top 1% of 250 wallets is 3. A wallet isn't necessarily a person: one trader can run several wallets, which would make true concentration higher. The Gini coefficient is exact over all wallets. The 7-day and 30-day windows end on the date shown and refresh weekly; the trend uses complete Monday–Sunday weeks.</p>
+      <p><b>Top traders' PnL.</b> Realized on markets that resolved, net of fees actually paid and plus maker rebates. <i>Polymarket Intl</i>: the fee on each fill, scaled before April 29, 2026 to Polymarket's daily fee totals like the fee charts (Dune's fee field overstates them 18–40× before then); rebates are estimated per market from its rebate rate, because payouts don't name the market. <i>Predict.fun</i>: fills record the most an order can be charged, and its fee contracts refund the rest in the same transaction and pay maker rebates, often in shares of the other outcome, which then pay out like any share. Makers' fees are refunded in full. Refunds of takers' fees on sells come back in USDT and can't be tied to a market, so they're left out (about 2% of taker fees). <i>Hyperliquid</i>: estimated fees (see Hyperliquid above); its outcome markets pay no maker rebates. Long windows add up stored weeks; those stored before December 2026 are being rebuilt with this definition, and a window shows no PnL until all its weeks are.</p>
       <p><b>Trader types.</b> The Bot or Manual guess in the Top traders tables comes from how each wallet's orders in these markets were spaced in the latest 7 days it traded them. An order is one order ID, however many fills it took. Hyperliquid's trade feed has no order IDs, so there a wallet's back-to-back fills in one transaction, or at one price for a resting order, count as one order. Hyperliquid orders from before the job began recording them, in early December 2026, come from each wallet's fills in Hyperliquid's API. A few wallets trade perps so heavily that their fills are too many to page through; they're scored from their totals until the job has a week of their orders. Six signals point one way or the other. <i>Rate</i>: orders per hour the wallet was active, the most orders in any one minute, and the median time between its taker orders (ones that filled at once against the book). A person clicking manages a few orders a minute at most. <i>Stamina</i>: hours of the day it trades, per active day, and its longest pause. A wallet that never stops for more than 4 hours across 5 or more days isn't one person. <i>Multitasking</i>: taker orders in a different market within 2 seconds of its previous one. <i>Breadth</i>: markets traded per day. A 5-minute market lists 288 times a day for each asset. <i>Size</i>: the median order. Larger, less frequent orders look like someone clicking. <i>Account</i>, Polymarket only: a plain wallet trading directly. Polymarket's website trades through a proxy or Safe account, so a plain wallet is placing orders through the API. Each signal adds evidence for one side, weighted by hand, and the confidence is how far the total leans, capped lower when a wallet has few orders. It isn't measured against wallets known to be bots, because no such list is public, so read it as a reasoned guess. A team taking turns at one wallet would look like a bot, and a slow program placing a few large orders would look manual. Wallets that haven't traded these markets in a while keep the label from the last week they did. A wallet with no order times on file is scored from its fills, markets and dollars per fill (in its latest listed week, or on Hyperliquid its recent days), with confidence capped at 80%.</p>
       <p><b>Sources.</b> Polymarket Intl and Predict.fun on-chain trades and Kalshi daily reports via Dune; Polymarket US time-and-sales files from polymarketexchange.com; Polymarket profiles via the Gamma API; Kalshi series metadata and leaderboard via Kalshi's public API; order books from the Polymarket CLOB and Kalshi APIs and Predict.fun's public GraphQL API, which also supplies Predict.fun account names. History refreshes daily and order-book snapshots hourly. Days are UTC; the current partial day is excluded.</p>`;
   }

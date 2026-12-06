@@ -2511,58 +2511,79 @@ d,category,usd
 2026-11-23,Sports,4872.69
 2026-11-23,Tech & science,4703.33
 2026-11-23,Weather,1948.41
-2026-11-24,Culture & entertainment,22750.86
-2026-11-24,Finance & economy,33370.18
-2026-11-24,Politics & world,29682.4
-2026-11-24,Sports,4832.5
+2026-11-24,Culture & entertainment,22738.21
+2026-11-24,Finance & economy,33313.28
+2026-11-24,Politics & world,29680.58
+2026-11-24,Sports,4436.66
 2026-11-24,Tech & science,5836.1
 2026-11-24,Weather,1999.34
-2026-11-25,Culture & entertainment,25804.64
-2026-11-25,Finance & economy,42723.47
-2026-11-25,Politics & world,24244.72
-2026-11-25,Sports,5114.13
+2026-11-25,Culture & entertainment,25284.51
+2026-11-25,Finance & economy,42586.74
+2026-11-25,Politics & world,24196.58
+2026-11-25,Sports,4198.37
 2026-11-25,Tech & science,6567.84
 2026-11-25,Weather,2210.42
-2026-11-26,Culture & entertainment,32402.07
-2026-11-26,Finance & economy,43007.44
-2026-11-26,Politics & world,26514.14
-2026-11-26,Sports,12719.47
+2026-11-26,Culture & entertainment,31707.98
+2026-11-26,Finance & economy,42807.25
+2026-11-26,Politics & world,26457.08
+2026-11-26,Sports,10573.96
 2026-11-26,Tech & science,7907.49
-2026-11-26,Weather,2218.75
-2026-11-27,Culture & entertainment,34110.86
-2026-11-27,Finance & economy,46922.78
-2026-11-27,Politics & world,32351.42
-2026-11-27,Sports,15429.93
+2026-11-26,Weather,2207.44
+2026-11-27,Culture & entertainment,33404.88
+2026-11-27,Finance & economy,46686.51
+2026-11-27,Politics & world,32181.67
+2026-11-27,Sports,12438.61
 2026-11-27,Tech & science,7288.13
-2026-11-27,Weather,6798.2
-2026-11-28,Culture & entertainment,33981.74
-2026-11-28,Finance & economy,47059.72
-2026-11-28,Politics & world,37264.19
-2026-11-28,Sports,15550.02
+2026-11-27,Weather,6783.91
+2026-11-28,Culture & entertainment,32879.92
+2026-11-28,Finance & economy,46804.24
+2026-11-28,Politics & world,37039.06
+2026-11-28,Sports,12471.59
 2026-11-28,Tech & science,8308.99
-2026-11-28,Weather,7849.6
-2026-11-29,Culture & entertainment,37374.55
-2026-11-29,Finance & economy,35080.05
-2026-11-29,Politics & world,33673.86
-2026-11-29,Sports,16224.57
-2026-11-29,Tech & science,6439.09
-2026-11-29,Weather,1686.57
-2026-11-30,Culture & entertainment,36388.58
-2026-11-30,Finance & economy,32558.14
-2026-11-30,Politics & world,33150.27
-2026-11-30,Sports,16720.98
-2026-11-30,Tech & science,5249.39
-2026-11-30,Weather,237.38
-2026-12-01,Culture & entertainment,35512.91
-2026-12-01,Finance & economy,40145.25
-2026-12-01,Politics & world,28809.97
-2026-12-01,Sports,16088.77
-2026-12-01,Tech & science,5125.63
-2026-12-01,Weather,2891.26
-2026-12-02,Crypto,2153.95
-2026-12-02,Culture & entertainment,39611.27
-2026-12-02,Finance & economy,47258.06
-2026-12-02,Politics & world,30686.05
-2026-12-02,Sports,15475.6
+2026-11-28,Weather,7835.32
+2026-11-29,Culture & entertainment,36491.16
+2026-11-29,Finance & economy,34827.73
+2026-11-29,Politics & world,33050.41
+2026-11-29,Sports,12481.75
+2026-11-29,Tech & science,6320.3
+2026-11-29,Weather,1672.28
+2026-11-30,Culture & entertainment,35541.46
+2026-11-30,Finance & economy,32284.65
+2026-11-30,Politics & world,31258.26
+2026-11-30,Sports,12809.35
+2026-11-30,Tech & science,5099.34
+2026-11-30,Weather,223.1
+2026-12-01,Culture & entertainment,35234.42
+2026-12-01,Finance & economy,38918.25
+2026-12-01,Politics & world,26977.73
+2026-12-01,Sports,13772.24
+2026-12-01,Tech & science,5094.47
+2026-12-01,Weather,2876.97
+2026-12-02,Crypto,2832.91
+2026-12-02,Culture & entertainment,39582.04
+2026-12-02,Finance & economy,45911.16
+2026-12-02,Politics & world,29432.72
+2026-12-02,Sports,14108.51
 2026-12-02,Tech & science,8668.26
-2026-12-02,Weather,4264.31
+2026-12-02,Weather,4250.02
+2026-12-03,Crypto,3259.63
+2026-12-03,Culture & entertainment,40926.11
+2026-12-03,Finance & economy,46434.76
+2026-12-03,Politics & world,33293.81
+2026-12-03,Sports,8400.53
+2026-12-03,Tech & science,8716.82
+2026-12-03,Weather,4973.59
+2026-12-04,Crypto,8151.68
+2026-12-04,Culture & entertainment,43009.19
+2026-12-04,Finance & economy,48141.46
+2026-12-04,Politics & world,36615.53
+2026-12-04,Sports,8048.26
+2026-12-04,Tech & science,10054.02
+2026-12-04,Weather,5637.05
+2026-12-05,Crypto,8632.92
+2026-12-05,Culture & entertainment,40876.0
+2026-12-05,Finance & economy,52717.75
+2026-12-05,Politics & world,37183.16
+2026-12-05,Sports,8063.36
+2026-12-05,Tech & science,9034.07
+2026-12-05,Weather,5637.05

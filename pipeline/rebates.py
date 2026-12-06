@@ -22,6 +22,11 @@ def poly_rate(d, cls):
     return 0.25
 
 
+def poly_rate_sql(time_col, class_col):
+    """poly_rate as a SQL expression, for the leaderboard's per-wallet rebates."""
+    return (f"CASE WHEN {class_col} = 'Crypto' THEN IF({time_col} < timestamp '2026-01-15', 1.0, 0.20) ELSE 0.25 END")
+
+
 def pmus_coef(d):
     """Maker rebate as a share of Polymarket US's estimated taker fee on a date.
 
