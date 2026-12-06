@@ -45,9 +45,11 @@ WEEK_FIELDS = ["rk", "trader", "volume", "notional", "fills", "markets", "maker_
 # field scaled to its true totals before 2026-04-29; predict.fun's net of refunds) plus maker rebates.
 # Weeks without it subtract fees as recorded and no rebates, so long windows that include one show no PnL.
 PNL_V = "2"
-# Weeks stored before PNL_V were rebuilt for the last 13 weeks on 2026-12-03; the rest wait for the Dune
-# credit cycle that starts 2026-12-29, then go PNL_REBUILD_PER_DAY a day per venue, newest first (about
-# 45 credits a day for Polymarket and 85 for predict.fun, over 4-6 days). Nothing to do once all are rebuilt.
+# Weeks stored before PNL_V were rebuilt for the last 13 weeks on 2026-12-03. Predict.fun's older weeks were
+# corrected that week by an exact per-fill join of refunds and rebates (within $2.5k a week of this query on the
+# weeks both computed), so they're stamped PNL_V too. Polymarket's wait for the Dune credit cycle that starts
+# 2026-12-29, then go PNL_REBUILD_PER_DAY a day, newest first (about 45 credits a day over 4-6 days).
+# Nothing to do once all are rebuilt.
 PNL_REBUILD_FROM = date(2026, 12, 30)
 PNL_REBUILD_PER_DAY = 10
 
