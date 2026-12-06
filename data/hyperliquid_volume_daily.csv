@@ -624,23 +624,24 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-05,WTI Oil,Commodities,1d,Strike,27733.0,16677.88,17.45
 2026-12-05,XYZ100,Equities,1d,Strike,9945.0,2166.79,5.39
 2026-12-06,Anthropic,Equities,15m,Strike,40.0,20.8,0.01
-2026-12-06,Anthropic,Equities,1d,Strike,2403.0,949.09,0.46
-2026-12-06,BTC,Crypto,15m,Strike,12755.0,6941.47,14.44
-2026-12-06,BTC,Crypto,1d,Strike,21163.0,10047.54,7.94
-2026-12-06,BTC,Crypto,1h,Strike,3986.0,2814.21,2.91
-2026-12-06,BTC,Crypto,5m,Strike,690.0,389.82,0.97
-2026-12-06,ETH,Crypto,15m,Strike,2639.0,1696.51,3.65
-2026-12-06,ETH,Crypto,1d,Strike,14763.0,5836.72,4.78
+2026-12-06,Anthropic,Equities,1d,Strike,2438.0,961.98,0.46
+2026-12-06,BTC,Crypto,15m,Strike,14630.0,7742.03,16.39
+2026-12-06,BTC,Crypto,1d,Range,361.0,8.22,0.0
+2026-12-06,BTC,Crypto,1d,Strike,25550.0,11316.17,10.15
+2026-12-06,BTC,Crypto,1h,Strike,5496.0,3303.47,3.44
+2026-12-06,BTC,Crypto,5m,Strike,815.0,390.09,1.14
+2026-12-06,ETH,Crypto,15m,Strike,4385.0,2891.86,6.08
+2026-12-06,ETH,Crypto,1d,Strike,15415.0,5904.21,4.81
 2026-12-06,Gold,Commodities,1d,Strike,3562.0,1789.17,1.18
-2026-12-06,HYPE,Crypto,15m,Strike,2783.0,1558.99,3.21
-2026-12-06,HYPE,Crypto,1d,Strike,1480.0,1313.73,0.21
-2026-12-06,MU,Equities,1d,Strike,20252.0,10400.38,7.11
+2026-12-06,HYPE,Crypto,15m,Strike,3205.0,1704.08,3.72
+2026-12-06,HYPE,Crypto,1d,Strike,2670.0,2496.84,0.28
+2026-12-06,MU,Equities,1d,Strike,20440.0,10489.31,7.19
 2026-12-06,NVDA,Equities,1d,Strike,602.0,399.92,0.04
 2026-12-06,S&P 500,Equities,1d,Strike,2739.0,1688.34,0.54
-2026-12-06,SKHY,Equities,1d,Strike,467.0,138.75,0.13
+2026-12-06,SKHY,Equities,1d,Strike,494.0,140.59,0.15
 2026-12-06,SNDK,Equities,1d,Strike,381.0,212.77,0.08
-2026-12-06,SOL,Crypto,1d,Strike,317.0,307.67,0.02
+2026-12-06,SOL,Crypto,1d,Strike,702.0,690.67,0.02
 2026-12-06,SPCX,Equities,1d,Strike,304.0,196.38,0.0
-2026-12-06,Silver,Commodities,1d,Strike,4602.0,2414.02,1.52
+2026-12-06,Silver,Commodities,1d,Strike,4686.0,2462.64,1.52
 2026-12-06,WTI Oil,Commodities,1d,Strike,1273.0,663.37,0.47
 2026-12-06,XYZ100,Equities,1d,Strike,2257.0,1366.61,0.48
