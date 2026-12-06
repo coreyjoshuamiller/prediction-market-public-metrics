@@ -624,20 +624,23 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-05,WTI Oil,Commodities,1d,Strike,27733.0,16677.88,17.45
 2026-12-05,XYZ100,Equities,1d,Strike,9945.0,2166.79,5.39
 2026-12-06,Anthropic,Equities,15m,Strike,40.0,20.8,0.01
-2026-12-06,Anthropic,Equities,1d,Strike,148.0,78.75,0.01
-2026-12-06,BTC,Crypto,15m,Strike,3347.0,1832.09,3.71
-2026-12-06,BTC,Crypto,1d,Strike,1160.0,269.05,0.35
-2026-12-06,BTC,Crypto,1h,Strike,1014.0,766.79,1.33
-2026-12-06,BTC,Crypto,5m,Strike,75.0,0.16,0.1
-2026-12-06,ETH,Crypto,15m,Strike,428.0,324.43,0.56
+2026-12-06,Anthropic,Equities,1d,Strike,2268.0,901.96,0.46
+2026-12-06,BTC,Crypto,15m,Strike,5571.0,3356.52,6.23
+2026-12-06,BTC,Crypto,1d,Strike,2370.0,521.08,0.94
+2026-12-06,BTC,Crypto,1h,Strike,2328.0,1728.05,2.1
+2026-12-06,BTC,Crypto,5m,Strike,225.0,75.16,0.32
+2026-12-06,ETH,Crypto,15m,Strike,987.0,866.89,1.38
 2026-12-06,ETH,Crypto,1d,Strike,20.0,1.06,0.0
-2026-12-06,Gold,Commodities,1d,Strike,1073.0,557.64,0.43
-2026-12-06,HYPE,Crypto,15m,Strike,822.0,447.76,0.96
+2026-12-06,Gold,Commodities,1d,Strike,2684.0,1355.73,0.86
+2026-12-06,HYPE,Crypto,15m,Strike,1301.0,757.99,1.46
 2026-12-06,HYPE,Crypto,1d,Strike,96.0,50.97,0.05
-2026-12-06,MU,Equities,1d,Strike,902.0,364.36,0.03
-2026-12-06,NVDA,Equities,1d,Strike,83.0,47.33,0.01
-2026-12-06,S&P 500,Equities,1d,Strike,1372.0,797.18,0.38
-2026-12-06,SKHY,Equities,1d,Strike,73.0,15.47,0.02
-2026-12-06,SPCX,Equities,1d,Strike,66.0,38.72,0.0
-2026-12-06,Silver,Commodities,1d,Strike,2273.0,1202.86,0.85
-2026-12-06,WTI Oil,Commodities,1d,Strike,103.0,50.6,0.07
+2026-12-06,MU,Equities,1d,Strike,15557.0,7761.33,5.09
+2026-12-06,NVDA,Equities,1d,Strike,231.0,140.57,0.01
+2026-12-06,S&P 500,Equities,1d,Strike,2157.0,1333.57,0.38
+2026-12-06,SKHY,Equities,1d,Strike,225.0,89.42,0.09
+2026-12-06,SNDK,Equities,1d,Strike,213.0,137.85,0.02
+2026-12-06,SOL,Crypto,1d,Strike,4.0,2.91,0.0
+2026-12-06,SPCX,Equities,1d,Strike,259.0,165.81,0.0
+2026-12-06,Silver,Commodities,1d,Strike,2884.0,1508.37,1.12
+2026-12-06,WTI Oil,Commodities,1d,Strike,147.0,70.43,0.07
+2026-12-06,XYZ100,Equities,1d,Strike,1716.0,1053.56,0.3
