@@ -676,22 +676,23 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-07,WTI Oil,Commodities,1d,Strike,10316.0,3382.1,8.37
 2026-12-07,WTI Oil,Commodities,1h,Strike,9.0,4.0,0.01
 2026-12-07,XYZ100,Equities,1d,Strike,6967.0,685.13,3.36
-2026-12-08,Anthropic,Equities,1d,Strike,4163.0,2002.59,1.24
-2026-12-08,BTC,Crypto,15m,Strike,12347.0,4971.95,13.51
-2026-12-08,BTC,Crypto,1d,Strike,15205.0,3914.94,3.04
-2026-12-08,BTC,Crypto,1h,Strike,2802.0,1306.48,2.13
+2026-12-08,Anthropic,Equities,1d,Strike,12610.0,6256.53,4.11
+2026-12-08,Anthropic,Equities,1h,Strike,12.0,7.32,0.0
+2026-12-08,BTC,Crypto,15m,Strike,15518.0,6788.2,17.16
+2026-12-08,BTC,Crypto,1d,Strike,17532.0,4077.03,4.01
+2026-12-08,BTC,Crypto,1h,Strike,4314.0,2271.55,2.58
 2026-12-08,BTC,Crypto,4h,Strike,95.0,15.34,0.0
 2026-12-08,DRAM,Other,1d,Strike,91.0,25.93,0.0
-2026-12-08,ETH,Crypto,15m,Strike,1644.0,612.05,2.1
-2026-12-08,ETH,Crypto,1d,Strike,5065.0,196.83,0.53
-2026-12-08,Gold,Commodities,1d,Strike,1644.0,824.32,0.52
-2026-12-08,HYPE,Crypto,15m,Strike,1929.0,975.37,2.39
-2026-12-08,MU,Equities,1d,Strike,3122.0,1897.91,0.66
+2026-12-08,ETH,Crypto,15m,Strike,2014.0,786.01,2.9
+2026-12-08,ETH,Crypto,1d,Strike,5267.0,201.59,0.53
+2026-12-08,Gold,Commodities,1d,Strike,1752.0,882.8,0.55
+2026-12-08,HYPE,Crypto,15m,Strike,2332.0,1325.94,3.16
+2026-12-08,MU,Equities,1d,Strike,3155.0,1918.22,0.68
 2026-12-08,NVDA,Equities,1d,Strike,3052.0,1513.5,0.91
-2026-12-08,S&P 500,Equities,1d,Strike,793.0,364.78,0.26
-2026-12-08,SKHY,Equities,1d,Strike,506.0,304.92,0.24
-2026-12-08,SNDK,Equities,1d,Strike,80.0,47.86,0.04
+2026-12-08,S&P 500,Equities,1d,Strike,832.0,386.62,0.27
+2026-12-08,SKHY,Equities,1d,Strike,1024.0,555.02,0.27
+2026-12-08,SNDK,Equities,1d,Strike,200.0,126.46,0.07
 2026-12-08,SOL,Crypto,1d,Strike,1639.0,100.79,0.37
-2026-12-08,SPCX,Equities,1d,Strike,320.0,177.46,0.03
-2026-12-08,Silver,Commodities,1d,Strike,6981.0,4019.16,1.28
-2026-12-08,XYZ100,Equities,1d,Strike,1704.0,909.11,0.44
+2026-12-08,SPCX,Equities,1d,Strike,427.0,243.74,0.03
+2026-12-08,Silver,Commodities,1d,Strike,8539.0,5085.07,1.28
+2026-12-08,XYZ100,Equities,1d,Strike,1804.0,974.61,0.44
