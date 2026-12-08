@@ -383,6 +383,14 @@
   "title": "Bitcoin price Above/below",
   "category": "Crypto"
  },
+ "KXBTCTHRESHOLD": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily thresholds",
+  "category": "Crypto"
+ },
  "KXCOPPER15M": {
   "asset": "Copper",
   "asset_class": "Commodities",
