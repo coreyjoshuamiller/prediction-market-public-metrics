@@ -4,8 +4,9 @@ Polymarket: ranked from Dune over in-scope short-term price markets (7d daily, 3
 enriched with the public profile (name, avatar, linked X account).
 Kalshi: account-level trades aren't public, so this uses Kalshi's public leaderboard
 (Crypto and Financials categories), which is the closest available cut.
-predict.fun: ranked from Dune like Polymarket (Up/Down markets), with the account name and X
-handle from predict.fun's public GraphQL API.
+predict.fun: ranked from Dune like Polymarket (Up/Down markets), with the account name from
+predict.fun's REST API. That API has no X handle, so handles already stored are kept and new
+wallets don't get one.
 
 Windows: 7d (daily) and 30d (weekly) are exact rolling queries. 8w, 13w and "all" are sums of
 stored weekly pieces (data/leaders_weekly/<venue>/<monday>.csv.gz, each week's top PER_WEEK
@@ -17,6 +18,7 @@ import csv
 import gzip
 import json
 import os
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -24,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from .dune import run_sql
 from .net import get_json
 from . import hyperliquid_stats, portfolios, reach, trader_kind
-from .predict_api import checksum_address, gql
+from .predict_api import checksum_address, rest
 from .queries import poly_leaders, poly_leaders_weekly, predict_leaders, predict_leaders_weekly
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -33,6 +35,8 @@ PROFILES = os.path.join(ROOT, "data", "poly_profiles.json")
 PREDICT_PROFILES = os.path.join(ROOT, "data", "predict_profiles.json")
 KALSHI_SOCIAL = "https://api.elections.kalshi.com/v1/social"
 PROFILE_TTL_DAYS = 7
+PREDICT_PACE = 0.3  # seconds between lookups; the key allows 250 requests/min here, shared with the sampler
+PREDICT_MAX_FAILURES = 5
 POLY_TOP = 500  # wallets ranked per window
 WEEKLY_DIR = os.path.join(ROOT, "data", "leaders_weekly")
 PER_WEEK = 1000  # weeks stored before 2026-10-26 have 2,000; Dune bills every row returned
@@ -124,27 +128,31 @@ def poly_window(days, today):
     return {"start": str(start), "end": str(end), "rows": _format("polymarket", rows)}
 
 
-PREDICT_ACCOUNT = "query($a: Address!) { account(address: $a) { name twitterUsername imageUrl } }"
-
-
 def predict_profiles(addresses):
-    """Account name / X handle per wallet. The API only matches checksummed addresses."""
+    """Account name per wallet. A failed lookup keeps what we have (or nothing) and retries next
+    run; a null field doesn't blank a stored one."""
     cache = _load(PREDICT_PROFILES, {})
     cutoff = (date.today() - timedelta(days=PROFILE_TTL_DAYS)).isoformat()
     todo = [a for a in addresses if cache.get(a, {}).get("fetched", "") < cutoff]
-
-    def fetch(addr):
+    done = streak = 0
+    for addr in todo:
         try:
-            p = gql(PREDICT_ACCOUNT, {"a": checksum_address(addr)}, retries=2).get("account") or {}
-        except Exception:  # keep what we have (or nothing) and retry next run, don't cache a blank
-            return addr, None
-        return addr, {"name": p.get("name") or "", "x": p.get("twitterUsername") or "",
-                      "image": p.get("imageUrl") or "", "fetched": date.today().isoformat()}
-
-    with ThreadPoolExecutor(4) as ex:  # their API is shared with the website; stay gentle
-        for addr, prof in ex.map(fetch, todo):
-            if prof:
-                cache[addr] = prof
+            p = rest(f"/account/{checksum_address(addr)}", retries=3) or {}
+        except Exception as e:
+            streak += 1
+            if streak == PREDICT_MAX_FAILURES:  # it's down; don't sit out every timeout in the list
+                print(f"  predict.fun profiles: stopping after {streak} failures in a row: {e}")
+                break
+            continue
+        streak = 0
+        done += 1
+        old = cache.get(addr, {})
+        cache[addr] = {"name": p.get("name") or old.get("name", ""), "x": old.get("x", ""),
+                       "image": p.get("imageUrl") or old.get("image", ""),
+                       "fetched": date.today().isoformat()}
+        time.sleep(PREDICT_PACE)
+    if todo:
+        print(f"  predict.fun profiles: refreshed {done} of {len(todo)} due")
     with open(PREDICT_PROFILES, "w") as f:
         json.dump(cache, f, indent=0, sort_keys=True)
     return cache

@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from .net import get_json, post_json
-from .predict_api import gql
+from .predict_api import rest
 
 ASSETS = ["BTC", "ETH", "SOL", "XRP", "BNB"]
 PLATFORM_ASSETS = {"predict": ["BTC", "ETH", "BNB"], "hyperliquid": ["BTC", "ETH"]}  # venues that don't list every asset
@@ -113,18 +113,29 @@ def kalshi_sample(asset, window_start):
     return s and {"market": ticker, **s}
 
 
-PREDICT_BOOK = """query($id: ID!) { category(id: $id) { markets { edges { node { id
-  orderbook { asks bids } } } } } }"""
+def predict_market(asset, window_start):
+    key = ("predict", asset, window_start)
+    if key not in _market_cache:
+        # categories are addressable by slug
+        slug = f"{asset.lower()}-updown-15m-{window_start}"
+        cat = rest(f"/categories/{slug}")
+        if not cat or not cat.get("markets"):
+            return None
+        m = cat["markets"][0]
+        # the book is quoted for the Yes side, indexSet 1; don't record Down prices as Up if that moves
+        up = next(o for o in m["outcomes"] if o["name"] == "Up")
+        if up["indexSet"] != 1:
+            raise RuntimeError(f"{slug}: Up is indexSet {up['indexSet']}, book would quote Down")
+        _market_cache[key] = (slug, m["id"])
+    return _market_cache[key]
 
 
 def predict_sample(asset, window_start):
-    # categories are addressable by slug; the book is quoted for the first outcome, "Up"
-    slug = f"{asset.lower()}-updown-15m-{window_start}"
-    cat = gql(PREDICT_BOOK, {"id": slug}).get("category")
-    edges = (cat or {}).get("markets", {}).get("edges") or []
-    if not edges:
+    mk = predict_market(asset, window_start)
+    if not mk:
         return None
-    ob = edges[0]["node"].get("orderbook") or {}
+    slug, market_id = mk
+    ob = rest(f"/markets/{market_id}/orderbook") or {}
     s = _summarize([(float(p), float(q)) for p, q in ob.get("bids") or []],
                    [(float(p), float(q)) for p, q in ob.get("asks") or []])
     return s and {"market": slug, **s}
@@ -218,6 +229,9 @@ def sample_once():
             w.writeheader()
         w.writerows(rows)
     print(f"{ts} wrote {len(rows)} rows -> {os.path.relpath(path)}")
+    for p in SAMPLERS:
+        if not any(r["platform"] == p for r in rows):
+            print(f"  WARNING: {p} returned 0 rows")
     return rows
 
 
@@ -227,12 +241,21 @@ def main():
     ap.add_argument("--interval", type=int, default=60)
     args = ap.parse_args()
     end = time.time() + args.duration
+    samples = 0
+    with_rows = set()
     while True:
         started = time.time()
-        sample_once()
+        rows = sample_once()
+        samples += 1
+        with_rows.update(r["platform"] for r in rows)
         if time.time() + args.interval > end:
             break
         time.sleep(max(0, args.interval - (time.time() - started)))
+    # single empty samples are routine; a venue empty for a whole run has stopped. The ::warning::
+    # prefix makes this an annotation on the Actions run, which stays green so the chain continues.
+    for p in SAMPLERS:
+        if p not in with_rows:
+            print(f"::warning::{p} returned 0 rows in all {samples} samples this run")
 
 
 if __name__ == "__main__":
