@@ -1070,6 +1070,12 @@
     return d;
   }
 
+  // round an axis top up to 1, 2, 2.5 or 5 × a power of ten
+  function niceCeil(v) {
+    const e = Math.pow(10, Math.floor(Math.log10(v)));
+    return [1, 2, 2.5, 5, 10].map((m) => m * e).find((x) => x >= v);
+  }
+
   // ---------- liquidity ----------
   const BANDS = [1, 2, 5];
   const OB_VENUES = ["polymarket", "kalshi", "predict", "hyperliquid"];
@@ -1095,21 +1101,22 @@
     const iso = (t) => new Date(t * 1000).toISOString().slice(0, 16);
     const platColor = venueColor;
     const depthKey = (c) => `${state.obSide}_${c}c_usd`;
-    const maxOf = (arr) => Math.max(0, ...(arr || []).filter((v) => v != null));
     const pair = {};
-    let yMaxTop = 0, yMaxDepth = 0;
-    for (const p of OB_VENUES) {
-      pair[p] = block[`${p}|${state.obAsset}`];
-      if (pair[p]) {
-        yMaxTop = Math.max(yMaxTop, maxOf(pair[p].bid_usd), maxOf(pair[p].ask_usd));
-        yMaxDepth = Math.max(yMaxDepth, ...BANDS.map((c) => maxOf(pair[p][depthKey(c)])));
-      }
-    }
+    for (const p of OB_VENUES) pair[p] = block[`${p}|${state.obAsset}`];
+    // Each chart gets its own axis: venues differ ~100x in typical depth, and one quote can be
+    // 100x a venue's norm, so the axis tops out at the 99th percentile and rare spikes run off the top
+    // (tooltip and table keep the real values).
+    const axisTop = (arrays) => {
+      const xs = arrays.flatMap((a) => (a || []).filter((v) => v != null)).sort((a, b) => a - b);
+      if (!xs.length) return { max: null, clipped: false };
+      const max = xs[xs.length - 1], p99 = xs[Math.floor((xs.length - 1) * 0.99)];
+      return max > p99 * 1.5 && p99 > 0 ? { max: p99 * 1.15, clipped: true } : { max: max * 1.05 || null, clipped: false };
+    };
     const noData = `<strong>No snapshots yet</strong><span>The collector samples every minute. Charts fill in as data accumulates.</span>`;
-    const timeOpt = (d, yMax) => {
+    const timeOpt = (d, top) => {
       const opt = baseOption();
       opt.xAxis.data = d.t.map(tsFmt); opt.xAxis.boundaryGap = false;
-      opt.yAxis.max = Math.ceil(yMax * 1.05) || null;
+      if (top.max) opt.yAxis.max = niceCeil(top.max);
       opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
       opt.tooltip.formatter = tooltipFormatter(fmtUsd, { total: false });
       opt.dataZoom = [{ type: "inside" }];
@@ -1124,9 +1131,10 @@
       const topTitle = `${PLATFORMS[p]}: $ at best bid / best offer`;
       if (!d) renderChart(`ob-top-${p}`, { title: topTitle, keyColor: platColor(p), empty: missing });
       else {
-        const opt = timeOpt(d, yMaxTop);
+        const top = axisTop([d.bid_usd, d.ask_usd]);
+        const opt = timeOpt(d, top);
         opt.series = [lineSeries("Bid (buy Up)", d.bid_usd, css("--series-1")), lineSeries("Offer (sell Up)", d.ask_usd, css("--series-2"))];
-        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per} · same scale`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p) }, opt,
           { cols: ["Time (UTC)", "Bid $", "Offer $"], rows: d.t.map((t, i) => [iso(t), fmtUsd(d.bid_usd[i]), fmtUsd(d.ask_usd[i])]) });
       }
       // depth within 1/2/5c of the midpoint, one line per band
@@ -1134,9 +1142,10 @@
       const hasDepth = d && BANDS.some((c) => (d[depthKey(c)] || []).some((v) => v != null));
       if (!hasDepth) renderChart(`ob-depth-${p}`, { title: depthTitle, keyColor: platColor(p), empty: missing });
       else {
-        const opt = timeOpt(d, yMaxDepth);
+        const top = axisTop(BANDS.map((c) => d[depthKey(c)]));
+        const opt = timeOpt(d, top);
         opt.series = BANDS.map((c, i) => lineSeries(`Within ${c}¢`, d[depthKey(c)], css(`--band-${i + 1}`)));
-        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p) }, opt,
           { cols: ["Time (UTC)", ...BANDS.map((c) => `≤${c}¢ $`)], rows: d.t.map((t, i) => [iso(t), ...BANDS.map((c) => fmtUsd(d[depthKey(c)][i]))]) });
       }
     }
