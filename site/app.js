@@ -515,25 +515,27 @@
       { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtUsd(scope[p][i]))]) });
   }
   // ---------- Up/Down volume across venues ----------
-  function renderUpDown(tf) {
+  // Up/Down markets only, stacked by venue, each segment labelled with its share of the bar
+  function renderUpDownStack(tf, { id, key, title, note, venues, startIdx = () => 0 }) {
     const nb = tf.buckets.length;
     const vol = {};
-    for (const p of VENUES.filter(hasVenue)) {
+    for (const p of venues.filter(hasVenue)) {
       const arr = new Array(nb).fill(0);
+      const i0 = startIdx(p);
       for (const s of M[p].series) {
         if (s.ctype !== "Up/Down" || !inClass(s)) continue;
-        const vals = s[state.measure] || [];
-        for (const i of tf.idx) arr[tf.dayToBucket[i]] += vals[i] || 0;
+        const vals = s[key] || [];
+        for (const i of tf.idx) if (i >= i0) arr[tf.dayToBucket[i]] += vals[i] || 0;
       }
       if (arr.some((v) => v > 0)) vol[p] = arr;
     }
-    const venues = Object.keys(vol);
-    const tot = tf.buckets.map((_, i) => venues.reduce((a, p) => a + vol[p][i], 0));
+    const shown = Object.keys(vol);
+    const tot = tf.buckets.map((_, i) => shown.reduce((a, p) => a + vol[p][i], 0));
     const share = (p, i) => (tot[i] ? (vol[p][i] / tot[i]) * 100 : null);
     // labels only where each bar has room for one (tooltip and table always give every share)
-    const width = $('figure[data-chart="updown-venues"]')?.clientWidth || 800;
+    const width = $(`figure[data-chart="${id}"]`)?.clientWidth || 800;
     const showLabels = (width - 80) / nb >= 30;
-    const series = markPartial(roundTops(venues.map((p) => ({
+    const series = markPartial(roundTops(shown.map((p) => ({
       ...barSeries(PLATFORMS[p], vol[p].slice(), venueColor(p)),
       barMaxWidth: 40,
       label: {
@@ -546,17 +548,20 @@
     opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
     opt.tooltip.formatter = tooltipFormatter(fmtUsd, { pct: true });
     opt.series = series;
-    const lead = venues.length ? venues.reduce((a, p) => (sumRange(vol[p], 0, nb - 1) > sumRange(vol[a], 0, nb - 1) ? p : a)) : null;
+    const sum = (p) => sumRange(vol[p], 0, nb - 1);
+    const lead = shown.length ? shown.reduce((a, p) => (sum(p) > sum(a) ? p : a)) : null;
     const all = sumRange(tot, 0, nb - 1);
-    renderChart("updown-venues", {
-      title: "Up/Down volume by venue",
-      note: `${measureLabel()}${state.cls ? ` · ${state.cls}` : ""}${lead ? ` · ${fmtUsd(all)} in range, ${PLATFORMS[lead]} ${fmtPct((sumRange(vol[lead], 0, nb - 1) / all) * 100)}` : ""}`,
-      empty: venues.length ? null : "<strong>No Up/Down volume for this selection</strong><span>No venue lists Up/Down markets in this asset class.</span>",
+    renderChart(id, {
+      title,
+      note: `${note}${state.cls ? ` · ${state.cls}` : ""}${lead ? ` · ${fmtUsd(all)} in range, ${PLATFORMS[lead]} ${fmtPct((sum(lead) / all) * 100)}` : ""}`,
+      empty: shown.length ? null : "<strong>Nothing for this selection</strong><span>No venue lists Up/Down markets in this asset class.</span>",
     }, opt, {
-      cols: ["Period", ...venues.flatMap((p) => [PLATFORMS[p], "%"]), "Total"],
-      rows: tf.buckets.map((b, i) => [b, ...venues.flatMap((p) => [fmtUsd(vol[p][i]), fmtPct(share(p, i))]), fmtUsd(tot[i])]),
+      cols: ["Period", ...shown.flatMap((p) => [PLATFORMS[p], "%"]), "Total"],
+      rows: tf.buckets.map((b, i) => [b, ...shown.flatMap((p) => [fmtUsd(vol[p][i]), fmtPct(share(p, i))]), fmtUsd(tot[i])]),
     });
   }
+  const renderUpDown = (tf) =>
+    renderUpDownStack(tf, { id: "updown-venues", key: state.measure, title: "Up/Down volume by venue", note: measureLabel(), venues: VENUES });
 
   const renderShare = (tf) =>
     renderShareLines(tf, state.measure, "share", "Share of platform volume", "totals", "Short-term price volume by venue", measureLabel());
@@ -601,6 +606,7 @@
     drawTiles($("#fee-tiles"), tiles);
     renderStacks(tf, "fee", feeKey, (p) => `${word} · ${net ? NET_BASIS[p] : FEE_BASIS[p]}`, "fees", venues);
     renderShareLines(tf, feeKey, "fee-share", "Share of platform fees", "fee-totals", "Short-term price fees by venue", word, venues, firstFeeIdx);
+    renderUpDownStack(tf, { id: "updown-fees", key: feeKey, title: `Up/Down ${word.toLowerCase()} by venue`, note: word, venues: FEE_VENUES, startIdx: firstFeeIdx });
   }
 
   // ---------- liquidity rewards ----------
