@@ -83,8 +83,8 @@ python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
 | Polymarket Intl posted reward rates (saved daily) | `clob.polymarket.com/rewards/markets/current`, with tags from `gamma-api.polymarket.com/markets` |
 | Kalshi leaderboard | `api.elections.kalshi.com/v1/social/leaderboard` (unofficial) |
 | Polymarket profiles (name, X handle) | `gamma-api.polymarket.com/public-profile` |
-| Order books | Polymarket CLOB `/book`, Kalshi `/markets/{ticker}/orderbook`, Predict.fun GraphQL `category(id: slug) { markets { orderbook } }` |
-| Predict.fun account names, X handles | `graphql.predict.fun` `account(address:)` (needs an EIP-55 checksummed address; `pipeline/predict_api.py`) |
+| Order books | Polymarket CLOB `/book`, Kalshi `/markets/{ticker}/orderbook`, Predict.fun REST `/v1/categories/{slug}` then `/v1/markets/{id}/orderbook` (needs `PREDICT_API_KEY`) |
+| Predict.fun account names | REST `/v1/account/{address}` (needs `PREDICT_API_KEY`; `pipeline/predict_api.py`). It has no X handle, so `data/predict_profiles.json` keeps the handles it already has and new wallets get none |
 
 ## Definitions
 
@@ -92,7 +92,7 @@ python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
 - **Cash** counts dollars paid: the Polymarket taker's USDC, and Kalshi yes-price × contracts.
 - Polymarket.com shows roughly 2× these numbers, because it counts both legs of every trade.
 - **Polymarket US** is a separate, off-chain exchange that Dune can't see. It's ingested from the exchange's daily time-and-sales files (`pipeline/pmus.py`), which have symbol, price and quantity but no account IDs or taker side. So it has volume only: no trader counts or leaderboard, and cash is price × quantity. Sessions run 5pm–5pm ET, so the latest UTC day fills in a day later.
-- **Predict.fun** is a Polymarket-style exchange on BNB Chain (`pipeline/queries.py`, `predict_activity`). Only its Up/Down markets are in scope, found on-chain: 5m/15m rounds from its Chainlink Up/Down adapter (asset from the price feed ID, `markets.PREDICT_FEEDS`) and hourly/daily markets from UMA question titles (`markets.PREDICT_TITLE_WORDS`). Notional is taker-side shares, cash the taker's USDT, fees the on-chain `fee` on every fill (a buyer's fee is in shares, valued at the fill price). A feed or title that isn't mapped yet shows up as an "Other"-class asset and a warning in the refresh log; look up its name via the market's `oracleQuestionId` on `graphql.predict.fun` and add it. History starts with its first Up/Down market in November 2025.
+- **Predict.fun** is a Polymarket-style exchange on BNB Chain (`pipeline/queries.py`, `predict_activity`). Only its Up/Down markets are in scope, found on-chain: 5m/15m rounds from its Chainlink Up/Down adapter (asset from the price feed ID, `markets.PREDICT_FEEDS`) and hourly/daily markets from UMA question titles (`markets.PREDICT_TITLE_WORDS`). Notional is taker-side shares, cash the taker's USDT, fees the on-chain `fee` on every fill (a buyer's fee is in shares, valued at the fill price). A feed or title that isn't mapped yet shows up as an "Other"-class asset and a warning in the refresh log; look up its name via the market's `oracleQuestionId` on REST `/v1/markets/oracle/{id}` and add it. History starts with its first Up/Down market in November 2025.
 - Trader counts use Dune's `approx_distinct`, accurate to about 2%.
 - Days are UTC. The current partial day is excluded.
 
@@ -109,6 +109,7 @@ After changing scope, re-run the backfill so history is consistent.
 
 ```bash
 echo "DUNE_API_KEY=..." > .env           # never committed
+echo "PREDICT_API_KEY=..." >> .env       # from developers.predict.fun; order books and names, also a GitHub Actions secret
 python3 -m pipeline.update --backfill 2025-09-01   # one-time, ~160 Dune credits
 python3 -m pipeline.update --daily                 # incremental, ~10–25 credits
 python3 -m pipeline.pmus --all                     # one-time Polymarket US backfill (~15GB streamed, free)
