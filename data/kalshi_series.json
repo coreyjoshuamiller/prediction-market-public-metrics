@@ -383,6 +383,30 @@
   "title": "Bitcoin price Above/below",
   "category": "Crypto"
  },
+ "KXBTCRALLY10": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +10%",
+  "category": "Crypto"
+ },
+ "KXBTCRALLY2": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +2%",
+  "category": "Crypto"
+ },
+ "KXBTCRALLY5": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +5%",
+  "category": "Crypto"
+ },
  "KXBTCTHRESHOLD": {
   "asset": "BTC",
   "asset_class": "Crypto",
@@ -493,6 +517,14 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "Ethereum price Above/below",
+  "category": "Crypto"
+ },
+ "KXETHTHRESHOLD": {
+  "asset": "ETH",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Ethereum daily thresholds",
   "category": "Crypto"
  },
  "KXEUROIMF": {
