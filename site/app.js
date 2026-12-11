@@ -514,6 +514,50 @@
     renderChart(totalsChart, { title: totalsTitle, note }, opt2,
       { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtUsd(scope[p][i]))]) });
   }
+  // ---------- Up/Down volume across venues ----------
+  function renderUpDown(tf) {
+    const nb = tf.buckets.length;
+    const vol = {};
+    for (const p of VENUES.filter(hasVenue)) {
+      const arr = new Array(nb).fill(0);
+      for (const s of M[p].series) {
+        if (s.ctype !== "Up/Down" || !inClass(s)) continue;
+        const vals = s[state.measure] || [];
+        for (const i of tf.idx) arr[tf.dayToBucket[i]] += vals[i] || 0;
+      }
+      if (arr.some((v) => v > 0)) vol[p] = arr;
+    }
+    const venues = Object.keys(vol);
+    const tot = tf.buckets.map((_, i) => venues.reduce((a, p) => a + vol[p][i], 0));
+    const share = (p, i) => (tot[i] ? (vol[p][i] / tot[i]) * 100 : null);
+    // labels only where each bar has room for one (tooltip and table always give every share)
+    const width = $('figure[data-chart="updown-venues"]')?.clientWidth || 800;
+    const showLabels = (width - 80) / nb >= 30;
+    const series = markPartial(roundTops(venues.map((p) => ({
+      ...barSeries(PLATFORMS[p], vol[p].slice(), venueColor(p)),
+      barMaxWidth: 40,
+      label: {
+        show: showLabels, position: "inside", fontSize: 10, color: "#fff",
+        formatter: (x) => { const sh = share(p, x.dataIndex); return sh >= 12 ? `${Math.round(sh)}%` : ""; },
+      },
+    }))), tf);
+    const opt = baseOption();
+    opt.xAxis.data = bucketLabels(tf);
+    opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
+    opt.tooltip.formatter = tooltipFormatter(fmtUsd, { pct: true });
+    opt.series = series;
+    const lead = venues.length ? venues.reduce((a, p) => (sumRange(vol[p], 0, nb - 1) > sumRange(vol[a], 0, nb - 1) ? p : a)) : null;
+    const all = sumRange(tot, 0, nb - 1);
+    renderChart("updown-venues", {
+      title: "Up/Down volume by venue",
+      note: `${measureLabel()}${state.cls ? ` · ${state.cls}` : ""}${lead ? ` · ${fmtUsd(all)} in range, ${PLATFORMS[lead]} ${fmtPct((sumRange(vol[lead], 0, nb - 1) / all) * 100)}` : ""}`,
+      empty: venues.length ? null : "<strong>No Up/Down volume for this selection</strong><span>No venue lists Up/Down markets in this asset class.</span>",
+    }, opt, {
+      cols: ["Period", ...venues.flatMap((p) => [PLATFORMS[p], "%"]), "Total"],
+      rows: tf.buckets.map((b, i) => [b, ...venues.flatMap((p) => [fmtUsd(vol[p][i]), fmtPct(share(p, i))]), fmtUsd(tot[i])]),
+    });
+  }
+
   const renderShare = (tf) =>
     renderShareLines(tf, state.measure, "share", "Share of platform volume", "totals", "Short-term price volume by venue", measureLabel());
 
@@ -1156,6 +1200,7 @@
     renderTiles(tf);
     renderVolume(tf);
     renderTraders(tf);
+    renderUpDown(tf);
     renderShare(tf);
     renderFees(tf);
     renderRewards();
