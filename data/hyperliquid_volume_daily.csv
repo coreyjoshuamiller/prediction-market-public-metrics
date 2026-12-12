@@ -779,24 +779,25 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-11,WTI Oil,Commodities,1d,Strike,6706.0,999.07,6.94
 2026-12-11,WTI Oil,Commodities,1h,Strike,1460.0,372.68,1.87
 2026-12-11,XYZ100,Equities,1d,Strike,26429.0,15710.72,12.11
-2026-12-12,Anthropic,Equities,1d,Strike,2988.0,1242.64,1.01
-2026-12-12,BTC,Crypto,15m,Strike,26163.0,12317.17,25.82
+2026-12-12,Anthropic,Equities,1d,Strike,3353.0,1327.78,1.12
+2026-12-12,Anthropic,Equities,1h,Strike,30.0,20.75,0.02
+2026-12-12,BTC,Crypto,15m,Strike,27798.0,13131.93,27.6
 2026-12-12,BTC,Crypto,1d,Range,84.0,40.0,2.61
-2026-12-12,BTC,Crypto,1d,Strike,118240.0,99694.86,69.01
+2026-12-12,BTC,Crypto,1d,Strike,118823.0,100149.71,69.2
 2026-12-12,BTC,Crypto,1h,Strike,16.0,10.97,0.38
-2026-12-12,BTC,Crypto,4h,Strike,24.0,8.51,1.1
-2026-12-12,ETH,Crypto,15m,Strike,5932.0,2224.45,7.13
-2026-12-12,ETH,Crypto,1d,Strike,2383.0,1858.16,4.01
+2026-12-12,BTC,Crypto,4h,Strike,24.0,8.51,1.12
+2026-12-12,ETH,Crypto,15m,Strike,6281.0,2348.29,7.56
+2026-12-12,ETH,Crypto,1d,Strike,2575.0,2001.42,4.02
 2026-12-12,Gold,Commodities,1d,Strike,1552.0,508.57,0.16
-2026-12-12,HYPE,Crypto,15m,Strike,3821.0,1746.88,4.03
-2026-12-12,HYPE,Crypto,1d,Strike,543.0,349.46,1.12
+2026-12-12,HYPE,Crypto,15m,Strike,4087.0,1774.74,4.4
+2026-12-12,HYPE,Crypto,1d,Strike,594.0,377.95,1.14
 2026-12-12,MU,Equities,1d,Strike,8833.0,7574.95,0.52
-2026-12-12,NVDA,Equities,1d,Strike,3507.0,1865.43,1.18
+2026-12-12,NVDA,Equities,1d,Strike,3784.0,2073.7,1.25
 2026-12-12,S&P 500,Equities,1d,Strike,1375.0,1142.49,0.09
 2026-12-12,SKHY,Equities,1d,Strike,134.0,70.26,1.02
-2026-12-12,SNDK,Equities,1d,Strike,817.0,546.9,0.23
+2026-12-12,SNDK,Equities,1d,Strike,889.0,606.43,0.23
 2026-12-12,SOL,Crypto,1d,Strike,1349.0,661.57,0.9
 2026-12-12,SPCX,Equities,1d,Strike,2797.0,1902.0,0.73
 2026-12-12,Silver,Commodities,1d,Strike,616.0,245.69,0.11
 2026-12-12,WTI Oil,Commodities,1d,Strike,1531.0,1071.46,0.13
-2026-12-12,XYZ100,Equities,1d,Strike,4320.0,2488.5,1.38
+2026-12-12,XYZ100,Equities,1d,Strike,4346.0,2511.84,1.39
