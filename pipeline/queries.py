@@ -834,8 +834,9 @@ _PREDICT_FEE_MODULES = ", ".join([
 
 
 def predict_fee_flows(start, end):
-    """Per day and duration: the fee recorded on fills, what the fee modules refunded to takers,
-    and what they paid makers as rebates. dur = '__ALL__' is every market on the platform.
+    """Per day and duration: the fee recorded on fills, what the fee modules refunded to the orders'
+    owners (all of a maker's fee; 10% on some taker fills), and what they paid makers as rebates.
+    dur = '__ALL__' is every market on the platform.
 
     OrderFilled's `fee` is the most the order could be charged; FeeRefunded returns the excess in
     the same transaction, so the fee actually charged is fee - refund. Rebates come from
