@@ -781,23 +781,23 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-11,XYZ100,Equities,1d,Strike,26429.0,15710.72,12.11
 2026-12-12,Anthropic,Equities,1d,Strike,3843.0,1393.89,1.37
 2026-12-12,Anthropic,Equities,1h,Strike,190.0,37.52,0.07
-2026-12-12,BTC,Crypto,15m,Strike,32687.0,15625.36,32.83
+2026-12-12,BTC,Crypto,15m,Strike,35636.0,17216.17,35.37
 2026-12-12,BTC,Crypto,1d,Range,84.0,40.0,2.61
-2026-12-12,BTC,Crypto,1d,Strike,122734.0,103113.72,70.68
-2026-12-12,BTC,Crypto,1h,Strike,35.0,19.48,0.38
+2026-12-12,BTC,Crypto,1d,Strike,125262.0,104818.89,71.72
+2026-12-12,BTC,Crypto,1h,Strike,35.0,19.48,0.41
 2026-12-12,BTC,Crypto,4h,Strike,74.0,47.55,1.12
-2026-12-12,ETH,Crypto,15m,Strike,7962.0,3215.35,8.72
-2026-12-12,ETH,Crypto,1d,Strike,2575.0,2001.42,4.02
+2026-12-12,ETH,Crypto,15m,Strike,9549.0,3807.78,10.47
+2026-12-12,ETH,Crypto,1d,Strike,2774.0,2110.87,4.02
 2026-12-12,Gold,Commodities,1d,Strike,1552.0,508.57,0.16
-2026-12-12,HYPE,Crypto,15m,Strike,5877.0,2617.0,6.01
-2026-12-12,HYPE,Crypto,1d,Strike,1273.0,638.37,1.28
+2026-12-12,HYPE,Crypto,15m,Strike,6651.0,2906.86,6.88
+2026-12-12,HYPE,Crypto,1d,Strike,1357.0,663.47,1.31
 2026-12-12,MU,Equities,1d,Strike,8833.0,7574.95,0.52
-2026-12-12,NVDA,Equities,1d,Strike,3856.0,2129.38,1.25
-2026-12-12,S&P 500,Equities,1d,Strike,1375.0,1142.49,0.09
+2026-12-12,NVDA,Equities,1d,Strike,3951.0,2193.48,1.26
+2026-12-12,S&P 500,Equities,1d,Strike,1437.0,1203.93,0.13
 2026-12-12,SKHY,Equities,1d,Strike,134.0,70.26,1.02
 2026-12-12,SNDK,Equities,1d,Strike,953.0,662.07,0.23
-2026-12-12,SOL,Crypto,1d,Strike,1364.0,670.46,0.91
-2026-12-12,SPCX,Equities,1d,Strike,2797.0,1902.0,0.73
-2026-12-12,Silver,Commodities,1d,Strike,616.0,245.69,0.11
+2026-12-12,SOL,Crypto,1d,Strike,6814.0,2953.3,0.91
+2026-12-12,SPCX,Equities,1d,Strike,2925.0,1969.72,0.73
+2026-12-12,Silver,Commodities,1d,Strike,681.0,261.43,0.14
 2026-12-12,WTI Oil,Commodities,1d,Strike,1585.0,1120.46,0.16
-2026-12-12,XYZ100,Equities,1d,Strike,4435.0,2594.07,1.39
+2026-12-12,XYZ100,Equities,1d,Strike,4450.0,2608.02,1.4
