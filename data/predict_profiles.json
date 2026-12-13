@@ -6,7 +6,7 @@
 "x": ""
 },
 "0x009abd976f57d14ca30156213fe9b5cc95549e64": {
-"fetched": "2026-10-22",
+"fetched": "2026-12-13",
 "image": "",
 "name": "LeanMomentumAnchor1314",
 "x": ""
@@ -707,6 +707,12 @@
 "name": "FiredCapFix6",
 "x": ""
 },
+"0x162349a7c9cab9c8260c856f46e854248855e77d": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "ReversalSignalBody9",
+"x": ""
+},
 "0x1632eca363210061c5c59a092e306ceb72243c85": {
 "fetched": "2026-10-22",
 "image": "",
@@ -1253,6 +1259,12 @@
 "name": "",
 "x": ""
 },
+"0x21afd626615fd2960a51800f8e8e3271707f9e31": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "HardFenceMiss6",
+"x": ""
+},
 "0x21b4e3946eb8a09b7edcaf06a2ac6f70008257f5": {
 "fetched": "2026-12-12",
 "image": "",
@@ -1305,6 +1317,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "poodle7",
+"x": ""
+},
+"0x22a9eed1f6f2144d74fd811a6b63f0284e005efd": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "Quincyz",
 "x": ""
 },
 "0x22ee0b771e624a62b38b6b6fffb2ba50fb4ee61a": {
@@ -1644,7 +1662,7 @@
 "x": ""
 },
 "0x2c966347ed9d2fd930a828c188052835d2ae1fba": {
-"fetched": "2026-10-22",
+"fetched": "2026-12-13",
 "image": "",
 "name": "CrossBasketRetain2",
 "x": ""
@@ -1725,6 +1743,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "YUM863",
+"x": ""
+},
+"0x2ea133448a0bfbb8225ea5762939771233f2c70c": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "BetaIvClose168",
 "x": ""
 },
 "0x2ed99960dd079bd93992fd71b25931f9d6ac2a15": {
@@ -2009,6 +2033,12 @@
 "name": "zouxb2048",
 "x": ""
 },
+"0x35f9e62717c4c0ff1ceded9067cf192dff63ceef": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "SmartCrushCapture666",
+"x": ""
+},
 "0x364653d8938c77afb7ea97a2e046fe558001c676": {
 "fetched": "2026-10-22",
 "image": "",
@@ -2289,6 +2319,12 @@
 "fetched": "2026-10-22",
 "image": "",
 "name": "justinsun1",
+"x": ""
+},
+"0x3c97a6d1df4990f4894d5fba157fd28c468a7c06": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "ClosedMeltSink1314",
 "x": ""
 },
 "0x3cd42aa6d0e51e90abef2c948aa12ed98e4b6fa6": {
@@ -2667,6 +2703,12 @@
 "fetched": "2026-10-22",
 "image": "",
 "name": "GoldStallStrip1314",
+"x": ""
+},
+"0x48e191dffa0d36d87e1fac2f4228761692706899": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "WeeklyTensionFlatten520",
 "x": ""
 },
 "0x48e64963d8f2aa017e7017607729f70000fdaa7a": {
@@ -3299,6 +3341,12 @@
 "name": "InterimLeakHold8",
 "x": ""
 },
+"0x58d54f58adb3b0eb743d6b568332d410550e9ac5": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "lightshark",
+"x": ""
+},
 "0x58d86086415bb7b36a3c5cde32f71dc00ed1b987": {
 "fetched": "2026-10-29",
 "image": "",
@@ -3389,6 +3437,12 @@
 "name": "",
 "x": ""
 },
+"0x5aa9ae7475ec2b14b995a3ff72897715cde68c7b": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "ImpliedStepStretch666",
+"x": ""
+},
 "0x5ab970c0dc5dda5031290e2791306e8c3063882c": {
 "fetched": "2026-12-12",
 "image": "https://static.predict.fun/profile-pictures/0x5Ab970C0dC5DDA5031290e2791306e8c3063882C/0932b416-84b4-40d9-96f1-508f7f46e4bd.jpg",
@@ -3411,6 +3465,12 @@
 "fetched": "2026-10-22",
 "image": "",
 "name": "DaddyColossalMargins",
+"x": ""
+},
+"0x5b19aae91267d7536a66479b276f5fdac0d0b72a": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "andy8989",
 "x": ""
 },
 "0x5b330887c70eca797bf4aacc71f612abeb5673a5": {
@@ -3639,6 +3699,12 @@
 "fetched": "2026-10-22",
 "image": "",
 "name": "WildEdgeFront9",
+"x": ""
+},
+"0x609c40903b4bbbfe532671248a44dd9af7187f2c": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "InfiniteBendMoon9",
 "x": ""
 },
 "0x60c104045e99cf09a86e6da93170ec5890227a5c": {
@@ -3915,6 +3981,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "DatedThetaSink",
+"x": ""
+},
+"0x6717ce078dbad974798289218d50b0c5e5889f78": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "koopqp12",
 "x": ""
 },
 "0x671ae3813200f6409ac034a87c1f2386ca4d9f91": {
@@ -4677,6 +4749,12 @@
 "fetched": "2026-10-22",
 "image": "",
 "name": "dadffg",
+"x": ""
+},
+"0x798886f4c9c55299555c12ac19629204ad26faf5": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "SlowRateChase420",
 "x": ""
 },
 "0x79db3da2ec9678db952eb22c339e2f568a54a69f": {
@@ -5754,7 +5832,7 @@
 "x": ""
 },
 "0x940abf97576e66c891ead24add0b68341875a468": {
-"fetched": "2026-10-22",
+"fetched": "2026-12-13",
 "image": "",
 "name": "DatedUpColin960",
 "x": ""
@@ -6342,9 +6420,9 @@
 "x": ""
 },
 "0xa4a03c51fc3c0ac6071228478d885ed70f0908a0": {
-"fetched": "2026-10-29",
+"fetched": "2026-12-13",
 "image": "",
-"name": "",
+"name": "NakedRatioFeed666",
 "x": ""
 },
 "0xa4ac33db0bda1e6b11345fa25faaeeb3956d2429": {
@@ -6395,6 +6473,12 @@
 "name": "PerpetualBondBleed420",
 "x": ""
 },
+"0xa5514b3b7eec8bf456b483494b848f37ff88e3f5": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "SplitLiftQueue520",
+"x": ""
+},
 "0xa55350cc14f298302c8e90e82fd8990c999b8821": {
 "fetched": "2026-12-12",
 "image": "",
@@ -6435,6 +6519,12 @@
 "fetched": "2026-10-24",
 "image": "",
 "name": "CleanCrashQueue1314",
+"x": ""
+},
+"0xa5f7730577654af303a044429cfed268d0273ca6": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "BoundedMeltUnwind69",
 "x": ""
 },
 "0xa60eabba701db17a67881af5ce9c867f50344627": {
@@ -6977,6 +7067,12 @@
 "name": "Milktea",
 "x": ""
 },
+"0xb370c6b5a6599deed40c0c429cfb4f1bc37386d4": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "long123",
+"x": ""
+},
 "0xb39eed8a93ff08b0e1471b6c0571f44282abaca1": {
 "fetched": "2026-10-22",
 "image": "",
@@ -7491,6 +7587,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "xuan008",
+"x": ""
+},
+"0xc1528662bb532cfd5e5f32a76465894f77cab314": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "BinaryLiftLoad6",
 "x": ""
 },
 "0xc154bcaa64f133082890909404035f7d9144dc20": {
@@ -8103,6 +8205,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "sir-dreamsalot",
+"x": ""
+},
+"0xcddb3b1aebf207d3d01784dfdadf1437a84dc954": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "GlobalDragLeak69",
 "x": ""
 },
 "0xcde7080c4afa4374d31097f22c5b3823f2a32387": {
@@ -8723,6 +8831,12 @@
 "name": "Manipulator",
 "x": ""
 },
+"0xdf7f2dddcafd0418b16ee0fe73ab445f855e922e": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "LateFeeUnwrap6",
+"x": ""
+},
 "0xdfb2e75448a23f3b97c64b59ddd6d44ad8966279": {
 "fetched": "2026-12-12",
 "image": "",
@@ -9101,6 +9215,12 @@
 "name": "BreakoutVegaTest9",
 "x": ""
 },
+"0xeb28860fbb910aab44dd8c621a07512ba930770e": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "SuperRunYield69",
+"x": ""
+},
 "0xeb620622111d817ba4a2026e3606dfd0612bf349": {
 "fetched": "2026-12-12",
 "image": "",
@@ -9327,6 +9447,12 @@
 "fetched": "2026-12-12",
 "image": "",
 "name": "BearGapTransmit8",
+"x": ""
+},
+"0xf1e6a9192b73b6f23dfb282d2ce741c98131a13a": {
+"fetched": "2026-12-13",
+"image": "",
+"name": "BlackCapTighten6",
 "x": ""
 },
 "0xf2113926af8115f58a93408ee6cd4bafd1ccc133": {
