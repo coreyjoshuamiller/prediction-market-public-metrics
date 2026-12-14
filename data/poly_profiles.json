@@ -48,7 +48,7 @@
 "x": ""
 },
 "0x00a1c316824f4e374a477f33862743a490725beb": {
-"fetched": "2026-12-03",
+"fetched": "2026-12-14",
 "image": "",
 "name": "Dranolein",
 "pseudonym": "Rigid-Notoriety",
@@ -96,7 +96,7 @@
 "x": ""
 },
 "0x015b0bf9de815e8ed5d771ef68a92f5c362dbde6": {
-"fetched": "2026-12-05",
+"fetched": "2026-12-14",
 "image": "",
 "name": "shinyfinal",
 "pseudonym": "Complete-Tire-Centre",
@@ -256,7 +256,7 @@
 "x": ""
 },
 "0x037de52b65b14ba2b50c0776f6d0aa57ff871cb0": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "leafyiyi",
 "pseudonym": "Yummy-Spectrum-Impression",
@@ -688,7 +688,7 @@
 "x": ""
 },
 "0x088d0a471958173d067b0f5063f6f807d03a82f9": {
-"fetched": "2026-12-01",
+"fetched": "2026-12-14",
 "image": "",
 "name": "dddsssfff",
 "pseudonym": "Vain-Wink",
@@ -1104,7 +1104,7 @@
 "x": ""
 },
 "0x0e76a837066241124095fe1572eb4579b7e75d70": {
-"fetched": "2026-12-04",
+"fetched": "2026-12-14",
 "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-6146838-2d284aba-3b49-4d73-9b97-0d7d34678623.png",
 "name": "0x0e76a837066241124095fe1572eB4579B7E75D70-1771688164484",
 "pseudonym": "Enraged-Snap",
@@ -1150,6 +1150,14 @@
 "pseudonym": "Eminent-Industrialization",
 "verified": false,
 "x": "CUTNPASTE4"
+},
+"0x0fc23eee8e793b86ec7b56c0aa45f9e0a3a564e0": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "AKA911",
+"pseudonym": "Darling-Distinction-Sugar",
+"verified": false,
+"x": ""
 },
 "0x0fe40e887acbd0022f89d996acce26ab428501b7": {
 "fetched": "2026-12-10",
@@ -1616,7 +1624,7 @@
 "x": ""
 },
 "0x17d61717665618647b5051f0ca856e19c81ac531": {
-"fetched": "2026-12-01",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0x0b73BE946e04755a70Fa1e5283DB3BB31a0dDB5C-1769551974822",
 "pseudonym": "Black-And-White-Cash",
@@ -1716,6 +1724,14 @@
 "image": "",
 "name": "0x18C18e0c8c3154360B4F730eC8B9D8013Ceb2183-1766020654989",
 "pseudonym": "Humming-Mime",
+"verified": false,
+"x": ""
+},
+"0x18fa2aa8434629013e9ebd71df756c39941b8d99": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "",
+"pseudonym": "",
 "verified": false,
 "x": ""
 },
@@ -1848,7 +1864,7 @@
 "x": ""
 },
 "0x1bd38242b67f0605df6eb1305ecce9221f719309": {
-"fetched": "2026-12-01",
+"fetched": "2026-12-14",
 "image": "",
 "name": "smackdownhound",
 "pseudonym": "Worrisome-Plan",
@@ -1872,7 +1888,7 @@
 "x": ""
 },
 "0x1ca30ef5b47ccd2f033e77e015e9c1575a9e44c2": {
-"fetched": "2026-12-03",
+"fetched": "2026-12-14",
 "image": "",
 "name": "Jk777",
 "pseudonym": "Astonishing-Sidewalk",
@@ -2432,7 +2448,7 @@
 "x": ""
 },
 "0x25af4cda70c14c7e1a21992978ee7067b177e160": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "nosydeer6045",
 "pseudonym": "Livid-Card-Revelation",
@@ -2440,7 +2456,7 @@
 "x": ""
 },
 "0x26253209ba4936065ec88b3d8a9d23d1b77ad73e": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "f2pilot",
 "pseudonym": "Evil-Pounding-Octave",
@@ -2720,7 +2736,7 @@
 "x": ""
 },
 "0x2a0847e7e4e42f9a235f4f1a43236b44856859d9": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "ylw1111",
 "pseudonym": "Lovely-Double-Yellowjacket",
@@ -2908,6 +2924,22 @@
 "image": "",
 "name": "riskaversion",
 "pseudonym": "Simplistic-Dress",
+"verified": false,
+"x": ""
+},
+"0x2d5b01ce37cff1da5695dc8cf0446865d53b1aa7": {
+"fetched": "2026-12-14",
+"image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-10204353-98368f76-a3be-427c-9775-9a3b5e1bb215.png",
+"name": "FengXZ",
+"pseudonym": "Blind-Velodrome",
+"verified": false,
+"x": ""
+},
+"0x2d8617147c694bf6ab98f694f66fe60b84b3e7c6": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "Cyrilee",
+"pseudonym": "Sorrowful-Pimple-Almighty",
 "verified": false,
 "x": ""
 },
@@ -3152,7 +3184,7 @@
 "x": ""
 },
 "0x31429923cd75c0a1b5fb0e2b74af266b59a98cbc": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "demo008",
 "pseudonym": "Cruel-Lizard-Cenotaph",
@@ -3519,8 +3551,16 @@
 "verified": false,
 "x": ""
 },
+"0x358f73402389e6c7a5be3a2445c5fa3b1104378a": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "",
+"pseudonym": "",
+"verified": false,
+"x": ""
+},
 "0x35abfb82dfc4a821f714827297123fd6445ea400": {
-"fetched": "2026-12-01",
+"fetched": "2026-12-14",
 "image": "",
 "name": "Insidepolitics",
 "pseudonym": "Supportive-Pool",
@@ -3568,7 +3608,7 @@
 "x": ""
 },
 "0x36b8a2f9b9e85f623fccffedeb24ee551d554ee0": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "earlywise",
 "pseudonym": "Attentive-Voter",
@@ -3872,7 +3912,7 @@
 "x": ""
 },
 "0x3bd5357cd2085fad294df43735c5068a897432e7": {
-"fetched": "2026-11-30",
+"fetched": "2026-12-14",
 "image": "",
 "name": "crystalover",
 "pseudonym": "Rundown-Filth-Bump",
@@ -4016,7 +4056,7 @@
 "x": ""
 },
 "0x3f320a70d5cf016a2b701d3c22e27f045a4fb299": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "niming1",
 "pseudonym": "Thoughtful-Belt-Smog",
@@ -4028,6 +4068,14 @@
 "image": "",
 "name": "leo13456",
 "pseudonym": "Forsaken-Silkworm",
+"verified": false,
+"x": ""
+},
+"0x3f6431e2ab63449305ded62318ce41f24eb36bc6": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "sassynewt9227",
+"pseudonym": "Parched-Grouper-Fill",
 "verified": false,
 "x": ""
 },
@@ -5696,7 +5744,7 @@
 "x": ""
 },
 "0x58024b552753ef53e2b956214d736fe34b7fe7fb": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "Eurostep22",
 "pseudonym": "Reckless-Saxophone",
@@ -6767,6 +6815,14 @@
 "verified": false,
 "x": ""
 },
+"0x67301c4a6ad3e6437e19e901d93d0a7903109325": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "0x67301c4A6ad3E6437E19E901d93D0A7903109325-1780192171191",
+"pseudonym": "Alarming-Bath",
+"verified": false,
+"x": ""
+},
 "0x6736ff39c464cfdb9c92184d5c2791f090062829": {
 "fetched": "2026-10-13",
 "image": "",
@@ -6940,6 +6996,14 @@
 "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-9653879-3eaf6605-0862-40c7-98d7-1a9dc5e5a130.png",
 "name": "jennyisfallenangel",
 "pseudonym": "Weary-Noise-Bather",
+"verified": false,
+"x": ""
+},
+"0x69414f14710a8b4996a5a581d0c1b8481c97d920": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "ldjwl23",
+"pseudonym": "Primary-Pagan",
 "verified": false,
 "x": ""
 },
@@ -7172,6 +7236,14 @@
 "image": "",
 "name": "omnibus-6c8b15",
 "pseudonym": "Mean-Stucco-Achiever",
+"verified": false,
+"x": ""
+},
+"0x6c97518ecbe73ac90cf3cd072a416d9b98931cef": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "frothyquokka9578",
+"pseudonym": "Every-Vice",
 "verified": false,
 "x": ""
 },
@@ -7727,6 +7799,14 @@
 "verified": false,
 "x": ""
 },
+"0x741de56496a4d802a68d8d317a5fe1a5dfe8c7ad": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "",
+"pseudonym": "",
+"verified": false,
+"x": ""
+},
 "0x744c072005bde6ddab8764a7477f61d3d22ae37f": {
 "fetched": "2026-11-22",
 "image": "",
@@ -7744,7 +7824,7 @@
 "x": ""
 },
 "0x747c201bf69558c93b74da89ea7bb8bc34633f82": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "ply-shv",
 "pseudonym": "Luminous-Farmer-Offramp",
@@ -7788,6 +7868,14 @@
 "image": "",
 "name": "kii88",
 "pseudonym": "Wobbly-Uniformity-Oven",
+"verified": false,
+"x": ""
+},
+"0x74ce241f923ed45dcefefc5295dcd32d04a91be7": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "",
+"pseudonym": "",
 "verified": false,
 "x": ""
 },
@@ -7888,7 +7976,7 @@
 "x": ""
 },
 "0x76b3f585197a6ec9accc1d34e75f5ce1bad99775": {
-"fetched": "2026-12-04",
+"fetched": "2026-12-14",
 "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-10206883-b1084058-1064-442d-8f68-c7618ecb26a3.png",
 "name": "AIMSTUDIO1",
 "pseudonym": "Improbable-Haven-Provider",
@@ -8120,7 +8208,7 @@
 "x": ""
 },
 "0x79d670b196d9b1b03b12b9df7506c21817a78518": {
-"fetched": "2026-11-30",
+"fetched": "2026-12-14",
 "image": "",
 "name": "stewin123",
 "pseudonym": "Jovial-Impropriety-Pike",
@@ -8752,7 +8840,7 @@
 "x": ""
 },
 "0x82aad706e75a6cd9dac807109649a6ded01d2777": {
-"fetched": "2026-12-03",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0x82aad706e75a6cd9dac807109649a6ded01d2777-1794136139118",
 "pseudonym": "Necessary-Zither-Composer",
@@ -8912,7 +9000,7 @@
 "x": ""
 },
 "0x84cb7dc42464389ca494bf2ff3ada5900c95b5fd": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "rnzb",
 "pseudonym": "Frilly-Album",
@@ -8980,6 +9068,14 @@
 "image": "",
 "name": "Candela",
 "pseudonym": "Open-Medium",
+"verified": false,
+"x": ""
+},
+"0x861721eebed7bf9e4185da85ac49837396442ac3": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "Southin",
+"pseudonym": "Poor-Reindeer",
 "verified": false,
 "x": ""
 },
@@ -9216,7 +9312,7 @@
 "x": ""
 },
 "0x89a730b74c204625cf19d3d64ff8e8c412b89918": {
-"fetched": "2026-11-08",
+"fetched": "2026-12-14",
 "image": "",
 "name": "fhdsgds",
 "pseudonym": "Wobbly-Vise-Chandelier",
@@ -9408,7 +9504,7 @@
 "x": ""
 },
 "0x8d07892df67dc37c24145c01aee0613219ef6d3b": {
-"fetched": "2026-12-04",
+"fetched": "2026-12-14",
 "image": "",
 "name": "zzgPWE32nq",
 "pseudonym": "Concerned-Majorleague-Consignment",
@@ -9680,7 +9776,7 @@
 "x": ""
 },
 "0x9170d7326cb85d851607df36c3517f60a7cecbfe": {
-"fetched": "2026-12-04",
+"fetched": "2026-12-14",
 "image": "",
 "name": "traderwhoo",
 "pseudonym": "Brilliant-Fulfillment-Goose",
@@ -10064,7 +10160,7 @@
 "x": ""
 },
 "0x95899197c83f1f85acf491e317c8b8aec4525a3a": {
-"fetched": "2026-12-05",
+"fetched": "2026-12-14",
 "image": "",
 "name": "yoloswerve",
 "pseudonym": "Authorized-Concept",
@@ -10184,7 +10280,7 @@
 "x": ""
 },
 "0x976dcfd80d80e2e8359af7d01cc9250867af8b63": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0x8edb6bc0E3bD8455B952d59d367BD2D8Bc5499DF-1779888578794",
 "pseudonym": "Harmonious-Sorbet",
@@ -10448,7 +10544,7 @@
 "x": ""
 },
 "0x9b017265de2960c5bdce753315c0a19838a82e61": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "shiftyjay6460",
 "pseudonym": "Outlandish-Ashram-Thunder",
@@ -10696,7 +10792,7 @@
 "x": ""
 },
 "0x9f81dc423c9dd1db6c86424c79cca7fe2a42f873": {
-"fetched": "2026-12-02",
+"fetched": "2026-12-14",
 "image": "",
 "name": "qianqian2025",
 "pseudonym": "Composed-Run",
@@ -10792,7 +10888,7 @@
 "x": ""
 },
 "0xa1637e689a20a163ff07daab425c610c5ea44dd3": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "cornboy",
 "pseudonym": "Peaceful-Hypothesis",
@@ -11592,7 +11688,7 @@
 "x": ""
 },
 "0xac73d16c424724405f483f406d9075a4cbbc7f25": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "capitalalley569",
 "pseudonym": "Canine-Quicksand-Scimitar",
@@ -12048,7 +12144,7 @@
 "x": ""
 },
 "0xb3106e9275be2d73d36e00afa1d4389e5817c913": {
-"fetched": "2026-11-30",
+"fetched": "2026-12-14",
 "image": "",
 "name": "zohaibxhan",
 "pseudonym": "Wiry-Neurobiologist-Business",
@@ -12144,7 +12240,7 @@
 "x": ""
 },
 "0xb4c56fec06b1936fdc55bc982b03c19ff022d67e": {
-"fetched": "2026-12-05",
+"fetched": "2026-12-14",
 "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3417749-710c151b-7f06-4644-b882-599324ac85a2.png",
 "name": "Pythianity",
 "pseudonym": "Wordy-Penguin",
@@ -12312,7 +12408,7 @@
 "x": ""
 },
 "0xb69a95cb6668c77f9f2e878ac3f7295e200970e9": {
-"fetched": "2026-12-02",
+"fetched": "2026-12-14",
 "image": "",
 "name": "Boy-Serega",
 "pseudonym": "Silent-Floozie-Secret",
@@ -12320,7 +12416,7 @@
 "x": ""
 },
 "0xb6a245e41ed52cc616c9d2283c5424fc1a8710ce": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "squishyermine0104",
 "pseudonym": "Liquid-Page",
@@ -12552,7 +12648,7 @@
 "x": ""
 },
 "0xb9bd5d26ff23777c82a5555326d58d205db1210f": {
-"fetched": "2026-12-02",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0xb9bD5D26FF23777c82A5555326d58D205Db1210F-1771997720292",
 "pseudonym": "Monthly-Strawberry",
@@ -13544,7 +13640,7 @@
 "x": ""
 },
 "0xc9b8990a4c7118ecc5dd8c344484534b1213599b": {
-"fetched": "2026-12-03",
+"fetched": "2026-12-14",
 "image": "",
 "name": "madojin",
 "pseudonym": "Whole-Transcript",
@@ -13711,6 +13807,14 @@
 "verified": false,
 "x": ""
 },
+"0xcc65d662c2b616d2f8c9f2fbd945fcc1b49cc416": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "poutyalpaca3137",
+"pseudonym": "Carefree-Officer",
+"verified": false,
+"x": ""
+},
 "0xcc963761db92e38d28516f797b2a7bac4e330809": {
 "fetched": "2026-12-01",
 "image": "",
@@ -13804,6 +13908,14 @@
 "image": "",
 "name": "libutong",
 "pseudonym": "Focused-Warmth-Fatigue",
+"verified": false,
+"x": ""
+},
+"0xce44ff45b0a449d5c7c56e378b552a2c022d41fd": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "VoidStrider2",
+"pseudonym": "Disastrous-Resident",
 "verified": false,
 "x": ""
 },
@@ -14104,7 +14216,7 @@
 "x": ""
 },
 "0xd29f49c5496aa47ac2f121b9c0a1051015a94ac3": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "RootFoundation",
 "pseudonym": "Lustrous-Calico-Jalape\u00f1o",
@@ -14359,6 +14471,14 @@
 "verified": false,
 "x": ""
 },
+"0xd5c7478f625b26220cce128459e24ac45c7a8c72": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "0x297",
+"pseudonym": "Lasting-Pad-Glacier",
+"verified": false,
+"x": ""
+},
 "0xd5ce277b6e22cb22dfc790309408cd3f9745ab05": {
 "fetched": "2026-12-10",
 "image": "",
@@ -14504,7 +14624,7 @@
 "x": ""
 },
 "0xd802150c3d946d72b5364646386505e70919c076": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0xd802150C3D946D72b5364646386505e70919c076-1774491084547",
 "pseudonym": "Kind-Enrollment",
@@ -14600,7 +14720,7 @@
 "x": ""
 },
 "0xd993e6e77d41ef5a05d7946c3706e7d89fe8844a": {
-"fetched": "2026-11-25",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0xD993e6e77D41ef5A05d7946C3706E7D89FE8844A-1722640718874",
 "pseudonym": "Huge-Pudding",
@@ -14844,6 +14964,14 @@
 "image": "",
 "name": "0xdd99e89532a70914EA0500200ECcFE02d5FDee61-1778100501067",
 "pseudonym": "Able-Friend",
+"verified": false,
+"x": ""
+},
+"0xddb00e3677d4327ead51c47bedea15f68a56adfc": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "peskyfalcon5944",
+"pseudonym": "Stimulating-Tambour-Portion",
 "verified": false,
 "x": ""
 },
@@ -15183,6 +15311,14 @@
 "verified": false,
 "x": ""
 },
+"0xe2977f0b36eda9e0a57a1fc2d309c057313e6d60": {
+"fetched": "2026-12-14",
+"image": "",
+"name": "0xE2977F0b36EdA9E0a57a1fc2d309c057313e6D60-1780214119143",
+"pseudonym": "Unhealthy-Hearthside",
+"verified": false,
+"x": ""
+},
 "0xe309699fa8a59bc0c7c9080a55baa951cd271433": {
 "fetched": "2026-12-08",
 "image": "",
@@ -15400,7 +15536,7 @@
 "x": ""
 },
 "0xe6f7e1ab26e502bc52477d63521668e58d81adf9": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-9482722-0f63b33a-021b-4947-bd02-ab11ab60d39e.png",
 "name": "erluxbc",
 "pseudonym": "Trustworthy-Chainstay-Grandmom",
@@ -15464,7 +15600,7 @@
 "x": ""
 },
 "0xe7c65c210add40c321c0da2a1d9fed4587142b25": {
-"fetched": "2026-12-06",
+"fetched": "2026-12-14",
 "image": "",
 "name": "0xE7c65c210ADd40c321c0DA2A1D9FED4587142b25-1776344908724",
 "pseudonym": "Well-Lit-Puppet",
