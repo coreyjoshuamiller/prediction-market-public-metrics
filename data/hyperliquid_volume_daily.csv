@@ -854,16 +854,19 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-14,XYZ100,Equities,1d,Strike,10643.0,4591.13,4.15
 2026-12-15,Anthropic,Equities,15m,Strike,100.0,47.5,0.21
 2026-12-15,Anthropic,Equities,1d,Strike,3.0,1.83,0.0
-2026-12-15,BTC,Crypto,15m,Strike,13738.0,7857.42,17.32
-2026-12-15,BTC,Crypto,1d,Strike,26.0,0.62,0.02
-2026-12-15,BTC,Crypto,1h,Strike,102.0,64.21,0.03
-2026-12-15,BTC,Crypto,4h,Strike,155.0,63.01,0.0
-2026-12-15,ETH,Crypto,15m,Strike,562.0,288.63,0.48
-2026-12-15,Gold,Commodities,1d,Strike,893.0,493.13,0.32
-2026-12-15,HYPE,Crypto,15m,Strike,50.0,24.0,0.19
-2026-12-15,HYPE,Crypto,1d,Strike,45.0,14.83,0.03
-2026-12-15,S&P 500,Equities,1d,Strike,292.0,187.12,0.05
-2026-12-15,SKHY,Equities,1d,Strike,78.0,13.65,0.03
-2026-12-15,WTI Oil,Commodities,15m,Strike,257.0,207.8,0.46
-2026-12-15,WTI Oil,Commodities,1h,Strike,53.0,3.42,0.04
-2026-12-15,XYZ100,Equities,1d,Strike,13.0,7.92,0.01
+2026-12-15,Anthropic,Equities,1h,Strike,16.0,2.43,0.0
+2026-12-15,BTC,Crypto,15m,Strike,18290.0,9013.89,25.11
+2026-12-15,BTC,Crypto,1d,Strike,672.0,9.71,0.02
+2026-12-15,BTC,Crypto,1h,Strike,114.0,71.3,0.04
+2026-12-15,BTC,Crypto,4h,Strike,1803.0,701.37,0.0
+2026-12-15,ETH,Crypto,15m,Strike,1310.0,617.85,1.12
+2026-12-15,Gold,Commodities,1d,Strike,1296.0,726.45,0.41
+2026-12-15,HYPE,Crypto,15m,Strike,431.0,218.31,0.68
+2026-12-15,HYPE,Crypto,1d,Strike,64.0,21.06,0.04
+2026-12-15,S&P 500,Equities,1d,Strike,506.0,302.47,0.09
+2026-12-15,SKHY,Equities,1d,Strike,287.0,30.37,0.13
+2026-12-15,SPCX,Equities,1d,Strike,100.0,34.1,0.0
+2026-12-15,Silver,Commodities,1d,Strike,265.0,141.38,0.03
+2026-12-15,WTI Oil,Commodities,15m,Strike,801.0,503.07,1.04
+2026-12-15,WTI Oil,Commodities,1h,Strike,112.0,10.05,0.11
+2026-12-15,XYZ100,Equities,1d,Strike,428.0,229.33,0.17
