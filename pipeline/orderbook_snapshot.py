@@ -1,5 +1,5 @@
 """Sample top-of-book liquidity for the live 15-minute Up/Down markets on Polymarket, Kalshi
-and predict.fun, and Hyperliquid's 15-minute strike markets.
+and predict.fun, and Hyperliquid's 15-minute "above X" markets (X = the price at listing).
 
 Each sample records, for the "Up"/YES side of the currently-live 15m window:
 best bid/ask, $ resting at the best bid/ask, and $ resting on each side within 1c, 2c and 5c
@@ -147,8 +147,8 @@ _hl_cache = {}
 
 
 def _hl_markets(window_start):
-    """{asset: Yes coin} for Hyperliquid's busiest 15-minute strike market on each asset that settles
-    at the end of this window. Deployers list several at different strikes; Hyperliquid's books for
+    """{asset: Yes coin} for Hyperliquid's busiest 15-minute "above X" market on each asset that settles
+    at the end of this window. Several deployers can list one each; Hyperliquid's books for
     Yes and No are merged, so the Yes book is the whole book."""
     with _hl_lock:
         if _hl_cache.get("window") != window_start or time.time() - _hl_cache.get("at", 0) > 50:

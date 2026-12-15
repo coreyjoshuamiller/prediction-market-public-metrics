@@ -65,7 +65,14 @@ PERPS_FROM = "2026-11-10"  # the day before outcome volume collection starts
 # minutes before it settles), so each bin allows some slack.
 DUR_BINS = [(8 * 60, "5m"), (20 * 60, "15m"), (70 * 60, "1h"), (4 * 3600 + 20 * 60, "4h"), (24 * 3600 + 30 * 60, "1d")]
 PERIODS = {"5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d"}
-PRICE_TEMPLATES = {"template:binaryPrice": "Strike", "template:priceTouch": "Strike"}
+# "Above X at the end of the window" is an Up/Down market when X is the price when it listed, which is
+# how Hyperliquid's daily markets and nearly all deployers' markets are set (checked Dec 2026: ~90% of
+# targets were inside the price's range at listing, median distance zero; Kalshi's 15m Up/Down markets
+# work the same way). Deployers that list several targets for one window are running a strike ladder.
+PRICE_TEMPLATES = {"template:binaryPrice": "Up/Down", "template:binaryPriceExternal": "Up/Down", "template:priceTouch": "Strike"}
+# Volume from before December 2026 of the externally settled (Chainlink) markets, which weren't collected
+# until then, rebuilt from saved 24h figures. While this file exists, migrate() has yet to run.
+BACKFILL = os.path.join(DATA, "hyperliquid", "updown_backfill.csv")
 # perps that aren't in markets.ASSETS under their own ticker
 PERP_ASSETS = {
     "sp500": ASSETS["spx"], "xyz100": ("XYZ100", "Equities"), "skhx": ASSETS["skhy"], "sndk": ("SNDK", "Equities"),
@@ -95,19 +102,28 @@ def _bin(seconds):
     return next((label for limit, label in DUR_BINS if seconds <= limit), None)
 
 
-def classify(outcome, question, first_seen):
+def _window(outcome):
+    """What a ladder's markets share: everything but the target."""
+    f = _fields(outcome["description"])
+    return (outcome["name"], outcome.get("venue"), *(f.get(k) for k in ("perp", "instrument", "priceDescription", "time")))
+
+
+def classify(outcome, question, first_seen, ladders=()):
     """-> [asset, asset_class, dur, ctype] for a short-term price market, else None. first_seen is
-    None for markets already listed when collection began: their life can't be known."""
+    None for markets already listed when collection began: their life can't be known. `ladders` are
+    the _window()s listed with more than one target."""
     name, f = outcome["name"], _fields(outcome["description"])
     if name == "Recurring" and f.get("class") == "priceBinary":
-        dur, ctype, perp = PERIODS.get(f.get("period")), "Strike", f.get("underlying")
+        dur, ctype, perp = PERIODS.get(f.get("period")), "Up/Down", f.get("underlying")
     elif name.startswith("Recurring") and question:  # one bucket of a price-range question
         q = _fields(question["description"])
         if q.get("class") != "priceBucket":
             return None
         dur, ctype, perp = PERIODS.get(q.get("period")), "Range", q.get("underlying")
-    elif name in PRICE_TEMPLATES and f.get("time") and f.get("perp") and first_seen:
-        dur, ctype, perp = _bin(_ts(f["time"]) - first_seen), PRICE_TEMPLATES[name], f["perp"]
+    elif name in PRICE_TEMPLATES and f.get("time") and first_seen:
+        dur, ctype, perp = _bin(_ts(f["time"]) - first_seen), PRICE_TEMPLATES[name], f.get("perp") or f.get("shortName")
+        if _window(outcome) in ladders:
+            ctype = "Strike"
     else:
         return None
     if not dur or not perp:
@@ -123,6 +139,44 @@ def _load_state():
     st.setdefault("pos", {})  # outcome -> wallet -> [net Yes shares (negative = No), cash, est. fees]
     st.setdefault("fed", {})  # coin -> [time of the last trade taken from the feed, its trade ids]
     return st
+
+
+def migrate(state):
+    """Once: relabel "above X" history from Strike to Up/Down (see PRICE_TEMPLATES) in the state, the
+    volume CSV and the wallet files, and add BACKFILL's volume. True ladders were ~0.3% of that volume
+    and can't be told apart in the daily totals, so they're relabelled too."""
+    if not os.path.exists(BACKFILL):
+        return
+    for o in state["outcomes"].values():
+        if o.get("key") and o["key"][3] == "Strike":
+            o["key"][3] = "Up/Down"
+    rows = defaultdict(lambda: [0.0, 0.0, 0.0])
+    for path in (VOLUME, BACKFILL):
+        for r in csv.DictReader(open(path)):
+            k = tuple("Up/Down" if r[f] == "Strike" else r[f] for f in FIELDS[:5])
+            for i, f in enumerate(FIELDS[5:]):
+                rows[k][i] += float(r.get(f) or 0)
+    for name in os.listdir(WALLETS):
+        path = os.path.join(WALLETS, name)
+        data = json.load(gzip.open(path, "rt"))
+        for wallet, w in data.items():
+            out = {}
+            for k, v in w.items():
+                if k.endswith("|Strike"):
+                    k = k[:-len("Strike")] + "Up/Down"
+                out[k] = [round(a + b, 4) for a, b in zip(out[k], v)] if k in out else v
+            data[wallet] = out
+        with gzip.open(path, "wt") as fh:
+            json.dump(data, fh, separators=(",", ":"))
+    with open(VOLUME, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(FIELDS)
+        for k in sorted(rows):
+            w.writerow([*k, *(round(x, 2) for x in rows[k])])
+    with open(STATE, "w") as fh:
+        json.dump(state, fh, separators=(",", ":"))
+    os.remove(BACKFILL)
+    print("hyperliquid: relabelled above-X history as Up/Down")
 
 
 def _day(ts):
@@ -345,13 +399,14 @@ def _save(state, added, fees=None):
 
 def collect(duration, interval, meta_every=60, save_every=300):
     state = _load_state()
+    migrate(state)
     coins, outcomes = state["coins"], state["outcomes"]
     # with no saved state, the first poll only records where each market's volume stands
     bootstrap = not coins
     added = defaultdict(lambda: [0.0, 0.0])  # (d, asset, class, dur, ctype) -> [contracts, dollars]
     end = time.time() + duration
     meta_at = saved_at = 0
-    by_id, question_of = {}, {}
+    by_id, question_of, ladders = {}, {}, set()
     polls = errors = fills = settled = 0
     feed, wallets = TradeFeed(), Wallets()
     orders = Orders(time.strftime("%H%M%S", time.gmtime()))
@@ -366,6 +421,11 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 m = info({"type": "outcomeMeta"})
                 by_id = {o["outcome"]: o for o in m["outcomes"]}
                 question_of = {o: q for q in m["questions"] for o in q["namedOutcomes"] + [q["fallbackOutcome"]]}
+                targets = defaultdict(set)
+                for o in m["outcomes"]:
+                    if o["name"] in PRICE_TEMPLATES:
+                        targets[_window(o)].add(_fields(o["description"]).get("threshold"))
+                ladders = {k for k, v in targets.items() if len(v) > 1}
                 meta_at = started
             ctxs = [c for c in info({"type": "spotMetaAndAssetCtxs"})[1] if c["coin"].startswith("#") and c["coin"].endswith("0")]
             now = time.time()
@@ -378,7 +438,7 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 if o is None or (o["key"] is None and int(oid) in by_id and not o.get("classified")):
                     first_seen = o["first_seen"] if o else (None if bootstrap else now)
                     spec = by_id.get(int(oid))
-                    key = classify(spec, question_of.get(int(oid)), first_seen) if spec else None
+                    key = classify(spec, question_of.get(int(oid)), first_seen, ladders) if spec else None
                     o = outcomes[oid] = {"first_seen": first_seen, "key": key, "classified": bool(spec),
                                          "tracked": bool(first_seen and first_seen >= state["feed_started"]),
                                          "fs": float((spec or {}).get("deployerFeeScale") or 1.0)}
