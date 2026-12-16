@@ -65,6 +65,23 @@
     <figure class="card" data-chart="updown-venues"></figure>
   </section>
 
+  <section id="longer">
+    <h2>Longer-dated price markets</h2>
+    <p class="lede">Weekly, monthly and longer markets on the same prices (“What price will Bitcoin hit in December?”, “S&amp;P 500 at year end”), and how they compare with the markets of a day or less that the rest of this page covers. They aren't counted in any other section. The first chart puts every price market together; each segment is labeled with its share where it fits, very small ones are drawn at a minimum height so they can be seen, and the table at the end gives every total and percentage for the range.</p>
+    <div class="section-controls">
+      <div><label>Venue</label> <span class="seg" id="f-long-venue"><button data-v="all">All</button><button data-v="polymarket">Polymarket Intl</button><button data-v="polymarket_us">Polymarket US</button><button data-v="kalshi">Kalshi</button><button data-v="predict">Predict.fun</button><button data-v="hyperliquid">Hyperliquid</button></span></div>
+    </div>
+    <div class="tiles" id="long-tiles"></div>
+    <figure class="card" data-chart="long-all" style="margin-top:12px"></figure>
+    <div class="pair" style="margin-top:12px">
+      <figure class="card" data-chart="long-horizon"></figure>
+      <figure class="card" data-chart="long-venue"></figure>
+      <figure class="card" data-chart="long-asset"></figure>
+      <figure class="card" data-chart="long-share"></figure>
+    </div>
+    <div class="table-card" id="long-table" style="margin-top:12px"></div>
+  </section>
+
   <section id="traders">
     <h2>Traders per market</h2>
     <p class="lede">Unique wallets that traded in the period, as makers or takers. A wallet active in two markets counts once in each, so the stack can exceed the overall unique count, shown as the line. Kalshi and Polymarket US don't publish account IDs on trades, so they have no trader counts; see the Kalshi leaderboard under Top traders.</p>

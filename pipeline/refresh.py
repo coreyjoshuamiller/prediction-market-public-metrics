@@ -95,7 +95,7 @@ def decide(today, state=None):
 
 
 def run(mode, today, backfill=()):
-    from . import pmus
+    from . import longdated, pmus
     from .build_site import build
     from .update import daily, kalshi_window, poly_fees_window, poly_totals_window, predict_daily
 
@@ -110,6 +110,7 @@ def run(mode, today, backfill=()):
         kalshi_window(end - timedelta(days=10), end)
         pmus.update(last_n=3)
         missing = missing_sources(today)
+        longdated.window(end - timedelta(days=10), end, ("kalshi",))
         if "polymarket" in missing:
             poly_totals_window(end - timedelta(days=3), end)
             poly_fees_window(end - timedelta(days=3), end)

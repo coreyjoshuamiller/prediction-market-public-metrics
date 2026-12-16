@@ -18,9 +18,10 @@ import re
 import sys
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 
+from . import longdated
 from .markets import ASSETS
 
 BASE = "https://www.polymarketexchange.com/files/time-and-sales"
@@ -29,9 +30,13 @@ OUT = os.path.join(ROOT, "data", "pmus_daily.csv")
 FIELDS = ["file", "d", "key", "notional", "cash", "fees", "trades"]
 UA = {"User-Agent": "Mozilla/5.0 (pm-metrics dashboard)"}
 
-# Short-term price instruments. Only BTC Up/Down (15m, 1h) trade today; the patterns cover
-# other assets/durations so new listings are picked up automatically.
-UPDOWN = re.compile(r"^cpc-([a-z]+)-updown-(\d+[mh])-\d{4}-\d{2}-\d{2}")
+# Price instruments: "<product>-<asset>-<kind>-<date...>", e.g. cpc-btc-updown-15m-..., cpceth-eth-above-hr-...,
+# cpausp-gold-updown-5m-..., cpc-btc-hit-h-w-... (high, weekly), cpc-btc-pricerange-yr-... Each asset has its
+# own product code (cpc, cpceth, cpagsp...), so the asset is read from the second part.
+PRICE = re.compile(r"^cp[a-z]*-([a-z0-9]+)-(.+)$")
+UPDOWN = re.compile(r"^updown-(\d+[mhd])-")
+LADDER = re.compile(r"^(above|range|pricerange|hitprice|hit)-(?:(?:high|low|h|l)-)?(hr|day|d|wk|w|mo|m|yr|y)-")
+PERIOD = {"hr": "1h", "day": "1d", "d": "1d", "wk": "1w", "w": "1w", "mo": "1m", "m": "1m", "yr": "1y", "y": "1y"}
 COMBO_PREFIX = "caoc-"
 DUR_NORM = {"60m": "1h", "240m": "4h"}
 
@@ -51,12 +56,20 @@ def fee_rate(d):
 
 
 def classify(symbol):
-    """-> 'asset|dur|ctype|class' for in-scope symbols, else None."""
-    m = UPDOWN.match(symbol)
+    """-> 'asset|dur|ctype|class' for a price market of a day or less, '__LONG__|asset|horizon|class'
+    for a longer one, None for anything else."""
+    m = PRICE.match(symbol)
     if not m or m.group(1) not in ASSETS:
         return None
     label, cls = ASSETS[m.group(1)]
-    return f"{label}|{DUR_NORM.get(m.group(2), m.group(2))}|Up/Down|{cls}"
+    u = UPDOWN.match(m.group(2))
+    if u:
+        return f"{label}|{DUR_NORM.get(u.group(1), u.group(1))}|Up/Down|{cls}"
+    k = LADDER.match(m.group(2))
+    if k and PERIOD[k.group(2)] in ("1h", "1d"):
+        return f"{label}|{PERIOD[k.group(2)]}|{'Range' if 'range' in k.group(1) else 'Strike'}|{cls}"
+    # the rest are longer: week, month or year ladders, and one-offs with a date in place of a period
+    return f"{longdated.LONG_KEY}|{longdated.label(m.group(1))[0]}|{PERIOD[k.group(2)] if k else '1y'}|{cls}"
 
 
 def manifest():
@@ -74,7 +87,7 @@ def process_file(fname):
     """Stream one session file -> list of aggregate rows."""
     agg = defaultdict(lambda: [0.0, 0.0, 0.0, 0])
     rates = {}
-    date_cache = {}
+    date_cache, kinds = {}, {}
     req = urllib.request.Request(f"{BASE}/{fname}", headers=UA)
     with urllib.request.urlopen(req, timeout=600) as r:
         reader = csv.reader(io.TextIOWrapper(r, encoding="utf-8", newline=""))
@@ -91,7 +104,7 @@ def process_file(fname):
             if sym.startswith(COMBO_PREFIX):
                 keys.append("__COMBO__")
             else:
-                k = classify(sym)
+                k = kinds[sym] if sym in kinds else kinds.setdefault(sym, classify(sym))
                 if k:
                     keys.append(k)
             theta, kind = rates.get(d) or rates.setdefault(d, fee_rate(d))
@@ -127,7 +140,8 @@ def update(last_n=None, workers=4):
     todo = files if last_n is None else files[-last_n:]
     print(f"polymarket US: processing {len(todo)} session file(s)")
     new = []
-    with ThreadPoolExecutor(workers) as ex:
+    # a full re-read is hundreds of files and mostly parsing, so it uses processes
+    with (ProcessPoolExecutor(8) if last_n is None else ThreadPoolExecutor(workers)) as ex:
         for fname, rows in zip(todo, ex.map(process_file, todo)):
             print(f"  {fname}: {len(rows)} rows")
             new += rows

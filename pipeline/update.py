@@ -9,7 +9,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
-from . import concentration, hyperliquid, leaders, pmus, rewards
+from . import concentration, hyperliquid, leaders, longdated, pmus, rewards
 from .dune import run_sql
 from .kalshi_series import build as build_kalshi_series, build_fees as build_kalshi_fees
 from .queries import (kalshi_series_daily, poly_activity, poly_fees, poly_rebates_paid, poly_rewards_paid, poly_totals, predict_activity,
@@ -348,6 +348,7 @@ def daily(run_leaders=True, today=None):
     kalshi_window(end - timedelta(days=10), end)
     pmus.update(last_n=3)
     predict_daily(today)
+    longdated.daily(today)  # reports its own failures
     try:  # not needed by anything else on the page: don't let it fail the refresh
         update_rewards(today, end - timedelta(days=10))
     except Exception as e:
