@@ -73,7 +73,7 @@ python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
 | Polymarket US (CFTC-regulated, off-chain) trades | Public daily time-and-sales files: `polymarketexchange.com/files/time-and-sales/manifest.json` |
 | Kalshi per-series daily contracts and cash volume, platform totals | Dune `kalshi.market_report` / `kalshi.trade_report` |
 | Predict.fun (BNB Chain) fills, Up/Down markets, platform totals | Dune `predict_bnb.*` (decoded contracts): `ctfexchange_evt_orderfilled`, the Chainlink Up/Down adapter's `roundcreated`, UMA `questioninitialized` titles, `conditionpreparation`, `tokenregistered` |
-| Kalshi series metadata | `api.elections.kalshi.com/trade-api/v2/series` |
+| Kalshi series metadata and event lengths | `api.elections.kalshi.com/trade-api/v2/series` and `/events` |
 | Hyperliquid outcome-market volume (HIP-4) | Collected live from `api.hyperliquid.xyz/info` `spotMetaAndAssetCtxs` (24h volume per market) and `outcomeMeta`; state in `data/hyperliquid/state.json` |
 | Hyperliquid wallets, trader counts, top traders, concentration, estimated fees | Public trades websocket (`wss://api.hyperliquid.xyz/ws`, both wallets on every fill) followed by the same job; per-wallet daily totals in `data/hyperliquid/wallets/`, positions in `state.json`; `pipeline/hyperliquid_stats.py` |
 | Hyperliquid platform totals (whole exchange) and fees | DefiLlama `api.llama.fi/summary/dexs/hyperliquid-outcomes` and `dexs/hyperliquid-spot-orderbook` (volume), `summary/fees/hyperliquid-perps`, `-spot-orderbook` and `-outcomes` (fees); perps volume from `api.hyperliquid.xyz/info` `candleSnapshot` (hourly, every perp on every dex), kept in `data/hyperliquid_perps_daily.csv` |
@@ -102,7 +102,10 @@ python3 -m pipeline.overlap_build            # -> site/overlap/data/overlap.json
 Everything is in `pipeline/markets.py`:
 - `ASSETS` maps slug and ticker tokens to an asset label and asset class.
 - `POLY_PATTERNS` holds the Polymarket slug regexes.
-- `kalshi_classify()` and `KALSHI_SERIES_EXCLUDE` control which Kalshi series count.
+- `kalshi_classify()` and `KALSHI_SERIES_EXCLUDE` control which Kalshi series count. A series can mix event
+  lengths, so `kalshi_series.event_durations()` finds the events that differ from their series (Kalshi's
+  `product_metadata.cadence`, else open-to-close time). They get their own rows in `kalshi_series_daily.csv`,
+  keyed `KXBTCD|1d` or `KXBTCD|1w`; `|1w` rows go to the longer-dated section only.
 
 After changing scope, re-run the backfill so history is consistent.
 

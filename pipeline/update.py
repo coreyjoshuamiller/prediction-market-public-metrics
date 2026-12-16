@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import concentration, hyperliquid, leaders, longdated, pmus, rewards
 from .dune import run_sql
-from .kalshi_series import build as build_kalshi_series, build_fees as build_kalshi_fees
+from .kalshi_series import build as build_kalshi_series, build_fees as build_kalshi_fees, event_durations
 from .queries import (kalshi_series_daily, poly_activity, poly_fees, poly_rebates_paid, poly_rewards_paid, poly_totals, predict_activity,
                       predict_fee_flows, predict_totals)
 
@@ -212,7 +212,8 @@ def kalshi_window(start, end):
     print(f"kalshi {start} -> {end}")
     series = build_kalshi_series()
     # in-scope series plus a per-day '__TOTAL__' row over all series, both computed in SQL
-    rows = run_sql(kalshi_series_daily(start, end, build_kalshi_fees(), series=list(series)), label=f"kalshi {start}")
+    rows = run_sql(kalshi_series_daily(start, end, build_kalshi_fees(), series=list(series), events=event_durations(series, start)),
+                   label=f"kalshi {start}")
     keep = [{"d": r["d"], "series": r["series"], "contracts": _r(r["contracts"]), "cash": _r(r["cash"]),
              "fees": _r(r["fees"]), "trades": r["trades"]} for r in rows]
     upsert("kalshi", keep, lambda x: str(start) <= x["d"] < str(end))

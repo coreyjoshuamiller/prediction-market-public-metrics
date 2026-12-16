@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from . import hyperliquid, hyperliquid_stats, longdated
-from .kalshi_series import load as load_kalshi_series
+from .kalshi_series import load as load_kalshi_series, split_key as split_kalshi_key
 from .rebates import pmus_coef, poly_rate
 from .rewards import CATEGORIES as REWARD_CATEGORIES
 
@@ -62,7 +62,7 @@ def rewards_block():
 LONG_ASSETS = 14  # assets kept apart in the longer-dated block; the rest are "Other" within their class
 
 
-def long_block(days, us_rows, us_complete):
+def long_block(days, us_rows, us_complete, kalshi_rows, kalshi_map):
     """Longer-dated price markets (longdated.py): {venue: [{asset, cls, hz, notional, cash}]} on `days`."""
     idx = {d: i for i, d in enumerate(days)}
     src = rows("long_daily.csv")
@@ -71,6 +71,12 @@ def long_block(days, us_rows, us_complete):
             _, asset, hz, cls = r["key"].split("|")
             if not us_complete or r["d"] <= us_complete:
                 src.append({**r, "venue": "polymarket_us", "asset": asset, "asset_class": cls, "horizon": hz})
+    for r in kalshi_rows:  # weeklong events listed inside an hourly or daily series
+        s, dur = split_kalshi_key(r["series"])
+        if dur == "1w" and s in kalshi_map:
+            a, c = kalshi_map[s]["asset"], kalshi_map[s]["asset_class"]
+            src.append({**r, "venue": "kalshi", "asset": "Single stocks" if c == "Equities" and a not in longdated.INDICES else a,
+                        "asset_class": c, "horizon": "1w", "notional": r["contracts"]})
     if os.path.exists(hyperliquid.LONG):
         src += [{**r, "venue": "hyperliquid"} for r in csv.DictReader(open(hyperliquid.LONG))]
     size = defaultdict(float)
@@ -140,8 +146,9 @@ def build():
     hl_fees_from = (hl_feed + timedelta(days=1)).isoformat() if hl_feed else None
 
     def kkey(r):
-        m = ks.get(r["series"])
-        return m and (m["asset"], m["duration"], m["ctype"], m["asset_class"])
+        s, dur = split_kalshi_key(r["series"])
+        m = ks.get(s)
+        return m and dur != "1w" and (m["asset"], dur or m["duration"], m["ctype"], m["asset_class"]) or None
 
     kalshi_series = series_block(kv, kkey, {"notional": "contracts", "cash": "cash", "trades": "trades", "fees": "fees"})
     us_series = series_block([r for r in us if not r["key"].startswith("__")], lambda r: tuple(r["key"].split("|")),
@@ -281,7 +288,7 @@ def build():
                             "traders_from": str(hl_feed) if hl_feed else None, "fees_from": hl_fees_from}}
            if hl_from and hl_from <= days[-1] else {}),
         "rewards": rewards_block(),
-        "long": long_block(days, us, us_totals.get("complete_through")),
+        "long": long_block(days, us, us_totals.get("complete_through"), kv, ks),
     }
     os.makedirs(SITE, exist_ok=True)
     path = os.path.join(SITE, "metrics.json")

@@ -38,7 +38,7 @@ EXTRA = {
     **{t: (l, "Crypto") for t, l in {
         "monero": "XMR", "xmr": "XMR", "avalanche": "AVAX", "uniswap": "UNI", "uni": "UNI", "pumpfun": "PUMP", "pump": "PUMP",
         "lighter": "LIT", "ansem": "ANSEM", "ethena": "ENA", "aave": "AAVE", "world-liberty-financial": "WLFI", "pepe": "PEPE",
-        "trump-coin": "TRUMP", "fartcoin": "FARTCOIN", "bittensor": "TAO", "tao": "TAO", "aster": "ASTER", "trx": "TRX",
+        "trump-coin": "TRUMP", "fartcoin": "FARTCOIN", "bittensor": "TAO", "tao": "TAO", "aster": "ASTER", "trx": "TRX", "strk": "STRK",
         "polkadot": "DOT", "hype": "HYPE", "stellar": "XLM"}.items()},
     "crude-oil": ("WTI Oil", "Commodities"), "crude-oil-cl": ("WTI Oil", "Commodities"), "wti-crude-oil-wti": ("WTI Oil", "Commodities"),
     "gold-gc": ("Gold", "Commodities"), "silver-si": ("Silver", "Commodities"), "natural-gas-ng": ("Nat Gas", "Commodities"),
@@ -157,13 +157,13 @@ HAVING sum(tr.shares) >= 1
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 # after the asset, what a price series' ticker can end in; anything else (KPIs, CEO changes,
 # holdings, reserves...) isn't a price market
-K_WEEK = r"A?W"
-K_MONTH = r"MON|MAXMON|MINMON|MAXMM?|MINMM?|HIGHM|LOWM|(?:10|2|5|7|30)AM"
+K_WEEK = r"A?W|HW|MAXW|MINW"
+K_MONTH = r"MON|MAXMON|MINMON|MAXMM?|MINMM?|HIGHM|LOWM|(?:10|2|5|7|30)AM|EVENT"  # EVENT: the price after a Fed decision, CPI..., listed weeks ahead
 K_LONG = (r"Y|MAXY?|MINY?|MAX[0-9]+|MIN[0-9]+|20[0-9]{5}|[0-9]+VS[0-9]+|VS[A-Z]+|POS|DIRY|(?:MAX)?ATH|PRICE|WHEN|D[0-9]{2}|"
-          r"HIT[0-9]+K?|[0-9]{3,5}|[0-9]+YRRATE[0-9]{2}|YLD|Q")
+          r"HIT[0-9]+K?|(?:HIT|ABOVE[0-9]*)BY|MAXQ|MINQ|MAX100INAUG|[0-9]{3,5}|[0-9]+YRRATE[0-9]{2}|YLD|Q")
 K_EXTRA = {"KXTNOTEW": ("UST Yields", "FX & Rates", "1w"), "KXNGASMAX": ("Nat Gas", "Commodities", "1y"),
-           "KXNGASMIN": ("Nat Gas", "Commodities", "1y")}
-K_EXCLUDE = re.compile(r"^KX(MU|META|COIN|HOOD|NVDA|TSLA|AMZN|GOOG|OPEN|LINK|RATE|OIL|SI(?!LVER))")  # stock names here are KPIs, not prices
+           "KXNGASMIN": ("Nat Gas", "Commodities", "1y"), "KXCRYPTORETURNY": ("Multiple coins", "Crypto", "1y")}
+K_EXCLUDE = re.compile(r"^KX(MU|META|COIN|HOOD|NVDA|TSLA|AMZN|GOOG|OPEN|LINK(?!M(?:AX|IN)Y)|RATE|OIL|SI(?!LVER))")  # stock names here are KPIs, not prices
 
 
 def kalshi_classify(series):
@@ -181,7 +181,7 @@ def kalshi_classify(series):
         rest = full[len(k):]
         for rx, hz in ((K_WEEK, "1w"), (K_MONTH, "1m"), (K_LONG, "1y")):
             if re.fullmatch(rx, rest):
-                return (*label(key), hz)
+                return (*label(key), "1w" if freq == "weekly" else hz)
         if not rest and freq in ("weekly", "monthly"):
             return (*label(key), {"weekly": "1w", "monthly": "1m"}[freq])
     return None
