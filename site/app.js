@@ -231,7 +231,7 @@
       },
       xAxis: {
         type: "category", axisLine: { lineStyle: { color: axis } }, axisTick: { show: false },
-        axisLabel: { color: muted, fontSize: 11, hideOverlap: true },
+        axisLabel: { color: muted, fontSize: 11, hideOverlap: true, formatter: (v) => String(v).replace(" (partial)", "\n(partial)") },
       },
       yAxis: {
         type: "value", splitLine: { lineStyle: { color: grid, width: 1 } },
@@ -295,6 +295,42 @@
     return { fig, el };
   }
 
+  // series switched off in a chart's legend, kept when the page filters redraw it
+  const off = {};
+  // the given series names still on; if none would be left, all come back on
+  function visibleOf(name, names) {
+    const hidden = off[name];
+    if (!hidden) return names;
+    const on = names.filter((n) => !hidden.has(n));
+    if (on.length) return on;
+    names.forEach((n) => hidden.delete(n));
+    return names;
+  }
+
+  // Apply the legend's choices to the option. ECharts ignores them unless a legend component exists, so there is a hidden one.
+  function applyVisible(name, cfg, option) {
+    const names = option.series.filter((s) => !s.noLegend).map((s) => s.name);
+    const on = new Set(visibleOf(name, names));
+    option.legend = { show: false, selected: Object.fromEntries(names.map((n) => [n, on.has(n)])) };
+    const shown = option.series.filter((s) => s.noLegend || on.has(s.name));
+    if (option.series.some((s) => s.roundTop)) roundTops(option.series, shown);
+    if (cfg.fitAxis) option.yAxis.max = cfg.fitAxis(shown.map((s) => s.data.map(rawVal)));
+    return shown;
+  }
+
+  // labels at the ends of lines: stack any that would collide upwards, so none lands on the x-axis
+  function spreadEndLabels(ch, series) {
+    const labels = series.filter((s) => s.endLabel?.show).map((s) => {
+      const last = s.data.filter((v) => v != null).pop();
+      return last == null ? null : { name: s.name, y: ch.convertToPixel({ yAxisIndex: 0 }, last) };
+    }).filter(Boolean).sort((a, b) => b.y - a.y);
+    if (!labels.length) return;
+    let limit = ch.convertToPixel({ yAxisIndex: 0 }, 0) - 4;
+    const offset = {};
+    for (const l of labels) { const y = Math.min(l.y, limit); offset[l.name] = [0, y - l.y]; limit = y - 13; }
+    ch.setOption({ series: labels.map((l) => ({ name: l.name, endLabel: { offset: offset[l.name] } })) });
+  }
+
   function renderChart(name, cfg, option, table) {
     const { fig, el } = card(name, cfg);
     const empty = $(".empty", el);
@@ -310,31 +346,41 @@
     if (empty) el.innerHTML = "";
     let ch = charts[name];
     if (!ch || ch.getDom() !== el) { ch = charts[name] = echarts.init(el, null, { renderer: "canvas" }); }
+    const shown = applyVisible(name, cfg, option);
     ch.setOption(option, { notMerge: true });
-    renderLegend(fig, ch, option);
+    spreadEndLabels(ch, shown);
+    renderLegend(fig, option, (series) => {
+      const hidden = (off[name] ||= new Set());
+      if (!hidden.delete(series)) hidden.add(series);
+      if (cfg.redraw) return cfg.redraw();
+      const now = applyVisible(name, cfg, option);
+      ch.setOption({ legend: option.legend, yAxis: { max: option.yAxis.max ?? null }, series: option.series });
+      spreadEndLabels(ch, now);
+      $$(".legend button", fig).forEach((b) => b.setAttribute("aria-pressed", String(option.legend.selected[b.dataset.series])));
+    });
     renderTable(fig, table);
   }
 
-  function renderLegend(fig, ch, option) {
+  function renderLegend(fig, option, toggle) {
     const box = $(".legend", fig);
+    const focused = box.contains(document.activeElement) ? document.activeElement.dataset.series : null;
     box.innerHTML = "";
     const series = option.series.filter((s) => !s.noLegend);
     if (series.length < 2) return;
     for (const s of series) {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-pressed", "true");
+      b.dataset.series = s.name;
+      b.title = "Show or hide in this chart";
+      b.setAttribute("aria-pressed", String(option.legend.selected[s.name]));
       const sw = document.createElement("span");
       sw.className = "key";
       sw.style.background = s.itemStyle?.color || s.lineStyle?.color;
       if (s.type === "line") { sw.style.height = "2px"; sw.style.width = "12px"; sw.style.borderRadius = "1px"; }
       b.append(sw, document.createTextNode(s.name));
-      b.addEventListener("click", () => {
-        const on = b.getAttribute("aria-pressed") !== "true";
-        b.setAttribute("aria-pressed", String(on));
-        ch.dispatchAction({ type: on ? "legendSelect" : "legendUnSelect", name: s.name });
-      });
+      b.addEventListener("click", () => toggle(s.name));
       box.appendChild(b);
+      if (s.name === focused) b.focus({ preventScroll: true }); // a redraw rebuilds the buttons
     }
   }
 
@@ -364,15 +410,23 @@
     lineStyle: { width: 2, color, cap: "round", join: "round" }, itemStyle: { color, borderColor: css("--surface-1"), borderWidth: 2 },
     ...extra,
   });
-  // round the data-end of the top segment of each stacked column
-  function roundTops(series) {
-    const n = series[0]?.data.length || 0;
+  // round the data-end of the top visible segment of each stacked column
+  function roundTops(series, shown = series) {
+    const bars = series.filter((s) => s.type === "bar"), on = new Set(shown);
+    const n = bars[0]?.data.length || 0;
     for (let i = 0; i < n; i++) {
-      for (let j = series.length - 1; j >= 0; j--) {
-        const v = series[j].data[i];
-        if (v) { series[j].data[i] = { value: v, itemStyle: { borderRadius: [4, 4, 0, 0] } }; break; }
+      let top = true;
+      for (let j = bars.length - 1; j >= 0; j--) {
+        const v = bars[j].data[i];
+        if (!rawVal(v)) continue;
+        const isTop = top && on.has(bars[j]);
+        if (isTop) top = false;
+        if (isTop || typeof v === "object") {
+          bars[j].data[i] = { value: rawVal(v), itemStyle: { ...v.itemStyle, borderRadius: isTop ? [4, 4, 0, 0] : 0 } };
+        }
       }
     }
+    bars.forEach((s) => { s.roundTop = true; });
     return series;
   }
   const rawVal = (v) => (v && typeof v === "object" ? v.value : v);
@@ -538,9 +592,13 @@
 
   // Stacked bars where every part is labelled with its share of the bar, plus a table of amounts and shares.
   // parts: [{name, color, vals: [per bucket], label?: text color}]; lead: the part the note names (default the largest)
-  function renderShareStack(tf, { id, title, note, parts, empty, lead }) {
+  // Parts switched off in the legend leave the totals, shares and table too.
+  function renderShareStack(tf, args) {
+    const { id, title, note, parts, empty, lead } = args;
     const nb = tf.buckets.length;
-    const shown = parts.filter((p) => p.vals.some((v) => v > 0));
+    const every = parts.filter((p) => p.vals.some((v) => v > 0));
+    const on = new Set(visibleOf(id, every.map((p) => p.name)));
+    const shown = every.filter((p) => on.has(p.name));
     const tot = tf.buckets.map((_, i) => shown.reduce((a, p) => a + p.vals[i], 0));
     const share = (p, i) => (tot[i] ? (p.vals[i] / tot[i]) * 100 : null);
     // labels only where each bar has room for one (tooltip and table always give every share)
@@ -550,7 +608,7 @@
     opt.xAxis.data = bucketLabels(tf);
     opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
     opt.tooltip.formatter = tooltipFormatter(fmtUsd, { pct: true });
-    opt.series = markPartial(roundTops(shown.map((p) => ({
+    opt.series = markPartial(roundTops(every.map((p) => ({
       ...barSeries(p.name, p.vals.map((v) => v || null), p.color),
       barMaxWidth: 40, barMinHeight: 5, // a part at 0.1% of the bar would otherwise be invisible
       label: {
@@ -562,8 +620,8 @@
     const all = sumRange(tot, 0, nb - 1);
     const top = shown.find((p) => p.name === lead) || (shown.length ? shown.reduce((a, p) => (sum(p) > sum(a) ? p : a)) : null);
     renderChart(id, {
-      title, empty: shown.length ? null : empty,
-      note: `${note}${top ? ` · ${fmtUsd(all)} in range, ${top.name} ${fmtShare((sum(top) / all) * 100)}` : ""}`,
+      title, empty: shown.length ? null : empty, redraw: () => renderShareStack(tf, args),
+      note: `${note}${top ? ` · ${fmtUsd(all)} ${shown.length < every.length ? "selected" : "in range"}, ${top.name} ${fmtShare((sum(top) / all) * 100)}` : ""}`,
     }, opt, {
       cols: ["Period", ...shown.flatMap((p) => [p.name, "%"]), "Total"],
       rows: tf.buckets.map((b, i) => [b, ...shown.flatMap((p) => [fmtUsd(p.vals[i]), fmtShare(share(p, i))]), fmtUsd(tot[i])]),
@@ -648,8 +706,8 @@
       return [p, l.map((v, i) => (i >= first && v + vol[p]["1d"][i] ? +((v / (v + vol[p]["1d"][i])) * 100).toFixed(4) : null))];
     }));
     opt.series = venues.map((p) => lineSeries(PLATFORMS[p], shares[p], venueColor(p),
-      { labelLayout: { moveOverlap: "shiftY" }, endLabel: { show: true, formatter: (x) => fmtShare(x.value), color: css("--text-secondary"), fontSize: 11 } }));
-    renderChart("long-share", { title: "Longer-dated share of each venue's price markets", note: measureLabel() + cls }, opt,
+      { endLabel: { show: true, formatter: (x) => fmtShare(x.value), color: css("--text-secondary"), fontSize: 11 } }));
+    renderChart("long-share", { title: "Markets longer than a day: % of each venue's price-market volume", note: `The rest is markets of a day or less · ${measureLabel()}${cls}` }, opt,
       { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtShare(shares[p][i]))]) });
 
     // totals for the range: every venue x horizon, with its share of the venue's price markets
@@ -1217,6 +1275,7 @@
       const max = xs[xs.length - 1], p99 = xs[Math.floor((xs.length - 1) * 0.99)];
       return max > p99 * 1.5 && p99 > 0 ? { max: p99 * 1.15, clipped: true } : { max: max * 1.05 || null, clipped: false };
     };
+    const fitAxis = (arrays) => { const { max } = axisTop(arrays); return max ? niceCeil(max) : null; };
     const noData = `<strong>No snapshots yet</strong><span>The collector samples every minute. Charts fill in as data accumulates.</span>`;
     const timeOpt = (d, top) => {
       const opt = baseOption();
@@ -1239,7 +1298,7 @@
         const top = axisTop([d.bid_usd, d.ask_usd]);
         const opt = timeOpt(d, top);
         opt.series = [lineSeries("Bid (buy Up)", d.bid_usd, css("--series-1")), lineSeries("Offer (sell Up)", d.ask_usd, css("--series-2"))];
-        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p), fitAxis }, opt,
           { cols: ["Time (UTC)", "Bid $", "Offer $"], rows: d.t.map((t, i) => [iso(t), fmtUsd(d.bid_usd[i]), fmtUsd(d.ask_usd[i])]) });
       }
       // depth within 1/2/5c of the midpoint, one line per band
@@ -1250,7 +1309,7 @@
         const top = axisTop(BANDS.map((c) => d[depthKey(c)]));
         const opt = timeOpt(d, top);
         opt.series = BANDS.map((c, i) => lineSeries(`Within ${c}¢`, d[depthKey(c)], css(`--band-${i + 1}`)));
-        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p), fitAxis }, opt,
           { cols: ["Time (UTC)", ...BANDS.map((c) => `≤${c}¢ $`)], rows: d.t.map((t, i) => [iso(t), ...BANDS.map((c) => fmtUsd(d[depthKey(c)][i]))]) });
       }
     }

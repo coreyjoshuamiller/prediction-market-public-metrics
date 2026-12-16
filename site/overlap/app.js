@@ -117,6 +117,7 @@
     }
     let ch = charts[name];
     if (!ch || ch.getDom() !== el) ch = charts[name] = echarts.init(el, null, { renderer: "canvas" });
+    option.legend = { show: false }; // ECharts ignores legend clicks unless a legend component exists
     ch.setOption(option, { notMerge: true });
     renderLegend(fig, ch, option);
     renderTable(fig, table);
