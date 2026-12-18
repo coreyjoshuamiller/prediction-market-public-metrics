@@ -33618,3 +33618,113 @@ d,asset,asset_class,dur,ctype,fees
 2026-12-16,ZEC,Crypto,4h,Up/Down,0.13
 2026-12-16,ZEC,Crypto,5m,Up/Down,1.06
 2026-12-16,__TOTAL__,,,,756458.38
+2026-12-17,AAPL,Equities,1d,Strike,8.83
+2026-12-17,AAPL,Equities,1d,Up/Down,7.44
+2026-12-17,ABNB,Equities,1d,Up/Down,13.37
+2026-12-17,AMZN,Equities,1d,Strike,3.2
+2026-12-17,AMZN,Equities,1d,Up/Down,0.88
+2026-12-17,BNB,Crypto,15m,Up/Down,69.23
+2026-12-17,BNB,Crypto,1h,Up/Down,26.9
+2026-12-17,BNB,Crypto,4h,Up/Down,17.41
+2026-12-17,BNB,Crypto,5m,Up/Down,145.16
+2026-12-17,BTC,Crypto,15m,Up/Down,19162.36
+2026-12-17,BTC,Crypto,1d,Range,256.31
+2026-12-17,BTC,Crypto,1d,Strike,1579.53
+2026-12-17,BTC,Crypto,1h,Strike,20.26
+2026-12-17,BTC,Crypto,1h,Up/Down,903.32
+2026-12-17,BTC,Crypto,4h,Up/Down,176.13
+2026-12-17,BTC,Crypto,5m,Up/Down,106456.94
+2026-12-17,COIN,Equities,1d,Up/Down,1.03
+2026-12-17,CRCL,Equities,15m,Up/Down,0.04
+2026-12-17,CRCL,Equities,1h,Up/Down,0.07
+2026-12-17,DAX,Equities,1d,Up/Down,0.01
+2026-12-17,DOGE,Crypto,15m,Up/Down,129.41
+2026-12-17,DOGE,Crypto,1h,Up/Down,8.87
+2026-12-17,DOGE,Crypto,4h,Up/Down,6.35
+2026-12-17,DOGE,Crypto,5m,Up/Down,215.88
+2026-12-17,DXY,FX & Rates,1d,Up/Down,0.01
+2026-12-17,ETH,Crypto,15m,Up/Down,838.96
+2026-12-17,ETH,Crypto,1d,Range,78.53
+2026-12-17,ETH,Crypto,1d,Strike,398.38
+2026-12-17,ETH,Crypto,1h,Strike,4.54
+2026-12-17,ETH,Crypto,1h,Up/Down,249.61
+2026-12-17,ETH,Crypto,4h,Up/Down,49.0
+2026-12-17,ETH,Crypto,5m,Up/Down,2925.39
+2026-12-17,EUR/USD,FX & Rates,1d,Up/Down,0.01
+2026-12-17,EWY,Equities,1d,Up/Down,1.2
+2026-12-17,FTSE 100,Equities,1d,Up/Down,0.01
+2026-12-17,GBP/USD,FX & Rates,1d,Up/Down,0.01
+2026-12-17,GOOGL,Equities,15m,Up/Down,0.29
+2026-12-17,GOOGL,Equities,1d,Strike,5.97
+2026-12-17,GOOGL,Equities,1d,Up/Down,2.44
+2026-12-17,GOOGL,Equities,1h,Up/Down,0.05
+2026-12-17,Gold,Commodities,1d,Up/Down,17.68
+2026-12-17,HOOD,Equities,1d,Up/Down,0.84
+2026-12-17,HYPE,Crypto,15m,Up/Down,51.59
+2026-12-17,HYPE,Crypto,1h,Up/Down,1.78
+2026-12-17,HYPE,Crypto,4h,Up/Down,1.49
+2026-12-17,HYPE,Crypto,5m,Up/Down,139.65
+2026-12-17,Hang Seng,Equities,1d,Up/Down,0.01
+2026-12-17,INTC,Equities,15m,Up/Down,0.94
+2026-12-17,INTC,Equities,1h,Up/Down,0.15
+2026-12-17,META,Equities,1d,Strike,12.05
+2026-12-17,META,Equities,1d,Up/Down,1.83
+2026-12-17,MSFT,Equities,1d,Strike,20.92
+2026-12-17,MSFT,Equities,1d,Up/Down,0.48
+2026-12-17,MSTR,Equities,15m,Up/Down,1.34
+2026-12-17,MSTR,Equities,1h,Up/Down,0.02
+2026-12-17,MU,Equities,15m,Up/Down,0.54
+2026-12-17,MU,Equities,1d,Strike,3.89
+2026-12-17,MU,Equities,1d,Up/Down,5.09
+2026-12-17,MU,Equities,1h,Up/Down,0.19
+2026-12-17,NFLX,Equities,1d,Up/Down,0.3
+2026-12-17,NVDA,Equities,15m,Up/Down,0.64
+2026-12-17,NVDA,Equities,1d,Strike,11.53
+2026-12-17,NVDA,Equities,1d,Up/Down,15.71
+2026-12-17,NYSE Comp,Equities,1d,Up/Down,0.01
+2026-12-17,Nat Gas,Commodities,15m,Up/Down,9.52
+2026-12-17,Nat Gas,Commodities,1d,Up/Down,0.01
+2026-12-17,Nat Gas,Commodities,1h,Up/Down,1.49
+2026-12-17,Nikkei,Equities,1d,Up/Down,0.01
+2026-12-17,OPEN,Equities,1d,Strike,0.16
+2026-12-17,OPEN,Equities,1d,Up/Down,0.08
+2026-12-17,PLTR,Equities,1d,Up/Down,0.11
+2026-12-17,RKLB,Equities,1d,Up/Down,0.97
+2026-12-17,Russell 2000,Equities,1d,Up/Down,4.93
+2026-12-17,SOL,Crypto,15m,Up/Down,377.12
+2026-12-17,SOL,Crypto,1d,Range,6.83
+2026-12-17,SOL,Crypto,1d,Strike,51.09
+2026-12-17,SOL,Crypto,1h,Up/Down,50.71
+2026-12-17,SOL,Crypto,4h,Up/Down,32.45
+2026-12-17,SOL,Crypto,5m,Up/Down,872.13
+2026-12-17,SPCX,Equities,15m,Up/Down,0.06
+2026-12-17,SPCX,Equities,1d,Strike,0.05
+2026-12-17,SPCX,Equities,1d,Up/Down,1.47
+2026-12-17,Silver,Commodities,1d,Up/Down,2.97
+2026-12-17,TSLA,Equities,15m,Up/Down,3.7
+2026-12-17,TSLA,Equities,1d,Strike,21.73
+2026-12-17,TSLA,Equities,1d,Up/Down,1.54
+2026-12-17,TSLA,Equities,1h,Up/Down,3.11
+2026-12-17,USD/BRL,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/CHF,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/JPY,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/KRW,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/MXN,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/NOK,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/SEK,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/TRY,FX & Rates,1d,Up/Down,0.01
+2026-12-17,USD/ZAR,FX & Rates,1d,Up/Down,0.04
+2026-12-17,WTI Oil,Commodities,15m,Up/Down,61.55
+2026-12-17,WTI Oil,Commodities,1d,Strike,43.05
+2026-12-17,WTI Oil,Commodities,1d,Up/Down,2.72
+2026-12-17,WTI Oil,Commodities,1h,Up/Down,29.74
+2026-12-17,XRP,Crypto,15m,Up/Down,192.07
+2026-12-17,XRP,Crypto,1d,Range,0.88
+2026-12-17,XRP,Crypto,1d,Strike,19.01
+2026-12-17,XRP,Crypto,1h,Up/Down,37.29
+2026-12-17,XRP,Crypto,4h,Up/Down,23.91
+2026-12-17,XRP,Crypto,5m,Up/Down,602.68
+2026-12-17,ZEC,Crypto,15m,Up/Down,0.62
+2026-12-17,ZEC,Crypto,4h,Up/Down,0.03
+2026-12-17,ZEC,Crypto,5m,Up/Down,1.23
+2026-12-17,__TOTAL__,,,,830285.4

@@ -855,6 +855,14 @@
   "title": "S&P500 hourly",
   "category": "Financials"
  },
+ "KXINXTHRESHOLD": {
+  "asset": "S&P 500",
+  "asset_class": "Equities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "S&P 500 daily thresholds",
+  "category": "Financials"
+ },
  "KXINXU": {
   "asset": "S&P 500",
   "asset_class": "Equities",
