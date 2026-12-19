@@ -973,18 +973,23 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-18,WTI Oil,Commodities,1d,Up/Down,4090.0,2817.52,3.07
 2026-12-18,WTI Oil,Commodities,1h,Up/Down,58699.0,28402.08,26.88
 2026-12-18,XYZ100,Equities,1d,Up/Down,5117.0,2578.86,3.24
-2026-12-19,Anthropic,Equities,15m,Up/Down,0.0,0.0,0.05
-2026-12-19,Anthropic,Equities,1h,Up/Down,0.0,0.0,0.02
-2026-12-19,BTC,Crypto,15m,Up/Down,878.0,670.55,0.3
-2026-12-19,BTC,Crypto,1d,Up/Down,453.0,424.77,0.26
-2026-12-19,BTC,Crypto,1h,Strike,37.0,11.04,0.0
+2026-12-19,Anthropic,Equities,15m,Up/Down,112.0,94.12,0.21
+2026-12-19,Anthropic,Equities,1h,Up/Down,17.0,10.72,0.02
+2026-12-19,BTC,Crypto,15m,Up/Down,2547.0,1626.99,2.59
+2026-12-19,BTC,Crypto,1d,Up/Down,5817.0,5392.19,1.19
+2026-12-19,BTC,Crypto,1h,Strike,60.0,26.27,0.04
 2026-12-19,BTC,Crypto,1h,Up/Down,0.0,0.0,0.0
-2026-12-19,BTC,Crypto,4h,Strike,22.0,7.0,0.24
-2026-12-19,BTC,Crypto,5m,Up/Down,120.0,90.59,0.15
-2026-12-19,ETH,Crypto,15m,Up/Down,48.0,31.78,0.28
-2026-12-19,Gold,Commodities,1d,Up/Down,222.0,96.65,0.09
-2026-12-19,HYPE,Crypto,15m,Up/Down,13.0,9.06,0.06
-2026-12-19,MU,Equities,1d,Up/Down,60.0,24.55,0.02
-2026-12-19,SNDK,Equities,1d,Up/Down,27.0,11.69,0.01
-2026-12-19,SPCX,Equities,1d,Up/Down,46.0,29.86,0.0
-2026-12-19,WTI Oil,Commodities,1h,Up/Down,456.0,76.08,0.39
+2026-12-19,BTC,Crypto,4h,Strike,62.0,37.98,0.24
+2026-12-19,BTC,Crypto,5m,Up/Down,216.0,113.5,0.28
+2026-12-19,ETH,Crypto,15m,Up/Down,555.0,219.5,0.9
+2026-12-19,Gold,Commodities,1d,Up/Down,250.0,108.45,0.1
+2026-12-19,HYPE,Crypto,15m,Up/Down,286.0,164.47,0.31
+2026-12-19,MU,Equities,1d,Up/Down,214.0,97.25,0.08
+2026-12-19,NVDA,Equities,1d,Up/Down,522.0,314.6,0.15
+2026-12-19,S&P 500,Equities,1d,Up/Down,338.0,221.71,0.13
+2026-12-19,SNDK,Equities,1d,Up/Down,702.0,338.85,0.25
+2026-12-19,SPCX,Equities,1d,Up/Down,144.0,90.52,0.02
+2026-12-19,Silver,Commodities,1d,Up/Down,184.0,91.57,0.04
+2026-12-19,WTI Oil,Commodities,1d,Up/Down,140.0,47.22,0.0
+2026-12-19,WTI Oil,Commodities,1h,Up/Down,708.0,106.86,0.75
+2026-12-19,XYZ100,Equities,1d,Up/Down,678.0,494.54,0.2
