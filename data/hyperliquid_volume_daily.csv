@@ -973,31 +973,31 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2026-12-18,WTI Oil,Commodities,1d,Up/Down,4090.0,2817.52,3.07
 2026-12-18,WTI Oil,Commodities,1h,Up/Down,58699.0,28402.08,26.88
 2026-12-18,XYZ100,Equities,1d,Up/Down,5117.0,2578.86,3.24
-2026-12-19,Anthropic,Equities,15m,Up/Down,2544.0,1403.86,3.36
+2026-12-19,Anthropic,Equities,15m,Up/Down,2608.0,1452.35,3.45
 2026-12-19,Anthropic,Equities,1d,Up/Down,3297.0,1824.85,1.24
 2026-12-19,Anthropic,Equities,1h,Up/Down,150.0,112.53,0.22
-2026-12-19,BTC,Crypto,15m,Up/Down,41849.0,22292.06,39.67
+2026-12-19,BTC,Crypto,15m,Up/Down,45020.0,23503.68,44.27
 2026-12-19,BTC,Crypto,1d,Range,0.0,0.0,0.01
 2026-12-19,BTC,Crypto,1d,Strike,607.0,256.42,0.06
-2026-12-19,BTC,Crypto,1d,Up/Down,128040.0,75572.83,72.97
+2026-12-19,BTC,Crypto,1d,Up/Down,134526.0,79189.01,75.05
 2026-12-19,BTC,Crypto,1h,Strike,538.0,185.76,0.7
 2026-12-19,BTC,Crypto,1h,Up/Down,64.0,26.06,0.06
-2026-12-19,BTC,Crypto,4h,Strike,948.0,463.0,1.38
+2026-12-19,BTC,Crypto,4h,Strike,962.0,473.67,1.38
 2026-12-19,BTC,Crypto,5m,Up/Down,5013.0,2077.54,5.31
-2026-12-19,ETH,Crypto,15m,Up/Down,11758.0,6074.07,13.85
+2026-12-19,ETH,Crypto,15m,Up/Down,11955.0,6183.21,14.09
 2026-12-19,ETH,Crypto,1d,Up/Down,4323.0,1766.64,3.8
 2026-12-19,Gold,Commodities,1d,Up/Down,8099.0,4410.93,4.01
-2026-12-19,HYPE,Crypto,15m,Up/Down,10126.0,5154.19,11.23
-2026-12-19,HYPE,Crypto,1d,Up/Down,543.0,293.47,2.78
+2026-12-19,HYPE,Crypto,15m,Up/Down,10346.0,5224.03,12.03
+2026-12-19,HYPE,Crypto,1d,Up/Down,613.0,336.33,2.83
 2026-12-19,MU,Equities,1d,Up/Down,10018.0,7018.65,8.22
 2026-12-19,NVDA,Equities,1d,Up/Down,3581.0,1713.69,1.77
 2026-12-19,S&P 500,Equities,1d,Up/Down,2662.0,2040.62,1.89
 2026-12-19,SKHY,Equities,1d,Up/Down,157.0,110.14,0.24
 2026-12-19,SNDK,Equities,1d,Up/Down,9148.0,6912.0,5.97
 2026-12-19,SOL,Crypto,1d,Up/Down,5914.0,2660.6,3.61
-2026-12-19,SPCX,Equities,1d,Up/Down,6725.0,6307.49,8.8
+2026-12-19,SPCX,Equities,1d,Up/Down,6956.0,6381.87,8.8
 2026-12-19,Silver,Commodities,1d,Up/Down,3782.0,2554.57,3.25
 2026-12-19,WTI Oil,Commodities,15m,Up/Down,668.0,354.18,0.91
 2026-12-19,WTI Oil,Commodities,1d,Up/Down,4943.0,1354.48,4.06
-2026-12-19,WTI Oil,Commodities,1h,Up/Down,11491.0,4306.42,9.87
+2026-12-19,WTI Oil,Commodities,1h,Up/Down,11511.0,4322.04,10.25
 2026-12-19,XYZ100,Equities,1d,Up/Down,2043.0,1505.11,1.43
