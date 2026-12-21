@@ -32543,7 +32543,7 @@ polymarket,2026-12-18,ETH,Crypto,1m,81062,32515
 polymarket,2026-12-18,ETH,Crypto,1w,103997,30687
 polymarket,2026-12-18,ETH,Crypto,1y,18690,13057
 polymarket,2026-12-18,EUR/USD,FX & Rates,1y,929,924
-polymarket,2026-12-18,Gold,Commodities,1m,36245,30139
+polymarket,2026-12-18,Gold,Commodities,1m,36273,30145
 polymarket,2026-12-18,Gold,Commodities,1w,3517,2970
 polymarket,2026-12-18,HYPE,Crypto,1m,2627,2096
 polymarket,2026-12-18,HYPE,Crypto,1y,9556,6422
@@ -32617,6 +32617,44 @@ polymarket,2026-12-19,XRP,Crypto,1m,25859,18373
 polymarket,2026-12-19,XRP,Crypto,1w,1961,668
 polymarket,2026-12-19,XRP,Crypto,1y,6348,4438
 polymarket,2026-12-19,ZEC,Crypto,1y,1848,1685
+polymarket,2026-12-20,BNB,Crypto,1y,8,8
+polymarket,2026-12-20,BTC,Crypto,1m,256409,126140
+polymarket,2026-12-20,BTC,Crypto,1w,615203,269537
+polymarket,2026-12-20,BTC,Crypto,1y,482541,124151
+polymarket,2026-12-20,DXY,FX & Rates,1m,2000,2
+polymarket,2026-12-20,DXY,FX & Rates,1w,2000,2
+polymarket,2026-12-20,ETH,Crypto,1m,82772,25619
+polymarket,2026-12-20,ETH,Crypto,1w,192734,73986
+polymarket,2026-12-20,ETH,Crypto,1y,48280,39728
+polymarket,2026-12-20,EUR/USD,FX & Rates,1y,380,375
+polymarket,2026-12-20,GBP/USD,FX & Rates,1y,100,99
+polymarket,2026-12-20,Gold,Commodities,1m,7667,3960
+polymarket,2026-12-20,Gold,Commodities,1w,27,15
+polymarket,2026-12-20,HYPE,Crypto,1m,648,406
+polymarket,2026-12-20,HYPE,Crypto,1y,61363,42172
+polymarket,2026-12-20,LINK,Crypto,1m,20,20
+polymarket,2026-12-20,LINK,Crypto,1y,19,3
+polymarket,2026-12-20,LIT,Crypto,1y,5,5
+polymarket,2026-12-20,Nat Gas,Commodities,1m,480,408
+polymarket,2026-12-20,S&P 500,Equities,1m,4979,2850
+polymarket,2026-12-20,SOL,Crypto,1m,40010,14095
+polymarket,2026-12-20,SOL,Crypto,1w,565,309
+polymarket,2026-12-20,SOL,Crypto,1y,22860,13375
+polymarket,2026-12-20,SUI,Crypto,1y,366,335
+polymarket,2026-12-20,Silver,Commodities,1m,4711,686
+polymarket,2026-12-20,Single stocks,Equities,1m,5319,3773
+polymarket,2026-12-20,Single stocks,Equities,1w,1451,644
+polymarket,2026-12-20,UNI,Crypto,1y,145,129
+polymarket,2026-12-20,USD/CAD,FX & Rates,1y,500,496
+polymarket,2026-12-20,USD/JPY,FX & Rates,1y,349,345
+polymarket,2026-12-20,USD/KRW,FX & Rates,1y,438,432
+polymarket,2026-12-20,UST Yields,FX & Rates,1y,5215,3354
+polymarket,2026-12-20,WTI Oil,Commodities,1m,6720,5293
+polymarket,2026-12-20,WTI Oil,Commodities,1y,28846,28481
+polymarket,2026-12-20,XRP,Crypto,1m,1371,762
+polymarket,2026-12-20,XRP,Crypto,1w,2549,732
+polymarket,2026-12-20,XRP,Crypto,1y,44039,15791
+polymarket,2026-12-20,ZEC,Crypto,1y,6962,5812
 predict,2025-12-05,BTC,Crypto,1y,3,2
 predict,2025-12-08,BTC,Crypto,1y,4,2
 predict,2025-12-11,BTC,Crypto,1y,202,101
@@ -35548,3 +35586,32 @@ predict,2026-12-15,ETH,Crypto,1y,53,29
 predict,2026-12-15,Gold,Commodities,1m,55,15
 predict,2026-12-15,SOL,Crypto,1m,38,29
 predict,2026-12-15,ZEC,Crypto,1y,72,61
+predict,2026-12-16,BTC,Crypto,1m,2817,1447
+predict,2026-12-16,BTC,Crypto,1y,326,5
+predict,2026-12-16,ETH,Crypto,1m,5761,2870
+predict,2026-12-16,ETH,Crypto,1y,2,1
+predict,2026-12-16,Gold,Commodities,1m,4004,1996
+predict,2026-12-16,SOL,Crypto,1m,1793,897
+predict,2026-12-16,Silver,Commodities,1m,3788,1887
+predict,2026-12-16,ZEC,Crypto,1y,1993,992
+predict,2026-12-17,BTC,Crypto,1m,2977,1474
+predict,2026-12-17,ETH,Crypto,1m,722,654
+predict,2026-12-17,ETH,Crypto,1y,3,2
+predict,2026-12-17,Gold,Commodities,1m,205,111
+predict,2026-12-17,SOL,Crypto,1m,3,3
+predict,2026-12-17,Silver,Commodities,1m,9381,4666
+predict,2026-12-17,ZEC,Crypto,1y,2,0
+predict,2026-12-18,BTC,Crypto,1m,59,16
+predict,2026-12-18,ETH,Crypto,1m,210,47
+predict,2026-12-18,Gold,Commodities,1m,225,39
+predict,2026-12-18,SOL,Crypto,1m,896,43
+predict,2026-12-18,ZEC,Crypto,1y,600,596
+predict,2026-12-19,BTC,Crypto,1m,13,10
+predict,2026-12-19,BTC,Crypto,1y,185,20
+predict,2026-12-19,ETH,Crypto,1m,199,107
+predict,2026-12-19,ETH,Crypto,1y,29,16
+predict,2026-12-19,ZEC,Crypto,1y,184,173
+predict,2026-12-20,BTC,Crypto,1y,123,0
+predict,2026-12-20,ETH,Crypto,1m,226,211
+predict,2026-12-20,ETH,Crypto,1y,18,9
+predict,2026-12-20,Gold,Commodities,1m,113,46
