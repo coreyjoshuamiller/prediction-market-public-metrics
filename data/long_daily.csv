@@ -32893,6 +32893,54 @@ polymarket,2026-12-22,XRP,Crypto,1m,12305,2457
 polymarket,2026-12-22,XRP,Crypto,1w,2072,320
 polymarket,2026-12-22,XRP,Crypto,1y,12448,9101
 polymarket,2026-12-22,ZEC,Crypto,1y,18273,1791
+polymarket,2026-12-23,ASTER,Crypto,1y,120,120
+polymarket,2026-12-23,AVAX,Crypto,1y,13,12
+polymarket,2026-12-23,BNB,Crypto,1m,21,20
+polymarket,2026-12-23,BNB,Crypto,1y,1009,18
+polymarket,2026-12-23,BTC,Crypto,1m,447716,169342
+polymarket,2026-12-23,BTC,Crypto,1w,264274,118208
+polymarket,2026-12-23,BTC,Crypto,1y,908768,254544
+polymarket,2026-12-23,DOGE,Crypto,1y,39,39
+polymarket,2026-12-23,DXY,FX & Rates,1m,4,4
+polymarket,2026-12-23,DXY,FX & Rates,1w,40,40
+polymarket,2026-12-23,ENA,Crypto,1y,413,394
+polymarket,2026-12-23,ETH,Crypto,1m,50379,35496
+polymarket,2026-12-23,ETH,Crypto,1w,30644,11430
+polymarket,2026-12-23,ETH,Crypto,1y,54440,34494
+polymarket,2026-12-23,EUR/USD,FX & Rates,1y,183,143
+polymarket,2026-12-23,GBP/USD,FX & Rates,1y,10,5
+polymarket,2026-12-23,Gold,Commodities,1m,16107,6921
+polymarket,2026-12-23,Gold,Commodities,1w,2201,565
+polymarket,2026-12-23,HYPE,Crypto,1m,542,265
+polymarket,2026-12-23,HYPE,Crypto,1y,13957,12546
+polymarket,2026-12-23,LINK,Crypto,1m,105,105
+polymarket,2026-12-23,LINK,Crypto,1y,295,145
+polymarket,2026-12-23,LIT,Crypto,1y,1394,1272
+polymarket,2026-12-23,Nat Gas,Commodities,1m,230,136
+polymarket,2026-12-23,Nat Gas,Commodities,1w,103,63
+polymarket,2026-12-23,Nikkei,Equities,1y,38,37
+polymarket,2026-12-23,S&P 500,Equities,1m,30409,6761
+polymarket,2026-12-23,SOL,Crypto,1m,15818,9670
+polymarket,2026-12-23,SOL,Crypto,1w,1313,1051
+polymarket,2026-12-23,SOL,Crypto,1y,51768,25107
+polymarket,2026-12-23,Silver,Commodities,1m,7166,3741
+polymarket,2026-12-23,Silver,Commodities,1w,2592,1277
+polymarket,2026-12-23,Single stocks,Equities,1m,22383,8714
+polymarket,2026-12-23,Single stocks,Equities,1w,55961,23961
+polymarket,2026-12-23,UNI,Crypto,1y,6,6
+polymarket,2026-12-23,USD/BRL,FX & Rates,1y,11,11
+polymarket,2026-12-23,USD/CAD,FX & Rates,1y,217,214
+polymarket,2026-12-23,USD/JPY,FX & Rates,1y,397,30
+polymarket,2026-12-23,USD/KRW,FX & Rates,1y,155,153
+polymarket,2026-12-23,UST Yields,FX & Rates,1y,26154,13010
+polymarket,2026-12-23,WTI Oil,Commodities,1m,15580,8488
+polymarket,2026-12-23,WTI Oil,Commodities,1w,971,655
+polymarket,2026-12-23,WTI Oil,Commodities,1y,2885,1069
+polymarket,2026-12-23,XMR,Crypto,1y,743,739
+polymarket,2026-12-23,XRP,Crypto,1m,4565,3799
+polymarket,2026-12-23,XRP,Crypto,1w,374,344
+polymarket,2026-12-23,XRP,Crypto,1y,80311,65988
+polymarket,2026-12-23,ZEC,Crypto,1y,19406,6924
 predict,2025-12-05,BTC,Crypto,1y,3,2
 predict,2025-12-08,BTC,Crypto,1y,4,2
 predict,2025-12-11,BTC,Crypto,1y,202,101
