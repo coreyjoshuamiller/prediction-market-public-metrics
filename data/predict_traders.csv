@@ -10918,6 +10918,40 @@ day,2026-12-24,market,WTI Oil 15m,178
 day,2026-12-24,market,Zhipu 15m,29
 day,2026-12-24,total,All,14373
 day,2026-12-24,type,Up/Down,14373
+day,2026-12-25,asset,BNB,1983
+day,2026-12-25,asset,BTC,13585
+day,2026-12-25,asset,CXMT,27
+day,2026-12-25,asset,ETH,2921
+day,2026-12-25,asset,Hang Seng,4
+day,2026-12-25,asset,SHEIN,2
+day,2026-12-25,asset,SSE Composite,40
+day,2026-12-25,asset,Unitree,116
+day,2026-12-25,class,Crypto,14363
+day,2026-12-25,class,Equities,150
+day,2026-12-25,duration,15m,3630
+day,2026-12-25,duration,1d,635
+day,2026-12-25,duration,1h,1702
+day,2026-12-25,duration,5m,13207
+day,2026-12-25,market,BNB 15m,436
+day,2026-12-25,market,BNB 1d,88
+day,2026-12-25,market,BNB 1h,242
+day,2026-12-25,market,BNB 5m,1695
+day,2026-12-25,market,BTC 15m,3291
+day,2026-12-25,market,BTC 1d,498
+day,2026-12-25,market,BTC 1h,1501
+day,2026-12-25,market,BTC 5m,12468
+day,2026-12-25,market,CXMT 1d,27
+day,2026-12-25,market,ETH 15m,1054
+day,2026-12-25,market,ETH 1d,171
+day,2026-12-25,market,ETH 1h,557
+day,2026-12-25,market,ETH 5m,2401
+day,2026-12-25,market,Hang Seng 1d,4
+day,2026-12-25,market,SHEIN 1d,2
+day,2026-12-25,market,SSE Composite 1d,40
+day,2026-12-25,market,Unitree 15m,94
+day,2026-12-25,market,Unitree 1d,25
+day,2026-12-25,total,All,14441
+day,2026-12-25,type,Up/Down,14441
 month,2025-11-01,asset,AAPL,2
 month,2025-11-01,class,Equities,2
 month,2025-11-01,duration,1d,2
@@ -11303,10 +11337,10 @@ month,2026-11-01,total,All,73166
 month,2026-11-01,type,Up/Down,73166
 month,2026-12-01,asset,AMZN,909
 month,2026-12-01,asset,AVGO,1093
-month,2026-12-01,asset,BNB,12016
-month,2026-12-01,asset,BTC,74701
-month,2026-12-01,asset,CXMT,115
-month,2026-12-01,asset,ETH,17404
+month,2026-12-01,asset,BNB,12782
+month,2026-12-01,asset,BTC,77287
+month,2026-12-01,asset,CXMT,119
+month,2026-12-01,asset,ETH,18278
 month,2026-12-01,asset,GOOGL,1053
 month,2026-12-01,asset,Gold,3975
 month,2026-12-01,asset,Hang Seng,70
@@ -11321,33 +11355,33 @@ month,2026-12-01,asset,SHEIN,63
 month,2026-12-01,asset,SKHY,679
 month,2026-12-01,asset,SNDK,850
 month,2026-12-01,asset,SPCX,1860
-month,2026-12-01,asset,SSE Composite,207
+month,2026-12-01,asset,SSE Composite,213
 month,2026-12-01,asset,TSM,679
-month,2026-12-01,asset,Unitree,488
+month,2026-12-01,asset,Unitree,535
 month,2026-12-01,asset,WTI Oil,1746
 month,2026-12-01,asset,Zhipu,384
 month,2026-12-01,class,Commodities,4478
-month,2026-12-01,class,Crypto,76256
-month,2026-12-01,class,Equities,11540
-month,2026-12-01,duration,15m,26115
-month,2026-12-01,duration,1d,5001
-month,2026-12-01,duration,1h,10784
-month,2026-12-01,duration,5m,74406
+month,2026-12-01,class,Crypto,79434
+month,2026-12-01,class,Equities,11543
+month,2026-12-01,duration,15m,26787
+month,2026-12-01,duration,1d,5219
+month,2026-12-01,duration,1h,11251
+month,2026-12-01,duration,5m,77483
 month,2026-12-01,market,AMZN 15m,909
 month,2026-12-01,market,AVGO 15m,1093
-month,2026-12-01,market,BNB 15m,2828
-month,2026-12-01,market,BNB 1d,820
-month,2026-12-01,market,BNB 1h,1637
-month,2026-12-01,market,BNB 5m,10724
-month,2026-12-01,market,BTC 15m,18409
-month,2026-12-01,market,BTC 1d,4120
-month,2026-12-01,market,BTC 1h,9790
-month,2026-12-01,market,BTC 5m,73395
-month,2026-12-01,market,CXMT 1d,115
-month,2026-12-01,market,ETH 15m,6146
-month,2026-12-01,market,ETH 1d,1406
-month,2026-12-01,market,ETH 1h,3415
-month,2026-12-01,market,ETH 5m,15263
+month,2026-12-01,market,BNB 15m,2973
+month,2026-12-01,market,BNB 1d,858
+month,2026-12-01,market,BNB 1h,1725
+month,2026-12-01,market,BNB 5m,11401
+month,2026-12-01,market,BTC 15m,19104
+month,2026-12-01,market,BTC 1d,4299
+month,2026-12-01,market,BTC 1h,10177
+month,2026-12-01,market,BTC 5m,75949
+month,2026-12-01,market,CXMT 1d,119
+month,2026-12-01,market,ETH 15m,6394
+month,2026-12-01,market,ETH 1d,1491
+month,2026-12-01,market,ETH 1h,3582
+month,2026-12-01,market,ETH 5m,15970
 month,2026-12-01,market,GOOGL 15m,1053
 month,2026-12-01,market,Gold 15m,3975
 month,2026-12-01,market,Hang Seng 1d,70
@@ -11363,14 +11397,14 @@ month,2026-12-01,market,SKHY 15m,609
 month,2026-12-01,market,SKHY 1d,84
 month,2026-12-01,market,SNDK 15m,850
 month,2026-12-01,market,SPCX 15m,1860
-month,2026-12-01,market,SSE Composite 1d,207
+month,2026-12-01,market,SSE Composite 1d,213
 month,2026-12-01,market,TSM 15m,679
-month,2026-12-01,market,Unitree 15m,403
-month,2026-12-01,market,Unitree 1d,114
+month,2026-12-01,market,Unitree 15m,454
+month,2026-12-01,market,Unitree 1d,117
 month,2026-12-01,market,WTI Oil 15m,1746
 month,2026-12-01,market,Zhipu 15m,384
-month,2026-12-01,total,All,77294
-month,2026-12-01,type,Up/Down,77294
+month,2026-12-01,total,All,80327
+month,2026-12-01,type,Up/Down,80327
 week,2025-11-24,asset,AAPL,2
 week,2025-11-24,class,Equities,2
 week,2025-11-24,duration,1d,2
@@ -13060,13 +13094,13 @@ week,2026-12-14,total,All,35822
 week,2026-12-14,type,Up/Down,35822
 week,2026-12-21,asset,AMZN,420
 week,2026-12-21,asset,AVGO,299
-week,2026-12-21,asset,BNB,4079
-week,2026-12-21,asset,BTC,29066
-week,2026-12-21,asset,CXMT,51
-week,2026-12-21,asset,ETH,5838
+week,2026-12-21,asset,BNB,4914
+week,2026-12-21,asset,BTC,32980
+week,2026-12-21,asset,CXMT,56
+week,2026-12-21,asset,ETH,6784
 week,2026-12-21,asset,GOOGL,422
 week,2026-12-21,asset,Gold,1157
-week,2026-12-21,asset,Hang Seng,38
+week,2026-12-21,asset,Hang Seng,40
 week,2026-12-21,asset,KOSPI,31
 week,2026-12-21,asset,META,1301
 week,2026-12-21,asset,MSFT,272
@@ -13078,36 +13112,36 @@ week,2026-12-21,asset,SHEIN,32
 week,2026-12-21,asset,SKHY,197
 week,2026-12-21,asset,SNDK,268
 week,2026-12-21,asset,SPCX,331
-week,2026-12-21,asset,SSE Composite,94
+week,2026-12-21,asset,SSE Composite,102
 week,2026-12-21,asset,TSM,260
-week,2026-12-21,asset,Unitree,162
+week,2026-12-21,asset,Unitree,222
 week,2026-12-21,asset,WTI Oil,509
 week,2026-12-21,asset,Zhipu,110
 week,2026-12-21,class,Commodities,1312
-week,2026-12-21,class,Crypto,30334
-week,2026-12-21,class,Equities,3742
-week,2026-12-21,duration,15m,9521
-week,2026-12-21,duration,1d,1545
-week,2026-12-21,duration,1h,3628
-week,2026-12-21,duration,5m,28538
+week,2026-12-21,class,Crypto,34575
+week,2026-12-21,class,Equities,3757
+week,2026-12-21,duration,15m,10413
+week,2026-12-21,duration,1d,1808
+week,2026-12-21,duration,1h,4272
+week,2026-12-21,duration,5m,32712
 week,2026-12-21,market,AMZN 15m,420
 week,2026-12-21,market,AVGO 15m,299
-week,2026-12-21,market,BNB 15m,904
-week,2026-12-21,market,BNB 1d,205
-week,2026-12-21,market,BNB 1h,473
-week,2026-12-21,market,BNB 5m,3619
-week,2026-12-21,market,BTC 15m,6259
-week,2026-12-21,market,BTC 1d,1184
-week,2026-12-21,market,BTC 1h,3193
-week,2026-12-21,market,BTC 5m,27272
-week,2026-12-21,market,CXMT 1d,51
-week,2026-12-21,market,ETH 15m,2107
-week,2026-12-21,market,ETH 1d,429
-week,2026-12-21,market,ETH 1h,1119
-week,2026-12-21,market,ETH 5m,4941
+week,2026-12-21,market,BNB 15m,1100
+week,2026-12-21,market,BNB 1d,259
+week,2026-12-21,market,BNB 1h,597
+week,2026-12-21,market,BNB 5m,4371
+week,2026-12-21,market,BTC 15m,7313
+week,2026-12-21,market,BTC 1d,1420
+week,2026-12-21,market,BTC 1h,3761
+week,2026-12-21,market,BTC 5m,31219
+week,2026-12-21,market,CXMT 1d,56
+week,2026-12-21,market,ETH 15m,2450
+week,2026-12-21,market,ETH 1d,516
+week,2026-12-21,market,ETH 1h,1345
+week,2026-12-21,market,ETH 5m,5735
 week,2026-12-21,market,GOOGL 15m,422
 week,2026-12-21,market,Gold 15m,1157
-week,2026-12-21,market,Hang Seng 1d,38
+week,2026-12-21,market,Hang Seng 1d,40
 week,2026-12-21,market,KOSPI 1d,31
 week,2026-12-21,market,META 15m,1301
 week,2026-12-21,market,MSFT 15m,272
@@ -13120,11 +13154,11 @@ week,2026-12-21,market,SKHY 15m,168
 week,2026-12-21,market,SKHY 1d,34
 week,2026-12-21,market,SNDK 15m,268
 week,2026-12-21,market,SPCX 15m,331
-week,2026-12-21,market,SSE Composite 1d,94
+week,2026-12-21,market,SSE Composite 1d,102
 week,2026-12-21,market,TSM 15m,260
-week,2026-12-21,market,Unitree 15m,119
-week,2026-12-21,market,Unitree 1d,57
+week,2026-12-21,market,Unitree 15m,178
+week,2026-12-21,market,Unitree 1d,60
 week,2026-12-21,market,WTI Oil 15m,509
 week,2026-12-21,market,Zhipu 15m,110
-week,2026-12-21,total,All,30695
-week,2026-12-21,type,Up/Down,30695
+week,2026-12-21,total,All,34950
+week,2026-12-21,type,Up/Down,34950
