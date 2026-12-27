@@ -409,14 +409,15 @@ d,asset,asset_class,horizon,notional,cash
 2026-12-26,Single stocks,Equities,1m,179.0,91.31
 2026-12-26,Single stocks,Equities,1w,4.0,0.02
 2026-12-26,WTI Oil,Commodities,1m,257484.0,96189.1
-2026-12-27,BTC,Crypto,1m,71507.0,11949.47
-2026-12-27,BTC,Crypto,1w,438.0,391.34
-2026-12-27,Gold,Commodities,1m,133599.0,42102.42
-2026-12-27,Gold,Commodities,1w,31501.0,21286.73
-2026-12-27,HYPE,Crypto,1m,60131.0,16179.66
-2026-12-27,HYPE,Crypto,1w,305.0,155.01
-2026-12-27,S&P 500,Equities,1m,74916.0,14652.7
-2026-12-27,S&P 500,Equities,1w,50758.0,15971.84
+2026-12-27,BTC,Crypto,1m,72080.0,12031.85
+2026-12-27,BTC,Crypto,1w,768.0,461.09
+2026-12-27,Gold,Commodities,1m,147357.0,45126.25
+2026-12-27,Gold,Commodities,1w,34419.0,23073.31
+2026-12-27,HYPE,Crypto,1m,60918.0,16445.87
+2026-12-27,HYPE,Crypto,1w,341.0,174.38
+2026-12-27,S&P 500,Equities,1m,97338.0,20112.45
+2026-12-27,S&P 500,Equities,1w,88862.0,27189.62
 2026-12-27,Single stocks,Equities,1m,82.0,48.71
-2026-12-27,WTI Oil,Commodities,1m,247901.0,106420.96
+2026-12-27,Single stocks,Equities,1w,32.0,18.85
+2026-12-27,WTI Oil,Commodities,1m,255156.0,109780.88
 2026-12-27,ZEC,Crypto,1w,8.0,4.95
