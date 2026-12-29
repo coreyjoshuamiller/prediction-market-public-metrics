@@ -33307,7 +33307,7 @@ polymarket,2026-12-26,XRP,Crypto,1y,15242,5591
 polymarket,2026-12-26,ZEC,Crypto,1y,1525,1470
 polymarket,2026-12-27,AVAX,Crypto,1y,112,111
 polymarket,2026-12-27,BNB,Crypto,1m,121,121
-polymarket,2026-12-27,BTC,Crypto,1m,344797,169128
+polymarket,2026-12-27,BTC,Crypto,1m,344823,169148
 polymarket,2026-12-27,BTC,Crypto,1w,369475,167388
 polymarket,2026-12-27,BTC,Crypto,1y,284601,110223
 polymarket,2026-12-27,DOGE,Crypto,1m,264,263
@@ -33316,8 +33316,8 @@ polymarket,2026-12-27,DXY,FX & Rates,1m,2644,61
 polymarket,2026-12-27,DXY,FX & Rates,1w,20,20
 polymarket,2026-12-27,ENA,Crypto,1m,111,111
 polymarket,2026-12-27,ENA,Crypto,1y,192,191
-polymarket,2026-12-27,ETH,Crypto,1m,50279,19281
-polymarket,2026-12-27,ETH,Crypto,1w,51699,24808
+polymarket,2026-12-27,ETH,Crypto,1m,50294,19296
+polymarket,2026-12-27,ETH,Crypto,1w,52617,25550
 polymarket,2026-12-27,ETH,Crypto,1y,43097,8445
 polymarket,2026-12-27,GBP/USD,FX & Rates,1y,15,15
 polymarket,2026-12-27,Gold,Commodities,1m,12934,8604
@@ -33333,7 +33333,7 @@ polymarket,2026-12-27,Nat Gas,Commodities,1w,313,272
 polymarket,2026-12-27,Nikkei,Equities,1y,10,10
 polymarket,2026-12-27,PUMP,Crypto,1y,20,0
 polymarket,2026-12-27,S&P 500,Equities,1m,809,539
-polymarket,2026-12-27,SOL,Crypto,1m,33583,2408
+polymarket,2026-12-27,SOL,Crypto,1m,34107,2461
 polymarket,2026-12-27,SOL,Crypto,1w,12333,376
 polymarket,2026-12-27,SOL,Crypto,1y,11164,2815
 polymarket,2026-12-27,SUI,Crypto,1y,15,15
@@ -33350,10 +33350,61 @@ polymarket,2026-12-27,WTI Oil,Commodities,1m,3269,1650
 polymarket,2026-12-27,WTI Oil,Commodities,1w,1730,1574
 polymarket,2026-12-27,WTI Oil,Commodities,1y,1904,749
 polymarket,2026-12-27,XMR,Crypto,1y,125,124
-polymarket,2026-12-27,XRP,Crypto,1m,7532,3802
+polymarket,2026-12-27,XRP,Crypto,1m,7547,3817
 polymarket,2026-12-27,XRP,Crypto,1w,540,539
 polymarket,2026-12-27,XRP,Crypto,1y,15788,3316
 polymarket,2026-12-27,ZEC,Crypto,1y,10195,1962
+polymarket,2026-12-28,ASTER,Crypto,1y,507,249
+polymarket,2026-12-28,AVAX,Crypto,1y,290,289
+polymarket,2026-12-28,BNB,Crypto,1m,491,489
+polymarket,2026-12-28,BNB,Crypto,1y,248,247
+polymarket,2026-12-28,BTC,Crypto,1m,585285,303064
+polymarket,2026-12-28,BTC,Crypto,1w,219698,108108
+polymarket,2026-12-28,BTC,Crypto,1y,652827,423020
+polymarket,2026-12-28,DOGE,Crypto,1m,715,713
+polymarket,2026-12-28,DOGE,Crypto,1y,423,167
+polymarket,2026-12-28,DXY,FX & Rates,1m,98,70
+polymarket,2026-12-28,DXY,FX & Rates,1w,60,59
+polymarket,2026-12-28,ENA,Crypto,1m,125,125
+polymarket,2026-12-28,ETH,Crypto,1m,82851,32165
+polymarket,2026-12-28,ETH,Crypto,1w,50058,32588
+polymarket,2026-12-28,ETH,Crypto,1y,23020,13513
+polymarket,2026-12-28,EUR/USD,FX & Rates,1y,69,12
+polymarket,2026-12-28,Gold,Commodities,1m,68732,62020
+polymarket,2026-12-28,Gold,Commodities,1w,6370,4720
+polymarket,2026-12-28,Gold,Commodities,1y,11,9
+polymarket,2026-12-28,HYPE,Crypto,1m,242,162
+polymarket,2026-12-28,HYPE,Crypto,1y,85678,77786
+polymarket,2026-12-28,LINK,Crypto,1m,168,168
+polymarket,2026-12-28,LINK,Crypto,1y,335,242
+polymarket,2026-12-28,LIT,Crypto,1y,792,789
+polymarket,2026-12-28,Nat Gas,Commodities,1m,545,364
+polymarket,2026-12-28,Nat Gas,Commodities,1w,420,237
+polymarket,2026-12-28,Nikkei,Equities,1y,155,61
+polymarket,2026-12-28,PUMP,Crypto,1y,1919,132
+polymarket,2026-12-28,S&P 500,Equities,1m,3022,2708
+polymarket,2026-12-28,SOL,Crypto,1m,51542,21381
+polymarket,2026-12-28,SOL,Crypto,1w,912,50
+polymarket,2026-12-28,SOL,Crypto,1y,10654,2380
+polymarket,2026-12-28,SUI,Crypto,1y,375,374
+polymarket,2026-12-28,Silver,Commodities,1m,3327,2046
+polymarket,2026-12-28,Silver,Commodities,1w,2517,1949
+polymarket,2026-12-28,Single stocks,Equities,1m,15899,8152
+polymarket,2026-12-28,Single stocks,Equities,1w,8833,5294
+polymarket,2026-12-28,UNI,Crypto,1y,1918,738
+polymarket,2026-12-28,USD/BRL,FX & Rates,1y,150,3
+polymarket,2026-12-28,USD/JPY,FX & Rates,1y,2992,2155
+polymarket,2026-12-28,USD/KRW,FX & Rates,1y,167,159
+polymarket,2026-12-28,UST Yields,FX & Rates,1y,5642,3263
+polymarket,2026-12-28,WLFI,Crypto,1m,20,10
+polymarket,2026-12-28,WTI Oil,Commodities,1m,8499,7246
+polymarket,2026-12-28,WTI Oil,Commodities,1w,349,109
+polymarket,2026-12-28,WTI Oil,Commodities,1y,30013,4335
+polymarket,2026-12-28,XMR,Crypto,1y,20,20
+polymarket,2026-12-28,XRP,Crypto,1m,3523,1529
+polymarket,2026-12-28,XRP,Crypto,1w,440,117
+polymarket,2026-12-28,XRP,Crypto,1y,6546,4584
+polymarket,2026-12-28,ZEC,Crypto,1y,1881,1475
 predict,2025-12-05,BTC,Crypto,1y,3,2
 predict,2025-12-08,BTC,Crypto,1y,4,2
 predict,2025-12-11,BTC,Crypto,1y,202,101
