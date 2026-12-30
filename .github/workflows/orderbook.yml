@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Sample order books and Hyperliquid outcome volume
+        env:
+          PREDICT_API_KEY: ${{ secrets.PREDICT_API_KEY }}
         run: |
           # Hyperliquid keeps no outcome-market volume history, so it's collected while the job runs
           python -u -m pipeline.hyperliquid --duration 3240 --interval 10 &

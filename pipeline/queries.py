@@ -111,7 +111,7 @@ GROUP BY 1
 """
 
 
-def kalshi_series_daily(start, end, fee_rates=None, series=None):
+def kalshi_series_daily(start, end, fee_rates=None, series=None, events=None):
     """Per-series daily contracts (market_report), cash volume and estimated fees (trade_report).
 
     With `series`, only those series come back, plus one row per day with series '__TOTAL__'
@@ -121,8 +121,18 @@ def kalshi_series_daily(start, end, fee_rates=None, series=None):
     trade_report has one row per trade: cash = yes price (cents) * contracts / 100.
     fees = rate * contracts * P * (1 - P) with the series' rate (default 0.07); P(1-P) is the
     same for either side, so the taker's side doesn't matter.
+
+    `events` ({event ticker: "1h"/"1d"/"1w"}, kalshi_series.event_durations) are the ones whose length
+    differs from their series'; they come back on their own rows, as "KXBTCD|1w".
     """
     rates = fee_rates or {}
+    ev_join, ev_key = "", ""
+    if events:
+        # one string per length keeps thousands of tickers well inside Dune's query-size limit
+        ev = " UNION ALL ".join(f"SELECT event, '|{d}' AS dur FROM UNNEST(split('{','.join(sorted(e for e in events if events[e] == d))}', ',')) AS u(event)"
+                                for d in sorted(set(events.values())))
+        ev_join = f"LEFT JOIN ({ev}) ev ON ev.event = split_part(%s, '-', 1) || '-' || split_part(%s, '-', 2)"
+        ev_key = " || coalesce(ev.dur, '')"
     fee_join = ""
     rate_expr = "0.07"
     if rates:
@@ -131,19 +141,19 @@ def kalshi_series_daily(start, end, fee_rates=None, series=None):
         rate_expr = "coalesce(fr.rate, 0.07)"
     return f"""
 WITH v AS (
-  SELECT date, report_ticker AS series, sum(cast(daily_volume AS double)) AS contracts
-  FROM kalshi.market_report
+  SELECT date, report_ticker{ev_key} AS series, sum(cast(daily_volume AS double)) AS contracts
+  FROM kalshi.market_report mr {ev_join.replace('%s', 'mr.ticker_name')}
   WHERE date >= '{start}' AND date < '{end}'
   GROUP BY 1, 2
 ),
 c AS (
-  SELECT tr.date, split_part(tr.ticker_name, '-', 1) AS series,
+  SELECT tr.date, split_part(tr.ticker_name, '-', 1){ev_key} AS series,
     sum(cast(tr.price AS double) * cast(tr.contracts_traded AS double)) / 100 AS cash,
     sum({rate_expr} * cast(tr.contracts_traded AS double)
         * (cast(tr.price AS double) / 100) * (1 - cast(tr.price AS double) / 100)) AS fees,
     count(*) AS trades
   FROM kalshi.trade_report tr
-  {fee_join}
+  {fee_join} {ev_join.replace('%s', 'tr.ticker_name')}
   WHERE tr.date >= '{start}' AND tr.date < '{end}'
   GROUP BY 1, 2
 )
@@ -164,7 +174,7 @@ WHERE coalesce(v.contracts, 0) > 0 OR coalesce(c.cash, 0) > 0"""
   sum(contracts) AS contracts, sum(cash) AS cash, sum(fees) AS fees, sum(trades) AS trades
 FROM (
   SELECT r.*, k.series IS NOT NULL AS in_scope
-  FROM ({rows}) r LEFT JOIN (VALUES {vals}) AS k(series) ON k.series = r.series
+  FROM ({rows}) r LEFT JOIN (VALUES {vals}) AS k(series) ON k.series = split_part(r.series, '|', 1)
 )
 GROUP BY GROUPING SETS ((d, series, in_scope), (d))
 HAVING grouping(series) = 1 OR in_scope"""

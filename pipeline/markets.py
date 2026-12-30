@@ -153,7 +153,7 @@ def kalshi_classify(series):
 # keyed by the first word of their title ("Bitcoin Up or Down - October 23, 5PM ET").
 # Each key maps to an ASSETS token, or straight to (label, class) for names ASSETS lacks.
 # A new feed or title shows up as an "Other"-class asset and a warning in the refresh log;
-# find its name via the market's oracleQuestionId (graphql.predict.fun) and add it here.
+# find its name via the market's oracleQuestionId (REST GET /v1/markets/oracle/{id}) and add it here.
 PREDICT_FEEDS = {
     "0x0003ef42b4d20a19409a187c39670a6f5be7ce17fc78c290d25eb45bbf769d37": "btc",
     "0x0003543336278a459ac24c2f239ffa36f279cadc71f4babc9f8126c6ff10011d": "eth",

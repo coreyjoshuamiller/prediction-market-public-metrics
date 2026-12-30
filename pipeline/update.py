@@ -9,9 +9,9 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
-from . import concentration, hyperliquid, leaders, pmus, rewards
+from . import concentration, hyperliquid, leaders, longdated, pmus, rewards
 from .dune import run_sql
-from .kalshi_series import build as build_kalshi_series, build_fees as build_kalshi_fees
+from .kalshi_series import build as build_kalshi_series, build_fees as build_kalshi_fees, event_durations
 from .queries import (kalshi_series_daily, poly_activity, poly_fees, poly_rebates_paid, poly_rewards_paid, poly_totals, predict_activity,
                       predict_fee_flows, predict_totals)
 
@@ -212,7 +212,8 @@ def kalshi_window(start, end):
     print(f"kalshi {start} -> {end}")
     series = build_kalshi_series()
     # in-scope series plus a per-day '__TOTAL__' row over all series, both computed in SQL
-    rows = run_sql(kalshi_series_daily(start, end, build_kalshi_fees(), series=list(series)), label=f"kalshi {start}")
+    rows = run_sql(kalshi_series_daily(start, end, build_kalshi_fees(), series=list(series), events=event_durations(series, start)),
+                   label=f"kalshi {start}")
     keep = [{"d": r["d"], "series": r["series"], "contracts": _r(r["contracts"]), "cash": _r(r["cash"]),
              "fees": _r(r["fees"]), "trades": r["trades"]} for r in rows]
     upsert("kalshi", keep, lambda x: str(start) <= x["d"] < str(end))
@@ -348,6 +349,7 @@ def daily(run_leaders=True, today=None):
     kalshi_window(end - timedelta(days=10), end)
     pmus.update(last_n=3)
     predict_daily(today)
+    longdated.daily(today)  # reports its own failures
     try:  # not needed by anything else on the page: don't let it fail the refresh
         update_rewards(today, end - timedelta(days=10))
     except Exception as e:

@@ -343,6 +343,22 @@
   "title": "BNB Directional",
   "category": "Crypto"
  },
+ "KXBNBMAXH": {
+  "asset": "BNB",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will BNB get this hour?",
+  "category": "Crypto"
+ },
+ "KXBNBMINH": {
+  "asset": "BNB",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will BNB get this hour?",
+  "category": "Crypto"
+ },
  "KXBRENT15M": {
   "asset": "Brent Oil",
   "asset_class": "Commodities",
@@ -357,6 +373,14 @@
   "duration": "1d",
   "ctype": "Strike",
   "title": "Brent Oil Daily",
+  "category": "Commodities"
+ },
+ "KXBRENTTHRESHOLD": {
+  "asset": "Brent Oil",
+  "asset_class": "Commodities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Brent daily thresholds",
   "category": "Commodities"
  },
  "KXBTC": {
@@ -381,6 +405,54 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "Bitcoin price Above/below",
+  "category": "Crypto"
+ },
+ "KXBTCMAXH": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will BTC get this hour?",
+  "category": "Crypto"
+ },
+ "KXBTCMINH": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will BTC get this hour?",
+  "category": "Crypto"
+ },
+ "KXBTCRALLY10": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +10%",
+  "category": "Crypto"
+ },
+ "KXBTCRALLY2": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +2%",
+  "category": "Crypto"
+ },
+ "KXBTCRALLY5": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily breakout above +5%",
+  "category": "Crypto"
+ },
+ "KXBTCTHRESHOLD": {
+  "asset": "BTC",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Bitcoin daily thresholds",
   "category": "Crypto"
  },
  "KXCOPPER15M": {
@@ -447,6 +519,22 @@
   "title": "Dogecoin price Above/below",
   "category": "Crypto"
  },
+ "KXDOGEMAXH": {
+  "asset": "DOGE",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will DOGE get this hour?",
+  "category": "Crypto"
+ },
+ "KXDOGEMINH": {
+  "asset": "DOGE",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will DOGE get this hour?",
+  "category": "Crypto"
+ },
  "KXDOT": {
   "asset": "DOT",
   "asset_class": "Crypto",
@@ -485,6 +573,30 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "Ethereum price Above/below",
+  "category": "Crypto"
+ },
+ "KXETHMAXH": {
+  "asset": "ETH",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will ETH get this hour?",
+  "category": "Crypto"
+ },
+ "KXETHMINH": {
+  "asset": "ETH",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will ETH get this hour?",
+  "category": "Crypto"
+ },
+ "KXETHTHRESHOLD": {
+  "asset": "ETH",
+  "asset_class": "Crypto",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Ethereum daily thresholds",
   "category": "Crypto"
  },
  "KXEUROIMF": {
@@ -647,6 +759,14 @@
   "title": "Gold Hourly",
   "category": "Commodities"
  },
+ "KXGOLDTHRESHOLD": {
+  "asset": "Gold",
+  "asset_class": "Commodities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Gold daily thresholds",
+  "category": "Commodities"
+ },
  "KXGOLDVSSILVERD": {
   "asset": "Gold",
   "asset_class": "Commodities",
@@ -687,6 +807,22 @@
   "title": "Hype Directional",
   "category": "Crypto"
  },
+ "KXHYPEMAXH": {
+  "asset": "HYPE",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will HYPE get this hour?",
+  "category": "Crypto"
+ },
+ "KXHYPEMINH": {
+  "asset": "HYPE",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will HYPE get this hour?",
+  "category": "Crypto"
+ },
  "KXINX": {
   "asset": "S&P 500",
   "asset_class": "Equities",
@@ -717,6 +853,14 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "S&P500 hourly",
+  "category": "Financials"
+ },
+ "KXINXTHRESHOLD": {
+  "asset": "S&P 500",
+  "asset_class": "Equities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "S&P 500 daily thresholds",
   "category": "Financials"
  },
  "KXINXU": {
@@ -863,6 +1007,22 @@
   "title": "NEAR Directional",
   "category": "Crypto"
  },
+ "KXNEARMAXH": {
+  "asset": "NEAR",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will NEAR get this hour?",
+  "category": "Crypto"
+ },
+ "KXNEARMINH": {
+  "asset": "NEAR",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will NEAR get this hour?",
+  "category": "Crypto"
+ },
  "KXNKY": {
   "asset": "Nikkei",
   "asset_class": "Equities",
@@ -983,6 +1143,14 @@
   "title": "Silver Hourly",
   "category": "Commodities"
  },
+ "KXSILVERTHRESHOLD": {
+  "asset": "Silver",
+  "asset_class": "Commodities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "Silver daily thresholds",
+  "category": "Commodities"
+ },
  "KXSOL": {
   "asset": "SOL",
   "asset_class": "Crypto",
@@ -1013,6 +1181,22 @@
   "duration": "1h",
   "ctype": "Range",
   "title": "SOL Range",
+  "category": "Crypto"
+ },
+ "KXSOLMAXH": {
+  "asset": "SOL",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will SOL get this hour?",
+  "category": "Crypto"
+ },
+ "KXSOLMINH": {
+  "asset": "SOL",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will SOL get this hour?",
   "category": "Crypto"
  },
  "KXSX5ED": {
@@ -1061,6 +1245,22 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "TON Directional",
+  "category": "Crypto"
+ },
+ "KXTONMAXH": {
+  "asset": "TON",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will TON get this hour?",
+  "category": "Crypto"
+ },
+ "KXTONMINH": {
+  "asset": "TON",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will TON get this hour?",
   "category": "Crypto"
  },
  "KXUSDBRLAD": {
@@ -1367,6 +1567,14 @@
   "title": "WTI Hourly",
   "category": "Commodities"
  },
+ "KXWTITHRESHOLD": {
+  "asset": "WTI Oil",
+  "asset_class": "Commodities",
+  "duration": "1d",
+  "ctype": "Strike",
+  "title": "WTI daily thresholds",
+  "category": "Commodities"
+ },
  "KXXLM": {
   "asset": "XLM",
   "asset_class": "Crypto",
@@ -1407,6 +1615,22 @@
   "title": "XRP Price above/below",
   "category": "Crypto"
  },
+ "KXXRPMAXH": {
+  "asset": "XRP",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will XRP get this hour?",
+  "category": "Crypto"
+ },
+ "KXXRPMINH": {
+  "asset": "XRP",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will XRP get this hour?",
+  "category": "Crypto"
+ },
  "KXZEC": {
   "asset": "ZEC",
   "asset_class": "Crypto",
@@ -1437,6 +1661,22 @@
   "duration": "1h",
   "ctype": "Strike",
   "title": "Zcash Directional",
+  "category": "Crypto"
+ },
+ "KXZECMAXH": {
+  "asset": "ZEC",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How high will ZEC get this hour?",
+  "category": "Crypto"
+ },
+ "KXZECMINH": {
+  "asset": "ZEC",
+  "asset_class": "Crypto",
+  "duration": "1h",
+  "ctype": "Strike",
+  "title": "How low will ZEC get this hour?",
   "category": "Crypto"
  },
  "NASDAQ100": {

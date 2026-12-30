@@ -1,29 +1,48 @@
-"""predict.fun's public GraphQL API (the website's own backend; no key needed) and EVM address
-checksums, which its account lookups require.
+"""predict.fun's official REST API and EVM address checksums.
 
 Used for order-book snapshots of the live 15m Up/Down markets and for leaderboard names. Volume
 and trades come from Dune instead (see queries.predict_activity).
+
+Reads PREDICT_API_KEY from the environment, falling back to the repo's .env file. Mainnet needs
+the key (https://developers.predict.fun); set PREDICT_API=https://api-testnet.predict.fun/v1 to
+check response shapes on testnet without one. Spec: https://api-testnet.predict.fun/spec
 """
-import time
+import os
+import urllib.error
 
-from .net import post_json
+from .net import get_json
 
-GRAPHQL = "https://graphql.predict.fun/graphql"
+API = os.environ.get("PREDICT_API", "https://api.predict.fun/v1")
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+UA = "pm-metrics-dashboard/1.0"  # says what this is; Cloudflare rejects urllib's default (error 1010)
 
 
-def gql(query, variables=None, retries=3):
-    delay = 1.0
-    for attempt in range(retries):
-        try:
-            r = post_json(GRAPHQL, {"query": query, "variables": variables or {}}, timeout=30)
-            if r.get("errors"):
-                raise RuntimeError(f"predict.fun GraphQL: {r['errors'][0].get('message')}")
-            return r["data"]
-        except Exception:
-            if attempt == retries - 1:
-                raise
-            time.sleep(delay)
-            delay *= 2
+def _key():
+    k = os.environ.get("PREDICT_API_KEY")
+    if not k:
+        env = os.path.join(ROOT, ".env")
+        if os.path.exists(env):
+            for line in open(env):
+                if line.startswith("PREDICT_API_KEY="):
+                    k = line.split("=", 1)[1].strip()
+    return k
+
+
+def rest(path, retries=2, timeout=10):
+    """GET <API><path> and return its `data`, or None on a 404 (no such market, book or account).
+    Retries and timeout are short so a slow API can't hold up a sample of the other venues."""
+    h = {"User-Agent": UA}
+    k = _key()
+    if k:
+        h["x-api-key"] = k
+    elif "testnet" not in API:
+        raise RuntimeError("PREDICT_API_KEY not set (env var or .env)")
+    try:
+        return get_json(f"{API}{path}", headers=h, retries=retries, timeout=timeout)["data"]
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
 
 
 # --- Keccak-256 (the pre-NIST padding Ethereum uses; hashlib.sha3_256 differs) -------------

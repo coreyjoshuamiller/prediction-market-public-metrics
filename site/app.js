@@ -6,7 +6,7 @@
   const state = {
     range: 90, gran: "day", group: "market", cls: "", measure: "notional",
     lbPlatform: "polymarket", lbWindow: "7d", obAsset: "BTC", obRes: "recent", obSide: "both", obBand: 2,
-    concWindow: "30d", concScale: "log", concVenue: "polymarket", feeBasis: "gross", rewardGran: "week",
+    concWindow: "30d", concScale: "log", concVenue: "polymarket", feeBasis: "gross", rewardGran: "week", longVenue: "all",
   };
   const PREF_KEY = "stpm-prefs";
   try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) {}
@@ -21,6 +21,7 @@
   // ~20 series, past the 8 base hues, so the palette extends to 3 tones of each hue (24 slots).
   const OTHER_MAX = 0.03;
   const PALETTE_SIZE = 24;
+  const FEW = 5; // a split with this few values (duration, class, type) lists them all
   const PLATFORMS = { polymarket: "Polymarket Intl", polymarket_us: "Polymarket US", kalshi: "Kalshi", predict: "Predict.fun", hyperliquid: "Hyperliquid" };
   // venues with volume history (Polymarket US has no order-book or trader data)
   const VENUES = ["polymarket", "polymarket_us", "kalshi", "predict", "hyperliquid"];
@@ -31,7 +32,7 @@
   const VENUE_COLOR = { polymarket: "--poly", polymarket_us: "--poly-us", kalshi: "--kalshi", predict: "--predict", hyperliquid: "--hyperliquid" };
   const venueColor = (p) => css(VENUE_COLOR[p]);
   const hasVenue = (p) => !!M?.[p]?.series;
-  // first day a venue had any short-term price volume (Polymarket US only listed BTC Up/Down on 2026-09-22)
+  // first day a venue had any short-term price volume (Polymarket US listed its first Up/Down markets on 2026-09-22)
   const firstScopeCache = {};
   function firstScopeIdx(p) {
     if (p in firstScopeCache) return firstScopeCache[p];
@@ -167,10 +168,11 @@
         tot[k] = (tot[k] || 0) + v;
       }
       const all = Object.values(tot).reduce((a, b) => a + b, 0);
+      const otherMax = Object.keys(tot).length <= FEW ? 0 : OTHER_MAX;
       let rest = all;
       for (const [k, v] of Object.entries(tot).sort((a, b) => b[1] - a[1])) {
-        if (!all || rest / all <= OTHER_MAX || keep.size >= PALETTE_SIZE) break;
-        if (v > 0) keep.add(k);
+        if (!all || rest / all <= otherMax || keep.size >= PALETTE_SIZE) break;
+        if (v > 0 && k !== "Other") keep.add(k); // a class really named "Other" joins the remainder
         rest -= v;
       }
     }
@@ -229,7 +231,7 @@
       },
       xAxis: {
         type: "category", axisLine: { lineStyle: { color: axis } }, axisTick: { show: false },
-        axisLabel: { color: muted, fontSize: 11, hideOverlap: true },
+        axisLabel: { color: muted, fontSize: 11, hideOverlap: true, formatter: (v) => String(v).replace(" (partial)", "\n(partial)") },
       },
       yAxis: {
         type: "value", splitLine: { lineStyle: { color: grid, width: 1 } },
@@ -249,7 +251,7 @@
       const sum = shown.filter((p) => p.seriesType === "bar").reduce((a, p) => a + p.value, 0);
       const muted = css("--text-secondary");
       const rows = shown.map((p) => {
-        const share = pct && sum && p.seriesType === "bar" ? `${((p.value / sum) * 100).toFixed(1)}%` : "";
+        const share = pct && sum && p.seriesType === "bar" ? fmtShare((p.value / sum) * 100) : "";
         return `<div style="display:flex;align-items:center;gap:8px;min-width:190px">
             <span style="width:12px;height:2px;background:${p.color};flex:none;border-radius:1px"></span>
             <b style="font-variant-numeric:tabular-nums">${valueFmt(p.value)}</b>
@@ -293,6 +295,42 @@
     return { fig, el };
   }
 
+  // series switched off in a chart's legend, kept when the page filters redraw it
+  const off = {};
+  // the given series names still on; if none would be left, all come back on
+  function visibleOf(name, names) {
+    const hidden = off[name];
+    if (!hidden) return names;
+    const on = names.filter((n) => !hidden.has(n));
+    if (on.length) return on;
+    names.forEach((n) => hidden.delete(n));
+    return names;
+  }
+
+  // Apply the legend's choices to the option. ECharts ignores them unless a legend component exists, so there is a hidden one.
+  function applyVisible(name, cfg, option) {
+    const names = option.series.filter((s) => !s.noLegend).map((s) => s.name);
+    const on = new Set(visibleOf(name, names));
+    option.legend = { show: false, selected: Object.fromEntries(names.map((n) => [n, on.has(n)])) };
+    const shown = option.series.filter((s) => s.noLegend || on.has(s.name));
+    if (option.series.some((s) => s.roundTop)) roundTops(option.series, shown);
+    if (cfg.fitAxis) option.yAxis.max = cfg.fitAxis(shown.map((s) => s.data.map(rawVal)));
+    return shown;
+  }
+
+  // labels at the ends of lines: stack any that would collide upwards, so none lands on the x-axis
+  function spreadEndLabels(ch, series) {
+    const labels = series.filter((s) => s.endLabel?.show).map((s) => {
+      const last = s.data.filter((v) => v != null).pop();
+      return last == null ? null : { name: s.name, y: ch.convertToPixel({ yAxisIndex: 0 }, last) };
+    }).filter(Boolean).sort((a, b) => b.y - a.y);
+    if (!labels.length) return;
+    let limit = ch.convertToPixel({ yAxisIndex: 0 }, 0) - 4;
+    const offset = {};
+    for (const l of labels) { const y = Math.min(l.y, limit); offset[l.name] = [0, y - l.y]; limit = y - 13; }
+    ch.setOption({ series: labels.map((l) => ({ name: l.name, endLabel: { offset: offset[l.name] } })) });
+  }
+
   function renderChart(name, cfg, option, table) {
     const { fig, el } = card(name, cfg);
     const empty = $(".empty", el);
@@ -308,31 +346,41 @@
     if (empty) el.innerHTML = "";
     let ch = charts[name];
     if (!ch || ch.getDom() !== el) { ch = charts[name] = echarts.init(el, null, { renderer: "canvas" }); }
+    const shown = applyVisible(name, cfg, option);
     ch.setOption(option, { notMerge: true });
-    renderLegend(fig, ch, option);
+    spreadEndLabels(ch, shown);
+    renderLegend(fig, option, (series) => {
+      const hidden = (off[name] ||= new Set());
+      if (!hidden.delete(series)) hidden.add(series);
+      if (cfg.redraw) return cfg.redraw();
+      const now = applyVisible(name, cfg, option);
+      ch.setOption({ legend: option.legend, yAxis: { max: option.yAxis.max ?? null }, series: option.series });
+      spreadEndLabels(ch, now);
+      $$(".legend button", fig).forEach((b) => b.setAttribute("aria-pressed", String(option.legend.selected[b.dataset.series])));
+    });
     renderTable(fig, table);
   }
 
-  function renderLegend(fig, ch, option) {
+  function renderLegend(fig, option, toggle) {
     const box = $(".legend", fig);
+    const focused = box.contains(document.activeElement) ? document.activeElement.dataset.series : null;
     box.innerHTML = "";
     const series = option.series.filter((s) => !s.noLegend);
     if (series.length < 2) return;
     for (const s of series) {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-pressed", "true");
+      b.dataset.series = s.name;
+      b.title = "Show or hide in this chart";
+      b.setAttribute("aria-pressed", String(option.legend.selected[s.name]));
       const sw = document.createElement("span");
       sw.className = "key";
       sw.style.background = s.itemStyle?.color || s.lineStyle?.color;
       if (s.type === "line") { sw.style.height = "2px"; sw.style.width = "12px"; sw.style.borderRadius = "1px"; }
       b.append(sw, document.createTextNode(s.name));
-      b.addEventListener("click", () => {
-        const on = b.getAttribute("aria-pressed") !== "true";
-        b.setAttribute("aria-pressed", String(on));
-        ch.dispatchAction({ type: on ? "legendSelect" : "legendUnSelect", name: s.name });
-      });
+      b.addEventListener("click", () => toggle(s.name));
       box.appendChild(b);
+      if (s.name === focused) b.focus({ preventScroll: true }); // a redraw rebuilds the buttons
     }
   }
 
@@ -362,15 +410,23 @@
     lineStyle: { width: 2, color, cap: "round", join: "round" }, itemStyle: { color, borderColor: css("--surface-1"), borderWidth: 2 },
     ...extra,
   });
-  // round the data-end of the top segment of each stacked column
-  function roundTops(series) {
-    const n = series[0]?.data.length || 0;
+  // round the data-end of the top visible segment of each stacked column
+  function roundTops(series, shown = series) {
+    const bars = series.filter((s) => s.type === "bar"), on = new Set(shown);
+    const n = bars[0]?.data.length || 0;
     for (let i = 0; i < n; i++) {
-      for (let j = series.length - 1; j >= 0; j--) {
-        const v = series[j].data[i];
-        if (v) { series[j].data[i] = { value: v, itemStyle: { borderRadius: [4, 4, 0, 0] } }; break; }
+      let top = true;
+      for (let j = bars.length - 1; j >= 0; j--) {
+        const v = bars[j].data[i];
+        if (!rawVal(v)) continue;
+        const isTop = top && on.has(bars[j]);
+        if (isTop) top = false;
+        if (isTop || typeof v === "object") {
+          bars[j].data[i] = { value: rawVal(v), itemStyle: { ...v.itemStyle, borderRadius: isTop ? [4, 4, 0, 0] : 0 } };
+        }
       }
     }
+    bars.forEach((s) => { s.roundTop = true; });
     return series;
   }
   const rawVal = (v) => (v && typeof v === "object" ? v.value : v);
@@ -514,8 +570,158 @@
     renderChart(totalsChart, { title: totalsTitle, note }, opt2,
       { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtUsd(scope[p][i]))]) });
   }
+  // ---------- Up/Down volume across venues ----------
+  // Up/Down markets only, stacked by venue, each segment labelled with its share of the bar
+  function renderUpDownStack(tf, { id, key, title, note, venues, startIdx = () => 0 }) {
+    const nb = tf.buckets.length;
+    const vol = {};
+    for (const p of venues.filter(hasVenue)) {
+      const arr = new Array(nb).fill(0);
+      const i0 = startIdx(p);
+      for (const s of M[p].series) {
+        if (s.ctype !== "Up/Down" || !inClass(s)) continue;
+        const vals = s[key] || [];
+        for (const i of tf.idx) if (i >= i0) arr[tf.dayToBucket[i]] += vals[i] || 0;
+      }
+      if (arr.some((v) => v > 0)) vol[p] = arr;
+    }
+    renderShareStack(tf, { id, title, note: note + (state.cls ? ` · ${state.cls}` : ""),
+      parts: Object.keys(vol).map((p) => ({ name: PLATFORMS[p], color: venueColor(p), vals: vol[p] })),
+      empty: "<strong>Nothing for this selection</strong><span>No venue lists Up/Down markets in this asset class.</span>" });
+  }
+
+  // Stacked bars where every part is labelled with its share of the bar, plus a table of amounts and shares.
+  // parts: [{name, color, vals: [per bucket], label?: text color}]; lead: the part the note names (default the largest)
+  // Parts switched off in the legend leave the totals, shares and table too.
+  function renderShareStack(tf, args) {
+    const { id, title, note, parts, empty, lead } = args;
+    const nb = tf.buckets.length;
+    const every = parts.filter((p) => p.vals.some((v) => v > 0));
+    const on = new Set(visibleOf(id, every.map((p) => p.name)));
+    const shown = every.filter((p) => on.has(p.name));
+    const tot = tf.buckets.map((_, i) => shown.reduce((a, p) => a + p.vals[i], 0));
+    const share = (p, i) => (tot[i] ? (p.vals[i] / tot[i]) * 100 : null);
+    // labels only where each bar has room for one (tooltip and table always give every share)
+    const width = $(`figure[data-chart="${id}"]`)?.clientWidth || 800;
+    const showLabels = (width - 80) / nb >= 30, tallest = Math.max(...tot);
+    const opt = baseOption();
+    opt.xAxis.data = bucketLabels(tf);
+    opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
+    opt.tooltip.formatter = tooltipFormatter(fmtUsd, { pct: true });
+    opt.series = markPartial(roundTops(every.map((p) => ({
+      ...barSeries(p.name, p.vals.map((v) => v || null), p.color),
+      barMaxWidth: 40, barMinHeight: 5, // a part at 0.1% of the bar would otherwise be invisible
+      label: {
+        show: showLabels, position: "inside", fontSize: 10, color: p.label || "#fff",
+        formatter: (x) => { const sh = share(p, x.dataIndex); return sh >= 12 && p.vals[x.dataIndex] > tallest * 0.04 ? `${Math.round(sh)}%` : ""; },
+      },
+    }))), tf);
+    const sum = (p) => sumRange(p.vals, 0, nb - 1);
+    const all = sumRange(tot, 0, nb - 1);
+    const top = shown.find((p) => p.name === lead) || (shown.length ? shown.reduce((a, p) => (sum(p) > sum(a) ? p : a)) : null);
+    renderChart(id, {
+      title, empty: shown.length ? null : empty, redraw: () => renderShareStack(tf, args),
+      note: `${note}${top ? ` · ${fmtUsd(all)} ${shown.length < every.length ? "selected" : "in range"}, ${top.name} ${fmtShare((sum(top) / all) * 100)}` : ""}`,
+    }, opt, {
+      cols: ["Period", ...shown.flatMap((p) => [p.name, "%"]), "Total"],
+      rows: tf.buckets.map((b, i) => [b, ...shown.flatMap((p) => [fmtUsd(p.vals[i]), fmtShare(share(p, i))]), fmtUsd(tot[i])]),
+    });
+  }
+  const renderUpDown = (tf) =>
+    renderUpDownStack(tf, { id: "updown-venues", key: state.measure, title: "Up/Down volume by venue", note: measureLabel(), venues: VENUES });
+
   const renderShare = (tf) =>
     renderShareLines(tf, state.measure, "share", "Share of platform volume", "totals", "Short-term price volume by venue", measureLabel());
+
+  // ---------- longer-dated price markets, next to the short-term ones ----------
+  const HORIZONS = [["1d", "Up to a day"], ["1w", "Weekly"], ["1m", "Monthly"], ["1y", "Over a month"]];
+  // dark or white text, whichever reads better on a #rrggbb fill
+  const inkOn = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#111" : "#fff";
+  };
+  const horizonColor = (h) => (h === "1d" ? css("--other") : css(`--band-${{ "1w": 1, "1m": 2, "1y": 3 }[h]}`));
+
+  function renderLong(tf) {
+    if (!M.long) return;
+    setPressed("#f-long-venue", state.longVenue);
+    const nb = tf.buckets.length, venues = VENUES.filter((p) => hasVenue(p) && M.long[p]);
+    const add = (out, s) => { const v = s[state.measure] || []; for (const i of tf.idx) out[tf.dayToBucket[i]] += v[i] || 0; return out; };
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    const none = () => new Array(nb).fill(0);
+    // volume per venue and horizon; "1d" is everything in the sections above
+    const vol = {};
+    for (const p of venues) {
+      vol[p] = Object.fromEntries(HORIZONS.map(([h]) => [h, none()]));
+      M[p].series.filter(inClass).forEach((s) => add(vol[p]["1d"], s));
+      M.long[p].filter(inClass).forEach((s) => add(vol[p][s.hz], s));
+    }
+    const picked = state.longVenue === "all" ? venues : venues.filter((p) => p === state.longVenue);
+    const over = (ps, h) => tf.buckets.map((_, i) => ps.reduce((a, p) => a + vol[p][h][i], 0));
+    const longer = HORIZONS.slice(1);
+    const longOf = (p) => tf.buckets.map((_, i) => longer.reduce((a, [h]) => a + vol[p][h][i], 0));
+    const who = state.longVenue === "all" ? "All venues" : PLATFORMS[state.longVenue];
+    const cls = state.cls ? ` · ${state.cls}` : "";
+    const empty = `<strong>No longer-dated volume for this selection</strong><span>Try another venue, range or asset class.</span>`;
+
+    const tots = Object.fromEntries(HORIZONS.map(([h]) => [h, sum(over(picked, h))]));
+    const all = sum(Object.values(tots)), longTot = all - tots["1d"];
+    const pct = (v) => fmtShare(all ? (v / all) * 100 : null);
+    drawTiles($("#long-tiles"), [
+      { label: "Longer-dated, all", value: fmtUsd(longTot), note: `${pct(longTot)} of ${fmtUsd(all)} in price markets · last ${state.range} days` },
+      ...HORIZONS.map(([h, name]) => ({ label: name, key: horizonColor(h), value: fmtUsd(tots[h]), note: `${pct(tots[h])} of price markets · ${who}` })),
+    ]);
+
+    const parts = (ps, hs) => hs.map(([h, name]) => ({ name, color: horizonColor(h), vals: over(ps, h), label: inkOn(horizonColor(h)) }));
+    renderShareStack(tf, { id: "long-all", title: `All price markets by length: ${who}`, note: measureLabel() + cls, parts: parts(picked, HORIZONS), lead: "Up to a day", empty });
+    renderShareStack(tf, { id: "long-horizon", title: `Longer-dated only: ${who}`, note: measureLabel() + cls, parts: parts(picked, longer), empty });
+    renderShareStack(tf, { id: "long-venue", title: "Longer-dated volume by venue", note: measureLabel() + cls, empty,
+      parts: venues.map((p) => ({ name: PLATFORMS[p], color: venueColor(p), vals: longOf(p) })) });
+
+    // which assets: the five largest over the range, the rest together
+    const byAsset = {};
+    for (const p of picked) for (const s of M.long[p].filter(inClass)) add(byAsset[s.asset] ||= none(), s);
+    const names = Object.keys(byAsset).filter((a) => a !== "Other").sort((a, b) => sum(byAsset[b]) - sum(byAsset[a]));
+    const rest = [...names.slice(5), "Other"].filter((a) => byAsset[a]);
+    // each asset's usual color where it's free, so two never share one
+    const used = new Set(), slot = {};
+    for (const a of names.slice(0, 5)) {
+      let i = Math.max(0, M.order.asset.indexOf(a)) % 8;
+      while (used.has(i)) i = (i + 1) % 8;
+      used.add(i); slot[a] = i;
+    }
+    renderShareStack(tf, { id: "long-asset", title: `Longer-dated volume by asset: ${who}`, note: measureLabel() + cls, empty,
+      parts: [...names.slice(0, 5).map((a) => ({ name: a, color: paletteColor(slot[a]), vals: byAsset[a] })),
+        { name: "Other", color: css("--other"), vals: tf.buckets.map((_, i) => rest.reduce((x, a) => x + byAsset[a][i], 0)) }] });
+
+    // how much of each venue's price-market volume is longer-dated
+    const opt = baseOption();
+    opt.xAxis.data = bucketLabels(tf); opt.xAxis.boundaryGap = false;
+    opt.yAxis.axisLabel.formatter = (v) => `${v}%`;
+    opt.tooltip.formatter = tooltipFormatter(fmtShare, { total: false });
+    opt.grid.right = 60;
+    const shares = Object.fromEntries(venues.map((p) => {
+      const from = firstScopeIdx(p); // before a venue listed short-term markets the share is 100% by definition
+      const first = from > tf.last ? Infinity : tf.dayToBucket[from] ?? 0, l = longOf(p);
+      return [p, l.map((v, i) => (i >= first && v + vol[p]["1d"][i] ? +((v / (v + vol[p]["1d"][i])) * 100).toFixed(4) : null))];
+    }));
+    opt.series = venues.map((p) => lineSeries(PLATFORMS[p], shares[p], venueColor(p),
+      { endLabel: { show: true, formatter: (x) => fmtShare(x.value), color: css("--text-secondary"), fontSize: 11 } }));
+    renderChart("long-share", { title: "Markets longer than a day: % of each venue's price-market volume", note: `The rest is markets of a day or less · ${measureLabel()}${cls}` }, opt,
+      { cols: ["Period", ...venues.map((p) => PLATFORMS[p])], rows: tf.buckets.map((b, i) => [b, ...venues.map((p) => fmtShare(shares[p][i]))]) });
+
+    // totals for the range: every venue x horizon, with its share of the venue's price markets
+    const line = (name, ps) => {
+      const v = HORIZONS.map(([h]) => sum(over(ps, h))), t = sum(v), l = t - v[0];
+      const cell = (x) => [fmtUsd(x), fmtShare(t ? (x / t) * 100 : null)];
+      return [name, ...v.flatMap(cell), ...cell(l), fmtUsd(t)];
+    };
+    const box = $("#long-table");
+    box.innerHTML = `<div class="table-view" style="display:block;max-height:none"></div>`;
+    renderTable(box, { cols: ["Venue", ...HORIZONS.flatMap(([, n]) => [n, "%"]), "All longer-dated", "%", "All price markets"],
+      rows: [...venues.map((p) => line(PLATFORMS[p], [p])), line("All venues", venues)] });
+    $("table", box).rows[venues.length + 1].style.fontWeight = "600";
+  }
 
   // ---------- fees ----------
   const FEE_BASIS = {
@@ -557,6 +763,7 @@
     drawTiles($("#fee-tiles"), tiles);
     renderStacks(tf, "fee", feeKey, (p) => `${word} · ${net ? NET_BASIS[p] : FEE_BASIS[p]}`, "fees", venues);
     renderShareLines(tf, feeKey, "fee-share", "Share of platform fees", "fee-totals", "Short-term price fees by venue", word, venues, firstFeeIdx);
+    renderUpDownStack(tf, { id: "updown-fees", key: feeKey, title: `Up/Down ${word.toLowerCase()} by venue`, note: word, venues: FEE_VENUES, startIdx: firstFeeIdx });
   }
 
   // ---------- liquidity rewards ----------
@@ -1026,6 +1233,12 @@
     return d;
   }
 
+  // round an axis top up to 1, 2, 2.5 or 5 × a power of ten
+  function niceCeil(v) {
+    const e = Math.pow(10, Math.floor(Math.log10(v)));
+    return [1, 2, 2.5, 5, 10].map((m) => m * e).find((x) => x >= v);
+  }
+
   // ---------- liquidity ----------
   const BANDS = [1, 2, 5];
   const OB_VENUES = ["polymarket", "kalshi", "predict", "hyperliquid"];
@@ -1051,28 +1264,30 @@
     const iso = (t) => new Date(t * 1000).toISOString().slice(0, 16);
     const platColor = venueColor;
     const depthKey = (c) => `${state.obSide}_${c}c_usd`;
-    const maxOf = (arr) => Math.max(0, ...(arr || []).filter((v) => v != null));
     const pair = {};
-    let yMaxTop = 0, yMaxDepth = 0;
-    for (const p of OB_VENUES) {
-      pair[p] = block[`${p}|${state.obAsset}`];
-      if (pair[p]) {
-        yMaxTop = Math.max(yMaxTop, maxOf(pair[p].bid_usd), maxOf(pair[p].ask_usd));
-        yMaxDepth = Math.max(yMaxDepth, ...BANDS.map((c) => maxOf(pair[p][depthKey(c)])));
-      }
-    }
+    for (const p of OB_VENUES) pair[p] = block[`${p}|${state.obAsset}`];
+    // Each chart gets its own axis: venues differ ~100x in typical depth, and one quote can be
+    // 100x a venue's norm, so the axis tops out at the 99th percentile and rare spikes run off the top
+    // (tooltip and table keep the real values).
+    const axisTop = (arrays) => {
+      const xs = arrays.flatMap((a) => (a || []).filter((v) => v != null)).sort((a, b) => a - b);
+      if (!xs.length) return { max: null, clipped: false };
+      const max = xs[xs.length - 1], p99 = xs[Math.floor((xs.length - 1) * 0.99)];
+      return max > p99 * 1.5 && p99 > 0 ? { max: p99 * 1.15, clipped: true } : { max: max * 1.05 || null, clipped: false };
+    };
+    const fitAxis = (arrays) => { const { max } = axisTop(arrays); return max ? niceCeil(max) : null; };
     const noData = `<strong>No snapshots yet</strong><span>The collector samples every minute. Charts fill in as data accumulates.</span>`;
-    const timeOpt = (d, yMax) => {
+    const timeOpt = (d, top) => {
       const opt = baseOption();
       opt.xAxis.data = d.t.map(tsFmt); opt.xAxis.boundaryGap = false;
-      opt.yAxis.max = Math.ceil(yMax * 1.05) || null;
+      if (top.max) opt.yAxis.max = niceCeil(top.max);
       opt.yAxis.axisLabel.formatter = (v) => fmtUsd(v);
       opt.tooltip.formatter = tooltipFormatter(fmtUsd, { total: false });
       opt.dataZoom = [{ type: "inside" }];
       return opt;
     };
 
-    const notListed = (p) => `<strong>No ${state.obAsset} 15m market on ${PLATFORMS[p]}</strong><span>It lists 15-minute ${p === "hyperliquid" ? "strike" : "Up/Down"} markets on ${OB_ASSETS[p].join(", ")}.</span>`;
+    const notListed = (p) => `<strong>No ${state.obAsset} 15m market on ${PLATFORMS[p]}</strong><span>It lists 15-minute Up/Down markets on ${OB_ASSETS[p].join(", ")}.</span>`;
     for (const p of OB_VENUES) {
       const d = pair[p];
       const missing = OB_ASSETS[p] && !OB_ASSETS[p].includes(state.obAsset) ? notListed(p) : noData;
@@ -1080,9 +1295,10 @@
       const topTitle = `${PLATFORMS[p]}: $ at best bid / best offer`;
       if (!d) renderChart(`ob-top-${p}`, { title: topTitle, keyColor: platColor(p), empty: missing });
       else {
-        const opt = timeOpt(d, yMaxTop);
+        const top = axisTop([d.bid_usd, d.ask_usd]);
+        const opt = timeOpt(d, top);
         opt.series = [lineSeries("Bid (buy Up)", d.bid_usd, css("--series-1")), lineSeries("Offer (sell Up)", d.ask_usd, css("--series-2"))];
-        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per} · same scale`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-top-${p}`, { title: topTitle, note: `${state.obAsset} 15m · median per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p), fitAxis }, opt,
           { cols: ["Time (UTC)", "Bid $", "Offer $"], rows: d.t.map((t, i) => [iso(t), fmtUsd(d.bid_usd[i]), fmtUsd(d.ask_usd[i])]) });
       }
       // depth within 1/2/5c of the midpoint, one line per band
@@ -1090,9 +1306,10 @@
       const hasDepth = d && BANDS.some((c) => (d[depthKey(c)] || []).some((v) => v != null));
       if (!hasDepth) renderChart(`ob-depth-${p}`, { title: depthTitle, keyColor: platColor(p), empty: missing });
       else {
-        const opt = timeOpt(d, yMaxDepth);
+        const top = axisTop(BANDS.map((c) => d[depthKey(c)]));
+        const opt = timeOpt(d, top);
         opt.series = BANDS.map((c, i) => lineSeries(`Within ${c}¢`, d[depthKey(c)], css(`--band-${i + 1}`)));
-        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}`, keyColor: platColor(p) }, opt,
+        renderChart(`ob-depth-${p}`, { title: depthTitle, note: `${state.obAsset} 15m · ${SIDE_LABEL[state.obSide]} · per ${per}${top.clipped ? " · rare spikes cut off" : ""}`, keyColor: platColor(p), fitAxis }, opt,
           { cols: ["Time (UTC)", ...BANDS.map((c) => `≤${c}¢ $`)], rows: d.t.map((t, i) => [iso(t), ...BANDS.map((c) => fmtUsd(d[depthKey(c)][i]))]) });
       }
     }
@@ -1156,25 +1373,28 @@
     renderTiles(tf);
     renderVolume(tf);
     renderTraders(tf);
+    renderUpDown(tf);
     renderShare(tf);
     renderFees(tf);
+    renderLong(tf);
     renderRewards();
     renderConcentration();
   }
 
   function renderNotes() {
     $("#notes").innerHTML = `
-      <p><b>Scope.</b> Markets that settle on a financial price within one day: Polymarket Up/Down (5m, 15m, 1h, 4h, daily), “above X” strike ladders (hourly and daily), price-range and same-day “reach / dip to” markets; Kalshi 15-minute Up/Down plus hourly and daily above/below and range series; every Predict.fun Up/Down market (5m, 15m, 1h, daily); Hyperliquid outcome markets on a price that settle within a day of listing: its own daily “above X” and price-range markets, and strike markets listed by other deployers on its exchange. Covers crypto, equity indices and single stocks, commodities, and FX and Treasury yields. Weekly, monthly and longer-dated markets are excluded.</p>
+      <p><b>Scope.</b> Markets that settle on a financial price within one day: Polymarket Up/Down (5m, 15m, 1h, 4h, daily), “above X” strike ladders (hourly and daily), price-range and same-day “reach / dip to” markets; Kalshi 15-minute Up/Down plus hourly and daily above/below and range markets; every Predict.fun Up/Down market (5m, 15m, 1h, daily); Hyperliquid outcome markets on a price that settle within a day of listing: its own daily Up/Down and price-range markets, and the Up/Down and strike markets other deployers list on its exchange. Covers crypto, equity indices and single stocks, commodities, and FX and Treasury yields. Weekly, monthly and longer-dated markets are kept out of every section except “Longer-dated price markets”. Kalshi lists hourly, daily and week-long events inside one series (its Bitcoin above/below series has all three), so each event is placed by Kalshi's own hourly, daily or weekly label, and by how long it ran where it has none. Its hourly S&amp;P 500 and Nasdaq markets count as hourly although they list the afternoon before.</p>
+      <p><b>Longer-dated price markets.</b> Markets on the same kinds of prices that run for more than a day: “What price will Bitcoin hit in December?”, weekly and monthly closes and ranges, year-end levels, all-time highs, “when will BTC hit $150K”. <i>Weekly</i> covers one week (Friday to Friday on Kalshi), <i>Monthly</i> one calendar month, and <i>Over a month</i> everything longer, including quarterly, yearly and “before 2027” markets. They're sorted by how the market is worded on Polymarket and Predict.fun, by series and event on Kalshi and by symbol on Polymarket US; on Hyperliquid, by the time from listing to expiry (up to 8 days, up to 32 days, longer). A market counts under its full term, however close to expiry it traded. Kalshi's “after economic events” markets, a price right after a Fed decision or CPI release and usually listed weeks ahead, count as Monthly. Central-bank decisions, economic data, retail gasoline, GPU rental prices, and token or company valuations (FDV, IPO market cap) are left out, as none is a traded price. Single stocks are grouped together. Hyperliquid's figures before December 16, 2026 are rebuilt from saved 24-hour volumes, so days are approximate. Predict.fun's daily “above X” markets, about $21M in March 2026, are in neither group. Volume only: fees and traders aren't tracked for these.</p>
       <p><b>Volume.</b> <i>Notional</i> counts contracts traded, each paying $1 if it wins. For Polymarket and Predict.fun that's shares on the taker side of each fill; for Kalshi it's contracts from Kalshi's daily market report. <i>Cash</i> is dollars paid: the taker's USDC on Polymarket Intl and USDT on Predict.fun, from on-chain fills. On Kalshi and Polymarket US it's the traded (yes-side) price × contracts, because neither publishes which side the taker was on. Polymarket's own site shows roughly 2× these numbers because it counts both sides of every trade.</p>
-      <p><b>Venues.</b> <i>Polymarket Intl</i> is the on-chain exchange (Polygon), read from Dune. <i>Polymarket US</i> is the CFTC-regulated US exchange; it trades off-chain, so it comes from the exchange's public daily time-and-sales files. Its only short-term price markets today are BTC Up/Down 15m and 1h. Those files have no account IDs or taker side, so Polymarket US has no trader counts or leaderboard, and its cash is price × quantity. Its sessions run 5pm–5pm ET, so the most recent UTC day fills in a day later. <i>Predict.fun</i> is an on-chain exchange on BNB Chain, built on the same contract design as Polymarket and read from Dune. Its markets are identified on-chain: 5m and 15m rounds from its Chainlink Up/Down contract (by price feed), hourly and daily markets from the title stored with each UMA question. History starts with its first Up/Down market in November 2025; its 15m BTC series stopped on April 2, 2026 and relaunched on Chainlink pricing on April 27.</p>
-      <p><b>Hyperliquid.</b> Hyperliquid's outcome markets (HIP-4) trade on its own exchange, and its public API keeps no volume history once a market settles. So volume is collected live during the hourly order-book job. Until November 12, 2026 it came from how much each live market's 24-hour volume grew between checks every 10 seconds, which missed trades in a market's last seconds before settling (often large buys near $1). Since then it comes from Hyperliquid's public trade feed, with the 24-hour figures filling any gap the feed missed. History starts with the first full day of collection, November 11, 2026. Markets that list and settle entirely between two runs of the job, a few minutes at most, are missed. Its Yes and No order books show the same trades, so contracts are counted once and cash values each contract at its Yes price. Durations are each market's time from listing to settlement, rounded up to the nearest of 5m, 15m, 1h, 4h and 1d, with a few minutes' slack because markets are listed shortly before their window opens (until November 13, 2026, without the slack, so some 15m and 1h markets were counted one bucket longer). Platform volume totals, for the volume share, are the whole exchange: every outcome market (mostly sports) and spot pair from DefiLlama, plus every perp market, Hyperliquid's own and those HIP-3 deployers list, from Hyperliquid's hourly candles (each hour's volume at its typical price; DefiLlama's perps volume is paid-only). Perps and spot have no $1 contracts, so their dollar volume counts in both measures, and outcome cash is valued at each fill's price. Wallets come from Hyperliquid's public trade feed, which the same job follows (it shows both wallets on every fill), from ${M?.hyperliquid?.traders_from ? fmtDate(M.hyperliquid.traders_from, "day") : "the start of collection"}: they drive the trader counts, concentration and top traders. Fees are estimated. Outcome markets charge only when a position is closed or settled, with no maker rebates, so the feed tracks each wallet's position in each market and applies the typical rates seen on real fills: 0.07% of value for a taker closing, 0.06% for a maker, 0.14% of the payout at settlement, times the market's fee scale. Actual rates fall with a wallet's volume tier and staking, so this likely overstates fees a little for the largest traders. Estimates start the day after the feed's first full day, when every market in scope has been seen from listing. The platform fee total, for the fee share, is all of Hyperliquid's fees from DefiLlama: perps, spot and outcome markets, including front-ends' builder fees (its perps figure also counts priority fees and Hyperliquid's share of stablecoin reserve yield). DefiLlama's HLP line is left out because it is a cut of those same fees. The same total is used for Gross and Net.</p>
+      <p><b>Venues.</b> <i>Polymarket Intl</i> is the on-chain exchange (Polygon), read from Dune. <i>Polymarket US</i> is the CFTC-regulated US exchange; it trades off-chain, so it comes from the exchange's public daily time-and-sales files. It lists Up/Down markets from 5 minutes to a day, plus hourly and daily “above X” and range markets, on crypto, gold, silver, oil and natural gas; BTC Up/Down is nearly all of it. Those files have no account IDs or taker side, so Polymarket US has no trader counts or leaderboard, and its cash is price × quantity. Its sessions run 5pm–5pm ET, so the most recent UTC day fills in a day later. <i>Predict.fun</i> is an on-chain exchange on BNB Chain, built on the same contract design as Polymarket and read from Dune. Its markets are identified on-chain: 5m and 15m rounds from its Chainlink Up/Down contract (by price feed), hourly and daily markets from the title stored with each UMA question. History starts with its first Up/Down market in November 2025; its 15m BTC series stopped on April 2, 2026 and relaunched on Chainlink pricing on April 27.</p>
+      <p><b>Hyperliquid.</b> Hyperliquid's outcome markets (HIP-4) trade on its own exchange, and its public API keeps no volume history once a market settles. So volume is collected live during the hourly order-book job. Until November 12, 2026 it came from how much each live market's 24-hour volume grew between checks every 10 seconds, which missed trades in a market's last seconds before settling (often large buys near $1). Since then it comes from Hyperliquid's public trade feed, with the 24-hour figures filling any gap the feed missed. History starts with the first full day of collection, November 11, 2026. Hyperliquid words its markets as “above X”. They count as Up/Down here, like Kalshi's 15-minute markets, because X is set to the price when the market lists; where a deployer lists several targets for one window, those are strike markets. Volume before December 16, 2026 can't be split that finely, so it all counts as Up/Down (strike ladders were about 0.3% of it). Markets settled on Chainlink prices were added on that date too; their earlier volume is rebuilt from saved 24-hour figures, without wallets or fees. Markets that list and settle entirely between two runs of the job, a few minutes at most, are missed. Its Yes and No order books show the same trades, so contracts are counted once and cash values each contract at its Yes price. Durations are each market's time from listing to settlement, rounded up to the nearest of 5m, 15m, 1h, 4h and 1d, with a few minutes' slack because markets are listed shortly before their window opens (until November 13, 2026, without the slack, so some 15m and 1h markets were counted one bucket longer). Platform volume totals, for the volume share, are the whole exchange: every outcome market (mostly sports) and spot pair from DefiLlama, plus every perp market, Hyperliquid's own and those HIP-3 deployers list, from Hyperliquid's hourly candles (each hour's volume at its typical price; DefiLlama's perps volume is paid-only). Perps and spot have no $1 contracts, so their dollar volume counts in both measures, and outcome cash is valued at each fill's price. Wallets come from Hyperliquid's public trade feed, which the same job follows (it shows both wallets on every fill), from ${M?.hyperliquid?.traders_from ? fmtDate(M.hyperliquid.traders_from, "day") : "the start of collection"}: they drive the trader counts, concentration and top traders. Fees are estimated. Outcome markets charge only when a position is closed or settled, with no maker rebates, so the feed tracks each wallet's position in each market and applies the typical rates seen on real fills: 0.07% of value for a taker closing, 0.06% for a maker, 0.14% of the payout at settlement, times the market's fee scale. Actual rates fall with a wallet's volume tier and staking, so this likely overstates fees a little for the largest traders. Estimates start the day after the feed's first full day, when every market in scope has been seen from listing. The platform fee total, for the fee share, is all of Hyperliquid's fees from DefiLlama: perps, spot and outcome markets, including front-ends' builder fees (its perps figure also counts priority fees and Hyperliquid's share of stablecoin reserve yield). DefiLlama's HLP line is left out because it is a cut of those same fees. The same total is used for Gross and Net.</p>
       <p><b>Fees.</b> <i>Gross</i> is what takers are charged. Polymarket Intl fees are the actual fees recorded on each on-chain fill. Takers pay them; makers pay none. Predict.fun's fills record the most an order could be charged and the excess is refunded to the taker in the same transaction, so its gross is the recorded fee minus those refunds, measured per day from its fee contracts. Its fees are charged in shares when buying, valued here at the fill price. Kalshi and Polymarket US don't publish fees, so they're estimated per trade from each venue's published formula, rate × contracts × price × (1 − price). Kalshi's rate is 7% for takers × the series' fee multiplier, plus 1.75% on series that also charge makers. Polymarket US uses its dated schedule, currently 6.95%. Kalshi rounds each order's fee up to the next cent, so its estimate runs slightly low. Kalshi's fee settings are today's, applied to all history. <i>Net</i> is gross minus maker rebates, and nothing else: referral rewards, taker rebates, liquidity rewards and market-maker programmes aren't subtracted. Polymarket Intl: all crypto fees through January 14, 2026, then the published 20% for crypto and 25% for finance, checked against rebates paid on sample markets; its platform total uses the rebates actually paid on-chain. Predict.fun: rebates actually paid, measured per day on-chain (25% of fees on Up/Down markets since July 16, 2026). Polymarket US: its filed schedule, a coefficient of 0.0125 until October 19, 2026, then tiers by each maker's prior-month volume. Trades don't show who the maker was, so all maker volume is assumed to earn the top tier (0.0104, about 15% of the taker fee), which makes net a low estimate. Kalshi: its fee schedule has no per-fill maker rebate on these markets, so net equals gross. “Share of platform fees” uses the same basis for both the short-term fees and the venue's total. “Share of platform fees” divides short-term fees by the venue's total fees, calculated the same way.</p>
       <p><b>Liquidity rewards.</b> Rewards for resting orders across each venue's whole platform, not only the short-term price markets above. Maker rebates, referrals, holding rewards and volume incentives aren't included. <i>Kalshi</i> lists a reward pool for each market. Each pool that was marked paid, is still running or ended in the last two days is spread evenly over its period and assigned to its series' category. Kalshi publishes pool sizes but not amounts paid, and a market without two-sided depth pays less than its pool, so these are upper limits. Kalshi's list starts with pools from September 24, 2025. <i>Polymarket Intl</i> totals are actual on-chain payouts from its two reward wallets, dated to the day earned, without transfers to its own treasury. They include occasional extra batches paid to thousands of wallets, such as $563K on August 7, 2026. Payouts don't name a market, so the category split is an estimate made two ways, with a dashed line on the chart where the method changes. From November 9, 2026, each day's payouts are split by the reward rates Polymarket posts for each market, saved once a day, so markets that open and close between saves are missed. Polymarket doesn't keep those rates for closed markets, so before that date each wallet's payout is split by where it made markets that day. That favors markets that fill often: in a check in early November 2026, politics was 53% of this estimate and 38% of posted reward rates. Wallets with no fills that day are shown as <i>Not attributed</i>. Polymarket US rewards aren't public. Categories combine each venue's own labels, so they line up only approximately.</p>
       <p><b>Traders.</b> Unique Polymarket Intl and Predict.fun wallets, makers and takers, from on-chain fills. Counts use approximate distinct counting, accurate to about 2%. Hyperliquid counts are exact over its public trade feed, which misses trades in the minute or two between hourly runs, so they can be slightly low. Kalshi doesn't publish account-level trades.</p>
       <p><b>Concentration.</b> Each Polymarket Intl or Predict.fun wallet's volume is the dollars (USDC or USDT) it paid or received on its own side of every fill in these markets, as maker or taker, the same measure as the Top traders table. Every fill has two sides, so wallet volumes add up to about 2× the taker-side cash shown in the volume charts. Wallets are ranked by exact volume; percentile tiers round up, so the top 1% of 250 wallets is 3. A wallet isn't necessarily a person: one trader can run several wallets, which would make true concentration higher. The Gini coefficient is exact over all wallets. The 7-day and 30-day windows end on the date shown and refresh weekly; the trend uses complete Monday–Sunday weeks.</p>
       <p><b>Top traders' PnL.</b> Realized on markets that resolved, net of fees actually paid and plus maker rebates. <i>Polymarket Intl</i>: the fee on each fill, scaled before April 29, 2026 to Polymarket's daily fee totals like the fee charts (Dune's fee field overstates them 18–40× before then); rebates are estimated per market from its rebate rate, because payouts don't name the market. <i>Predict.fun</i>: fills record the most an order can be charged, and its fee contracts refund the rest in the same transaction and pay maker rebates, often in shares of the other outcome, which then pay out like any share. Makers' fees are refunded in full. Refunds of takers' fees on sells come back in USDT and can't be tied to a market, so they're left out (about 2% of taker fees). <i>Hyperliquid</i>: estimated fees (see Hyperliquid above); its outcome markets pay no maker rebates. Long windows add up stored weeks; those stored before December 2026 are being rebuilt with this definition, and a window shows no PnL until all its weeks are.</p>
       <p><b>Trader types.</b> The Bot or Manual guess in the Top traders tables comes from how each wallet's orders in these markets were spaced in the latest 7 days it traded them. An order is one order ID, however many fills it took. Hyperliquid's trade feed has no order IDs, so there a wallet's back-to-back fills in one transaction, or at one price for a resting order, count as one order. Hyperliquid orders from before the job began recording them, in early December 2026, come from each wallet's fills in Hyperliquid's API. A few wallets trade perps so heavily that their fills are too many to page through; they're scored from their totals until the job has a week of their orders. Six signals point one way or the other. <i>Rate</i>: orders per hour the wallet was active, the most orders in any one minute, and the median time between its taker orders (ones that filled at once against the book). A person clicking manages a few orders a minute at most. <i>Stamina</i>: hours of the day it trades, per active day, and its longest pause. A wallet that never stops for more than 4 hours across 5 or more days isn't one person. <i>Multitasking</i>: taker orders in a different market within 2 seconds of its previous one. <i>Breadth</i>: markets traded per day. A 5-minute market lists 288 times a day for each asset. <i>Size</i>: the median order. Larger, less frequent orders look like someone clicking. <i>Account</i>, Polymarket only: a plain wallet trading directly. Polymarket's website trades through a proxy or Safe account, so a plain wallet is placing orders through the API. Each signal adds evidence for one side, weighted by hand, and the confidence is how far the total leans, capped lower when a wallet has few orders. It isn't measured against wallets known to be bots, because no such list is public, so read it as a reasoned guess. A team taking turns at one wallet would look like a bot, and a slow program placing a few large orders would look manual. Wallets that haven't traded these markets in a while keep the label from the last week they did. A wallet with no order times on file is scored from its fills, markets and dollars per fill (in its latest listed week, or on Hyperliquid its recent days), with confidence capped at 80%.</p>
-      <p><b>Sources.</b> Polymarket Intl and Predict.fun on-chain trades and Kalshi daily reports via Dune; Polymarket US time-and-sales files from polymarketexchange.com; Polymarket profiles via the Gamma API; Kalshi series metadata and leaderboard via Kalshi's public API; order books from the Polymarket CLOB and Kalshi APIs and Predict.fun's public GraphQL API, which also supplies Predict.fun account names. History refreshes daily and order-book snapshots hourly. Days are UTC; the current partial day is excluded.</p>`;
+      <p><b>Sources.</b> Polymarket Intl and Predict.fun on-chain trades and Kalshi daily reports via Dune; Polymarket US time-and-sales files from polymarketexchange.com; Polymarket profiles via the Gamma API; Kalshi series metadata and leaderboard via Kalshi's public API; order books from the Polymarket CLOB and Kalshi APIs and Predict.fun's REST API, which also supplies Predict.fun account names. History refreshes daily and order-book snapshots hourly. Days are UTC; the current partial day is excluded.</p>`;
   }
 
   async function load() {
@@ -1199,6 +1419,7 @@
   bindSeg("#f-measure", "measure", renderAll);
   $("#f-cls").addEventListener("change", (e) => { state.cls = e.target.value; savePrefs(); renderAll(); });
   bindSeg("#f-fee-basis", "feeBasis", () => renderFees(timeFrame()));
+  bindSeg("#f-long-venue", "longVenue", () => renderLong(timeFrame()));
   bindSeg("#f-rw-gran", "rewardGran", renderRewards);
   bindSeg("#f-conc-window", "concWindow", renderConcentration);
   bindSeg("#f-conc-venue", "concVenue", renderConcentration);

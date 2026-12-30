@@ -65,6 +65,7 @@ jobs:
         if: steps.plan.outputs.mode != 'skip'
         env:
           DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
+          PREDICT_API_KEY: ${{ secrets.PREDICT_API_KEY }}
         run: python -u -m pipeline.refresh --auto --today "${{ steps.plan.outputs.run_date }}" --force "${{ steps.plan.outputs.mode }}"
       - name: Commit
         if: steps.plan.outputs.mode != 'skip'

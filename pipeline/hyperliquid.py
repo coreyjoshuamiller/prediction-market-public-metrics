@@ -17,6 +17,7 @@ the hourly Action and collects them live:
   ones), estimated fees, and PnL at settlement, totalled per day in data/hyperliquid/wallets/.
 - Per wallet, its orders with their times (data/hyperliquid/orders/), for telling automated traders
   from people clicking (pipeline/trader_kind.py).
+- Price markets that live longer than a day get volume only, in data/hyperliquid/long_daily.csv.
 
 Markets that list and settle entirely between two runs are missed.
 
@@ -33,6 +34,7 @@ import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from . import longdated
 from .markets import ASSETS
 from .net import get_json, post_json
 from .ws import WebSocket
@@ -58,6 +60,11 @@ LLAMA_FEES = "https://api.llama.fi/summary/fees/hyperliquid-outcomes"
 LLAMA_FEES_ALL = ["hyperliquid-perps", "hyperliquid-spot-orderbook", "hyperliquid-outcomes"]
 # spot volume is free on DefiLlama; its perps volume is paid-only, so perps come from Hyperliquid's candles
 LLAMA_SPOT = "https://api.llama.fi/summary/dexs/hyperliquid-spot-orderbook"
+# longer-dated price markets (longdated.py): volume only, kept apart from the short-term files
+LONG = os.path.join(DATA, "hyperliquid", "long_daily.csv")
+LONG_FIELDS = ["d", "asset", "asset_class", "horizon", "notional", "cash"]
+LONG_TEMPLATES = (*("template:" + t for t in ("binaryPrice", "binaryPriceExternal", "priceTouch", "scalarPrice")),)
+LONG_BINS = [(8 * 86400, "1w"), (32 * 86400, "1m"), (float("inf"), "1y")]
 PERPS_FROM = "2026-11-10"  # the day before outcome volume collection starts
 
 # a market's life (listing to expiry) is binned up to the dashboard's durations; longer ones are out of
@@ -65,11 +72,18 @@ PERPS_FROM = "2026-11-10"  # the day before outcome volume collection starts
 # minutes before it settles), so each bin allows some slack.
 DUR_BINS = [(8 * 60, "5m"), (20 * 60, "15m"), (70 * 60, "1h"), (4 * 3600 + 20 * 60, "4h"), (24 * 3600 + 30 * 60, "1d")]
 PERIODS = {"5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d"}
-PRICE_TEMPLATES = {"template:binaryPrice": "Strike", "template:priceTouch": "Strike"}
+# "Above X at the end of the window" is an Up/Down market when X is the price when it listed, which is
+# how Hyperliquid's daily markets and nearly all deployers' markets are set (checked Dec 2026: ~90% of
+# targets were inside the price's range at listing, median distance zero; Kalshi's 15m Up/Down markets
+# work the same way). Deployers that list several targets for one window are running a strike ladder.
+PRICE_TEMPLATES = {"template:binaryPrice": "Up/Down", "template:binaryPriceExternal": "Up/Down", "template:priceTouch": "Strike"}
+# Volume from before December 2026 of the externally settled (Chainlink) markets, which weren't collected
+# until then, rebuilt from saved 24h figures. While this file exists, migrate() has yet to run.
+BACKFILL = os.path.join(DATA, "hyperliquid", "updown_backfill.csv")
 # perps that aren't in markets.ASSETS under their own ticker
 PERP_ASSETS = {
     "sp500": ASSETS["spx"], "xyz100": ("XYZ100", "Equities"), "skhx": ASSETS["skhy"], "sndk": ("SNDK", "Equities"),
-    "ant": ("Anthropic", "Equities"),
+    "ant": ("Anthropic", "Equities"), "dram": ("DRAM", "Equities"), "rblx": ("RBLX", "Equities"),
 }
 
 
@@ -95,24 +109,49 @@ def _bin(seconds):
     return next((label for limit, label in DUR_BINS if seconds <= limit), None)
 
 
-def classify(outcome, question, first_seen):
+def _window(outcome):
+    """What a ladder's markets share: everything but the target."""
+    f = _fields(outcome["description"])
+    return (outcome["name"], outcome.get("venue"), *(f.get(k) for k in ("perp", "instrument", "priceDescription", "time")))
+
+
+def classify(outcome, question, first_seen, ladders=()):
     """-> [asset, asset_class, dur, ctype] for a short-term price market, else None. first_seen is
-    None for markets already listed when collection began: their life can't be known."""
+    None for markets already listed when collection began: their life can't be known. `ladders` are
+    the _window()s listed with more than one target."""
     name, f = outcome["name"], _fields(outcome["description"])
     if name == "Recurring" and f.get("class") == "priceBinary":
-        dur, ctype, perp = PERIODS.get(f.get("period")), "Strike", f.get("underlying")
+        dur, ctype, perp = PERIODS.get(f.get("period")), "Up/Down", f.get("underlying")
     elif name.startswith("Recurring") and question:  # one bucket of a price-range question
         q = _fields(question["description"])
         if q.get("class") != "priceBucket":
             return None
         dur, ctype, perp = PERIODS.get(q.get("period")), "Range", q.get("underlying")
-    elif name in PRICE_TEMPLATES and f.get("time") and f.get("perp") and first_seen:
-        dur, ctype, perp = _bin(_ts(f["time"]) - first_seen), PRICE_TEMPLATES[name], f["perp"]
+    elif name in PRICE_TEMPLATES and f.get("time") and first_seen:
+        dur, ctype, perp = _bin(_ts(f["time"]) - first_seen), PRICE_TEMPLATES[name], f.get("perp") or f.get("shortName")
+        if _window(outcome) in ladders:
+            ctype = "Strike"
     else:
         return None
     if not dur or not perp:
         return None
     return [*_asset(perp), dur, ctype]
+
+
+def classify_long(outcome, first_seen):
+    """-> [asset, asset_class, horizon, "Long"] for a price market that lives more than a day, else None.
+    The horizon is its time from listing (or the start of collection, if listed before) to expiry."""
+    f = _fields(outcome["description"])
+    name = f.get("perp") or f.get("shortName")
+    if outcome["name"] not in LONG_TEMPLATES or not f.get("time") or not name:
+        return None
+    life = _ts(f["time"]) - first_seen
+    if life <= DUR_BINS[-1][0]:
+        return None
+    asset, cls = _asset(name)
+    if cls == "Equities" and asset not in longdated.INDICES:
+        asset = "Single stocks"
+    return [asset, cls, next(h for limit, h in LONG_BINS if life <= limit), "Long"]
 
 
 def _load_state():
@@ -123,6 +162,44 @@ def _load_state():
     st.setdefault("pos", {})  # outcome -> wallet -> [net Yes shares (negative = No), cash, est. fees]
     st.setdefault("fed", {})  # coin -> [time of the last trade taken from the feed, its trade ids]
     return st
+
+
+def migrate(state):
+    """Once: relabel "above X" history from Strike to Up/Down (see PRICE_TEMPLATES) in the state, the
+    volume CSV and the wallet files, and add BACKFILL's volume. True ladders were ~0.3% of that volume
+    and can't be told apart in the daily totals, so they're relabelled too."""
+    if not os.path.exists(BACKFILL):
+        return
+    for o in state["outcomes"].values():
+        if o.get("key") and o["key"][3] == "Strike":
+            o["key"][3] = "Up/Down"
+    rows = defaultdict(lambda: [0.0, 0.0, 0.0])
+    for path in (VOLUME, BACKFILL):
+        for r in csv.DictReader(open(path)):
+            k = tuple("Up/Down" if r[f] == "Strike" else r[f] for f in FIELDS[:5])
+            for i, f in enumerate(FIELDS[5:]):
+                rows[k][i] += float(r.get(f) or 0)
+    for name in os.listdir(WALLETS):
+        path = os.path.join(WALLETS, name)
+        data = json.load(gzip.open(path, "rt"))
+        for wallet, w in data.items():
+            out = {}
+            for k, v in w.items():
+                if k.endswith("|Strike"):
+                    k = k[:-len("Strike")] + "Up/Down"
+                out[k] = [round(a + b, 4) for a, b in zip(out[k], v)] if k in out else v
+            data[wallet] = out
+        with gzip.open(path, "wt") as fh:
+            json.dump(data, fh, separators=(",", ":"))
+    with open(VOLUME, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(FIELDS)
+        for k in sorted(rows):
+            w.writerow([*k, *(round(x, 2) for x in rows[k])])
+    with open(STATE, "w") as fh:
+        json.dump(state, fh, separators=(",", ":"))
+    os.remove(BACKFILL)
+    print("hyperliquid: relabelled above-X history as Up/Down")
 
 
 def _day(ts):
@@ -235,7 +312,7 @@ class Orders:
                           fh, separators=(",", ":"))
 
 
-def _fill(t, state, outcomes, wallets, added, orders=None):
+def _fill(t, state, outcomes, wallets, added, longs, orders=None):
     """Book one Yes-coin fill: users = [buyer, seller] of Yes. A seller with no Yes is buying No,
     so positions are net Yes shares (negative = No), and a fill that shrinks a position closes it."""
     coin, oid = t["coin"], str(int(t["coin"][1:]) // 10)
@@ -249,6 +326,12 @@ def _fill(t, state, outcomes, wallets, added, orders=None):
     fed[:] = [ts, fed[1] + [t["tid"]]] if ts == fed[0] else [ts, [t["tid"]]]
     px, sz = float(t["px"]), float(t["sz"])
     day, key = _day(ts), o["key"]
+    if key[3] == "Long":
+        if ts >= o["long_from"]:
+            a = longs[(day, *key[:3])]
+            a[0] += sz
+            a[1] += sz * px
+        return True
     tracked = o.get("tracked")  # the feed has seen this market since it listed: positions are complete
     pos = state["pos"].setdefault(oid, {})
     if ts >= state["feed_started"]:  # volume: earlier trades were counted from the 24h figures
@@ -343,15 +426,35 @@ def _save(state, added, fees=None):
         fees.clear()
 
 
+def _save_long(longs):
+    if not longs:
+        return
+    rows = defaultdict(lambda: [0.0, 0.0])
+    if os.path.exists(LONG):
+        for r in csv.DictReader(open(LONG)):
+            rows[tuple(r[k] for k in LONG_FIELDS[:4])] = [float(r["notional"]), float(r["cash"])]
+    for k, (n, c) in longs.items():
+        rows[k][0] += n
+        rows[k][1] += c
+    with open(LONG, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(LONG_FIELDS)
+        for k in sorted(rows):
+            w.writerow([*k, *(round(x, 2) for x in rows[k])])
+    longs.clear()
+
+
 def collect(duration, interval, meta_every=60, save_every=300):
     state = _load_state()
+    migrate(state)
     coins, outcomes = state["coins"], state["outcomes"]
     # with no saved state, the first poll only records where each market's volume stands
     bootstrap = not coins
     added = defaultdict(lambda: [0.0, 0.0])  # (d, asset, class, dur, ctype) -> [contracts, dollars]
+    longs = defaultdict(lambda: [0.0, 0.0])  # (d, asset, class, horizon) -> [contracts, dollars]
     end = time.time() + duration
     meta_at = saved_at = 0
-    by_id, question_of = {}, {}
+    by_id, question_of, ladders = {}, {}, set()
     polls = errors = fills = settled = 0
     feed, wallets = TradeFeed(), Wallets()
     orders = Orders(time.strftime("%H%M%S", time.gmtime()))
@@ -366,6 +469,11 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 m = info({"type": "outcomeMeta"})
                 by_id = {o["outcome"]: o for o in m["outcomes"]}
                 question_of = {o: q for q in m["questions"] for o in q["namedOutcomes"] + [q["fallbackOutcome"]]}
+                targets = defaultdict(set)
+                for o in m["outcomes"]:
+                    if o["name"] in PRICE_TEMPLATES:
+                        targets[_window(o)].add(_fields(o["description"]).get("threshold"))
+                ladders = {k for k, v in targets.items() if len(v) > 1}
                 meta_at = started
             ctxs = [c for c in info({"type": "spotMetaAndAssetCtxs"})[1] if c["coin"].startswith("#") and c["coin"].endswith("0")]
             now = time.time()
@@ -375,13 +483,15 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 coin, oid = c["coin"], str(int(c["coin"][1:]) // 10)
                 live.add(oid)
                 o = outcomes.get(oid)
-                if o is None or (o["key"] is None and int(oid) in by_id and not o.get("classified")):
+                if o is None or (o["key"] is None and int(oid) in by_id and o.get("classified") != 2):  # 2 = with classify_long
                     first_seen = o["first_seen"] if o else (None if bootstrap else now)
                     spec = by_id.get(int(oid))
-                    key = classify(spec, question_of.get(int(oid)), first_seen) if spec else None
-                    o = outcomes[oid] = {"first_seen": first_seen, "key": key, "classified": bool(spec),
+                    key = classify(spec, question_of.get(int(oid)), first_seen, ladders) or classify_long(spec, first_seen or state["started"]) if spec else None
+                    o = outcomes[oid] = {"first_seen": first_seen, "key": key, "classified": 2 if spec else 0,
                                          "tracked": bool(first_seen and first_seen >= state["feed_started"]),
                                          "fs": float((spec or {}).get("deployerFeeScale") or 1.0)}
+                    if key and key[3] == "Long":  # a new subscription replays older trades: count today's only
+                        o["long_from"] = now - now % 86400
                 o["last_seen"] = now
                 if o["key"]:
                     feed.want.add(coin)
@@ -395,13 +505,13 @@ def collect(duration, interval, meta_every=60, save_every=300):
             polls += 1
             bootstrap = False
             while not feed.q.empty():
-                fills += _fill(feed.q.get(), state, outcomes, wallets, added, orders)
+                fills += _fill(feed.q.get(), state, outcomes, wallets, added, longs, orders)
             # Volume comes from the trade feed, which also catches trades in a market's last seconds
             # (often large buys near $1 just before settlement) that the 24h figures miss. Where the
             # 24h figures have run ahead of the feed for 30s+ (a reconnect, or before the feed), add the gap.
             for oid in live:
                 o = outcomes[oid]
-                if not o.get("key") or "ctx_sz" not in o:
+                if not o.get("key") or "ctx_sz" not in o or o["key"][3] == "Long":  # a 24h figure can't be differenced past a day
                     continue
                 gap_sz = o["ctx_sz"] - o.get("fed_sz", 0) - o.get("top_sz", 0)
                 gap_ntl = o.get("ctx_ntl", 0) - o.get("fed_ntl", 0) - o.get("top_ntl", 0)
@@ -434,6 +544,7 @@ def collect(duration, interval, meta_every=60, save_every=300):
                 state["pos"].pop(k, None)
             wallets.save()
             orders.save()
+            _save_long(longs)
             _save(state, added, wallets.fees)
             saved_at = time.time()
         if time.time() >= end:

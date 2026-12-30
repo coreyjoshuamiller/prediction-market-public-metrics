@@ -2530,60 +2530,228 @@ d,category,usd
 2026-11-26,Tech & science,7907.49
 2026-11-26,Weather,2207.44
 2026-11-27,Culture & entertainment,33404.88
-2026-11-27,Finance & economy,46686.51
-2026-11-27,Politics & world,32181.67
+2026-11-27,Finance & economy,46660.43
+2026-11-27,Politics & world,32062.97
 2026-11-27,Sports,12438.61
-2026-11-27,Tech & science,7288.13
+2026-11-27,Tech & science,7265.51
 2026-11-27,Weather,6783.91
-2026-11-28,Culture & entertainment,32879.92
-2026-11-28,Finance & economy,46804.24
-2026-11-28,Politics & world,37039.06
+2026-11-28,Culture & entertainment,32868.61
+2026-11-28,Finance & economy,46747.98
+2026-11-28,Politics & world,36821.19
 2026-11-28,Sports,12471.59
-2026-11-28,Tech & science,8308.99
+2026-11-28,Tech & science,8280.42
 2026-11-28,Weather,7835.32
-2026-11-29,Culture & entertainment,36491.16
-2026-11-29,Finance & economy,34827.73
-2026-11-29,Politics & world,33050.41
+2026-11-29,Culture & entertainment,36467.42
+2026-11-29,Finance & economy,34721.39
+2026-11-29,Politics & world,32814.69
 2026-11-29,Sports,12481.75
-2026-11-29,Tech & science,6320.3
+2026-11-29,Tech & science,6291.73
 2026-11-29,Weather,1672.28
-2026-11-30,Culture & entertainment,35541.46
-2026-11-30,Finance & economy,32284.65
-2026-11-30,Politics & world,31258.26
-2026-11-30,Sports,12809.35
-2026-11-30,Tech & science,5099.34
+2026-11-30,Culture & entertainment,35512.59
+2026-11-30,Finance & economy,31993.4
+2026-11-30,Politics & world,30875.52
+2026-11-30,Sports,12517.0
+2026-11-30,Tech & science,5025.53
 2026-11-30,Weather,223.1
-2026-12-01,Culture & entertainment,35234.42
-2026-12-01,Finance & economy,38918.25
-2026-12-01,Politics & world,26977.73
-2026-12-01,Sports,13772.24
-2026-12-01,Tech & science,5094.47
+2026-12-01,Culture & entertainment,35134.25
+2026-12-01,Finance & economy,38151.71
+2026-12-01,Politics & world,26491.7
+2026-12-01,Sports,12963.56
+2026-12-01,Tech & science,4970.13
 2026-12-01,Weather,2876.97
 2026-12-02,Crypto,2832.91
-2026-12-02,Culture & entertainment,39582.04
-2026-12-02,Finance & economy,45911.16
-2026-12-02,Politics & world,29432.72
-2026-12-02,Sports,14108.51
-2026-12-02,Tech & science,8668.26
-2026-12-02,Weather,4250.02
+2026-12-02,Culture & entertainment,39008.38
+2026-12-02,Finance & economy,44862.47
+2026-12-02,Politics & world,28179.31
+2026-12-02,Sports,12798.81
+2026-12-02,Tech & science,8408.08
+2026-12-02,Weather,4257.14
 2026-12-03,Crypto,3259.63
-2026-12-03,Culture & entertainment,40926.11
-2026-12-03,Finance & economy,46434.76
-2026-12-03,Politics & world,33293.81
-2026-12-03,Sports,8400.53
-2026-12-03,Tech & science,8716.82
-2026-12-03,Weather,4973.59
+2026-12-03,Culture & entertainment,39387.64
+2026-12-03,Finance & economy,45217.24
+2026-12-03,Politics & world,30646.95
+2026-12-03,Sports,6779.64
+2026-12-03,Tech & science,8456.64
+2026-12-03,Weather,4971.86
 2026-12-04,Crypto,8151.68
-2026-12-04,Culture & entertainment,43009.19
-2026-12-04,Finance & economy,48141.46
-2026-12-04,Politics & world,36615.53
-2026-12-04,Sports,8048.26
-2026-12-04,Tech & science,10054.02
-2026-12-04,Weather,5637.05
+2026-12-04,Culture & entertainment,40717.82
+2026-12-04,Finance & economy,46481.11
+2026-12-04,Politics & world,33477.55
+2026-12-04,Sports,6380.49
+2026-12-04,Tech & science,9808.37
+2026-12-04,Weather,5632.35
 2026-12-05,Crypto,8632.92
-2026-12-05,Culture & entertainment,40876.0
-2026-12-05,Finance & economy,52717.75
-2026-12-05,Politics & world,37183.16
-2026-12-05,Sports,8063.36
-2026-12-05,Tech & science,9034.07
-2026-12-05,Weather,5637.05
+2026-12-05,Culture & entertainment,42651.36
+2026-12-05,Finance & economy,49475.59
+2026-12-05,Politics & world,34791.91
+2026-12-05,Sports,6426.85
+2026-12-05,Tech & science,8773.97
+2026-12-05,Weather,5632.35
+2026-12-06,Crypto,1967.14
+2026-12-06,Culture & entertainment,39035.19
+2026-12-06,Finance & economy,30448.0
+2026-12-06,Politics & world,30499.7
+2026-12-06,Sports,6688.57
+2026-12-06,Tech & science,6642.2
+2026-12-06,Weather,5257.99
+2026-12-07,Crypto,171.03
+2026-12-07,Culture & entertainment,35473.93
+2026-12-07,Finance & economy,27398.0
+2026-12-07,Politics & world,29237.22
+2026-12-07,Sports,6265.58
+2026-12-07,Tech & science,4759.49
+2026-12-07,Weather,5388.59
+2026-12-08,Crypto,563.32
+2026-12-08,Culture & entertainment,27497.01
+2026-12-08,Finance & economy,25291.92
+2026-12-08,Politics & world,29102.55
+2026-12-08,Sports,6542.56
+2026-12-08,Tech & science,6317.43
+2026-12-08,Weather,5236.87
+2026-12-09,Crypto,4039.93
+2026-12-09,Culture & entertainment,27488.92
+2026-12-09,Finance & economy,32939.12
+2026-12-09,Politics & world,31825.71
+2026-12-09,Sports,6913.75
+2026-12-09,Tech & science,7515.42
+2026-12-09,Weather,6098.97
+2026-12-10,Crypto,3358.65
+2026-12-10,Culture & entertainment,27632.77
+2026-12-10,Finance & economy,47988.57
+2026-12-10,Politics & world,39479.26
+2026-12-10,Sports,7640.12
+2026-12-10,Tech & science,8722.11
+2026-12-10,Weather,4840.65
+2026-12-11,Crypto,2981.71
+2026-12-11,Culture & entertainment,28092.22
+2026-12-11,Finance & economy,54532.02
+2026-12-11,Politics & world,38482.88
+2026-12-11,Sports,8251.24
+2026-12-11,Tech & science,7642.0
+2026-12-11,Weather,6809.26
+2026-12-12,Crypto,3094.29
+2026-12-12,Culture & entertainment,25437.09
+2026-12-12,Finance & economy,66988.97
+2026-12-12,Politics & world,43199.13
+2026-12-12,Sports,8171.99
+2026-12-12,Tech & science,7824.97
+2026-12-12,Weather,7362.37
+2026-12-13,Crypto,892.63
+2026-12-13,Culture & entertainment,20665.25
+2026-12-13,Finance & economy,40237.52
+2026-12-13,Politics & world,33992.4
+2026-12-13,Sports,8240.48
+2026-12-13,Tech & science,5990.88
+2026-12-13,Weather,5776.17
+2026-12-14,Crypto,292.44
+2026-12-14,Culture & entertainment,18901.71
+2026-12-14,Finance & economy,31872.52
+2026-12-14,Politics & world,31736.15
+2026-12-14,Sports,8032.16
+2026-12-14,Tech & science,4743.63
+2026-12-14,Weather,4405.12
+2026-12-15,Crypto,286.39
+2026-12-15,Culture & entertainment,23435.36
+2026-12-15,Finance & economy,32169.57
+2026-12-15,Politics & world,30758.35
+2026-12-15,Sports,7091.67
+2026-12-15,Tech & science,4455.49
+2026-12-15,Weather,5342.53
+2026-12-16,Crypto,285.6
+2026-12-16,Culture & entertainment,33134.96
+2026-12-16,Finance & economy,37230.91
+2026-12-16,Politics & world,30674.58
+2026-12-16,Sports,6718.26
+2026-12-16,Tech & science,6984.56
+2026-12-16,Weather,4251.08
+2026-12-17,Crypto,294.32
+2026-12-17,Culture & entertainment,50978.1
+2026-12-17,Finance & economy,46680.73
+2026-12-17,Politics & world,37858.64
+2026-12-17,Sports,6498.25
+2026-12-17,Tech & science,7229.37
+2026-12-17,Weather,4039.56
+2026-12-18,Crypto,672.46
+2026-12-18,Culture & entertainment,52067.45
+2026-12-18,Finance & economy,57201.28
+2026-12-18,Politics & world,39314.26
+2026-12-18,Sports,6868.08
+2026-12-18,Tech & science,7200.51
+2026-12-18,Weather,4350.03
+2026-12-19,Crypto,2639.6
+2026-12-19,Culture & entertainment,53428.95
+2026-12-19,Finance & economy,66141.99
+2026-12-19,Politics & world,42533.02
+2026-12-19,Sports,6966.25
+2026-12-19,Tech & science,6051.45
+2026-12-19,Weather,8792.23
+2026-12-20,Crypto,765.42
+2026-12-20,Culture & entertainment,36160.69
+2026-12-20,Finance & economy,50292.58
+2026-12-20,Politics & world,40247.36
+2026-12-20,Sports,6434.49
+2026-12-20,Tech & science,3867.4
+2026-12-20,Weather,9634.79
+2026-12-21,Crypto,260.08
+2026-12-21,Culture & entertainment,25502.67
+2026-12-21,Finance & economy,42326.01
+2026-12-21,Politics & world,37253.87
+2026-12-21,Sports,6409.63
+2026-12-21,Tech & science,3029.58
+2026-12-21,Weather,8991.25
+2026-12-22,Crypto,257.05
+2026-12-22,Culture & entertainment,28285.78
+2026-12-22,Finance & economy,38930.73
+2026-12-22,Politics & world,33880.76
+2026-12-22,Sports,6307.9
+2026-12-22,Tech & science,2980.92
+2026-12-22,Weather,9200.58
+2026-12-23,Crypto,257.03
+2026-12-23,Culture & entertainment,34914.83
+2026-12-23,Finance & economy,42748.16
+2026-12-23,Politics & world,33632.35
+2026-12-23,Sports,6378.21
+2026-12-23,Tech & science,7769.89
+2026-12-23,Weather,9473.29
+2026-12-24,Crypto,257.03
+2026-12-24,Culture & entertainment,33352.66
+2026-12-24,Finance & economy,47136.28
+2026-12-24,Politics & world,38665.38
+2026-12-24,Sports,6537.24
+2026-12-24,Tech & science,10161.59
+2026-12-24,Weather,9517.3
+2026-12-25,Crypto,257.03
+2026-12-25,Culture & entertainment,32903.82
+2026-12-25,Finance & economy,54196.99
+2026-12-25,Politics & world,38644.14
+2026-12-25,Sports,6847.04
+2026-12-25,Tech & science,11766.9
+2026-12-25,Weather,9626.37
+2026-12-26,Crypto,256.84
+2026-12-26,Culture & entertainment,33100.76
+2026-12-26,Finance & economy,55500.33
+2026-12-26,Politics & world,39144.9
+2026-12-26,Sports,6412.19
+2026-12-26,Tech & science,12754.49
+2026-12-26,Weather,10643.3
+2026-12-27,Crypto,427.0
+2026-12-27,Culture & entertainment,37001.32
+2026-12-27,Finance & economy,40461.31
+2026-12-27,Politics & world,35879.28
+2026-12-27,Sports,6414.25
+2026-12-27,Tech & science,6866.17
+2026-12-27,Weather,15299.72
+2026-12-28,Crypto,428.48
+2026-12-28,Culture & entertainment,34610.21
+2026-12-28,Finance & economy,37619.9
+2026-12-28,Politics & world,36663.08
+2026-12-28,Sports,6403.08
+2026-12-28,Tech & science,6878.9
+2026-12-28,Weather,17207.07
+2026-12-29,Crypto,515.92
+2026-12-29,Culture & entertainment,28840.01
+2026-12-29,Finance & economy,38056.15
+2026-12-29,Politics & world,34816.29
+2026-12-29,Sports,6494.82
+2026-12-29,Tech & science,7456.2
+2026-12-29,Weather,17443.73
