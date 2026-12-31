@@ -11169,6 +11169,76 @@ day,2026-12-29,market,WTI Oil 15m,324
 day,2026-12-29,market,Zhipu 15m,50
 day,2026-12-29,total,All,13661
 day,2026-12-29,type,Up/Down,13661
+day,2026-12-30,asset,AMZN,224
+day,2026-12-30,asset,AVGO,181
+day,2026-12-30,asset,BNB,1591
+day,2026-12-30,asset,BTC,12768
+day,2026-12-30,asset,CXMT,23
+day,2026-12-30,asset,ETH,2785
+day,2026-12-30,asset,GOOGL,177
+day,2026-12-30,asset,Gold,506
+day,2026-12-30,asset,Hang Seng,16
+day,2026-12-30,asset,KOSPI,10
+day,2026-12-30,asset,META,502
+day,2026-12-30,asset,MSFT,183
+day,2026-12-30,asset,MU,180
+day,2026-12-30,asset,NVDA,1003
+day,2026-12-30,asset,Nasdaq 100,175
+day,2026-12-30,asset,S&P 500,177
+day,2026-12-30,asset,SHEIN,8
+day,2026-12-30,asset,SKHY,67
+day,2026-12-30,asset,SNDK,129
+day,2026-12-30,asset,SPCX,168
+day,2026-12-30,asset,SSE Composite,40
+day,2026-12-30,asset,TSM,145
+day,2026-12-30,asset,Unitree,70
+day,2026-12-30,asset,WTI Oil,218
+day,2026-12-30,asset,Zhipu,48
+day,2026-12-30,class,Commodities,569
+day,2026-12-30,class,Crypto,13423
+day,2026-12-30,class,Equities,1362
+day,2026-12-30,duration,15m,4286
+day,2026-12-30,duration,1d,571
+day,2026-12-30,duration,1h,1491
+day,2026-12-30,duration,5m,12218
+day,2026-12-30,market,AMZN 15m,224
+day,2026-12-30,market,AVGO 15m,181
+day,2026-12-30,market,BNB 15m,341
+day,2026-12-30,market,BNB 1d,70
+day,2026-12-30,market,BNB 1h,181
+day,2026-12-30,market,BNB 5m,1386
+day,2026-12-30,market,BTC 15m,2959
+day,2026-12-30,market,BTC 1d,419
+day,2026-12-30,market,BTC 1h,1357
+day,2026-12-30,market,BTC 5m,11645
+day,2026-12-30,market,CXMT 1d,23
+day,2026-12-30,market,ETH 15m,967
+day,2026-12-30,market,ETH 1d,150
+day,2026-12-30,market,ETH 1h,484
+day,2026-12-30,market,ETH 5m,2277
+day,2026-12-30,market,GOOGL 15m,177
+day,2026-12-30,market,Gold 15m,506
+day,2026-12-30,market,Hang Seng 1d,16
+day,2026-12-30,market,KOSPI 1d,10
+day,2026-12-30,market,META 15m,502
+day,2026-12-30,market,MSFT 15m,183
+day,2026-12-30,market,MU 15m,180
+day,2026-12-30,market,NVDA 15m,1003
+day,2026-12-30,market,Nasdaq 100 15m,175
+day,2026-12-30,market,S&P 500 15m,177
+day,2026-12-30,market,SHEIN 1d,8
+day,2026-12-30,market,SKHY 15m,64
+day,2026-12-30,market,SKHY 1d,4
+day,2026-12-30,market,SNDK 15m,129
+day,2026-12-30,market,SPCX 15m,168
+day,2026-12-30,market,SSE Composite 1d,40
+day,2026-12-30,market,TSM 15m,145
+day,2026-12-30,market,Unitree 15m,49
+day,2026-12-30,market,Unitree 1d,22
+day,2026-12-30,market,WTI Oil 15m,218
+day,2026-12-30,market,Zhipu 15m,48
+day,2026-12-30,total,All,13664
+day,2026-12-30,type,Up/Down,13664
 month,2025-11-01,asset,AAPL,2
 month,2025-11-01,class,Equities,2
 month,2025-11-01,duration,1d,2
@@ -11552,76 +11622,76 @@ month,2026-11-01,market,WTI Oil 15m,1593
 month,2026-11-01,market,Zhipu 15m,486
 month,2026-11-01,total,All,73166
 month,2026-11-01,type,Up/Down,73166
-month,2026-12-01,asset,AMZN,1091
-month,2026-12-01,asset,AVGO,1187
-month,2026-12-01,asset,BNB,14320
-month,2026-12-01,asset,BTC,86063
-month,2026-12-01,asset,CXMT,134
-month,2026-12-01,asset,ETH,20671
-month,2026-12-01,asset,GOOGL,1168
-month,2026-12-01,asset,Gold,4354
-month,2026-12-01,asset,Hang Seng,71
+month,2026-12-01,asset,AMZN,1169
+month,2026-12-01,asset,AVGO,1229
+month,2026-12-01,asset,BNB,14703
+month,2026-12-01,asset,BTC,87464
+month,2026-12-01,asset,CXMT,137
+month,2026-12-01,asset,ETH,21156
+month,2026-12-01,asset,GOOGL,1223
+month,2026-12-01,asset,Gold,4526
+month,2026-12-01,asset,Hang Seng,75
 month,2026-12-01,asset,KOSPI,74
-month,2026-12-01,asset,META,3089
-month,2026-12-01,asset,MSFT,985
-month,2026-12-01,asset,MU,1608
-month,2026-12-01,asset,NVDA,10121
-month,2026-12-01,asset,Nasdaq 100,1311
-month,2026-12-01,asset,S&P 500,959
+month,2026-12-01,asset,META,3342
+month,2026-12-01,asset,MSFT,1041
+month,2026-12-01,asset,MU,1655
+month,2026-12-01,asset,NVDA,10551
+month,2026-12-01,asset,Nasdaq 100,1358
+month,2026-12-01,asset,S&P 500,1011
 month,2026-12-01,asset,SHEIN,66
-month,2026-12-01,asset,SKHY,749
-month,2026-12-01,asset,SNDK,956
-month,2026-12-01,asset,SPCX,1984
-month,2026-12-01,asset,SSE Composite,236
-month,2026-12-01,asset,TSM,773
-month,2026-12-01,asset,Unitree,580
-month,2026-12-01,asset,WTI Oil,2289
-month,2026-12-01,asset,Zhipu,415
-month,2026-12-01,class,Commodities,5227
-month,2026-12-01,class,Crypto,88580
-month,2026-12-01,class,Equities,12504
-month,2026-12-01,duration,15m,29397
-month,2026-12-01,duration,1d,5832
-month,2026-12-01,duration,1h,12619
-month,2026-12-01,duration,5m,85946
-month,2026-12-01,market,AMZN 15m,1091
-month,2026-12-01,market,AVGO 15m,1187
-month,2026-12-01,market,BNB 15m,3404
-month,2026-12-01,market,BNB 1d,983
-month,2026-12-01,market,BNB 1h,1975
-month,2026-12-01,market,BNB 5m,13021
-month,2026-12-01,market,BTC 15m,21106
-month,2026-12-01,market,BTC 1d,4827
-month,2026-12-01,market,BTC 1h,11434
-month,2026-12-01,market,BTC 5m,83983
-month,2026-12-01,market,CXMT 1d,134
-month,2026-12-01,market,ETH 15m,7324
-month,2026-12-01,market,ETH 1d,1686
-month,2026-12-01,market,ETH 1h,4084
-month,2026-12-01,market,ETH 5m,17991
-month,2026-12-01,market,GOOGL 15m,1168
-month,2026-12-01,market,Gold 15m,4354
-month,2026-12-01,market,Hang Seng 1d,71
+month,2026-12-01,asset,SKHY,773
+month,2026-12-01,asset,SNDK,985
+month,2026-12-01,asset,SPCX,2040
+month,2026-12-01,asset,SSE Composite,240
+month,2026-12-01,asset,TSM,806
+month,2026-12-01,asset,Unitree,591
+month,2026-12-01,asset,WTI Oil,2349
+month,2026-12-01,asset,Zhipu,424
+month,2026-12-01,class,Commodities,5410
+month,2026-12-01,class,Crypto,89987
+month,2026-12-01,class,Equities,12962
+month,2026-12-01,duration,15m,30162
+month,2026-12-01,duration,1d,5966
+month,2026-12-01,duration,1h,12881
+month,2026-12-01,duration,5m,87428
+month,2026-12-01,market,AMZN 15m,1169
+month,2026-12-01,market,AVGO 15m,1229
+month,2026-12-01,market,BNB 15m,3470
+month,2026-12-01,market,BNB 1d,1010
+month,2026-12-01,market,BNB 1h,2012
+month,2026-12-01,market,BNB 5m,13469
+month,2026-12-01,market,BTC 15m,21505
+month,2026-12-01,market,BTC 1d,4923
+month,2026-12-01,market,BTC 1h,11632
+month,2026-12-01,market,BTC 5m,85365
+month,2026-12-01,market,CXMT 1d,137
+month,2026-12-01,market,ETH 15m,7479
+month,2026-12-01,market,ETH 1d,1716
+month,2026-12-01,market,ETH 1h,4182
+month,2026-12-01,market,ETH 5m,18386
+month,2026-12-01,market,GOOGL 15m,1223
+month,2026-12-01,market,Gold 15m,4526
+month,2026-12-01,market,Hang Seng 1d,75
 month,2026-12-01,market,KOSPI 1d,74
-month,2026-12-01,market,META 15m,3089
-month,2026-12-01,market,MSFT 15m,985
-month,2026-12-01,market,MU 15m,1608
-month,2026-12-01,market,NVDA 15m,10121
-month,2026-12-01,market,Nasdaq 100 15m,1311
-month,2026-12-01,market,S&P 500 15m,959
+month,2026-12-01,market,META 15m,3342
+month,2026-12-01,market,MSFT 15m,1041
+month,2026-12-01,market,MU 15m,1655
+month,2026-12-01,market,NVDA 15m,10551
+month,2026-12-01,market,Nasdaq 100 15m,1358
+month,2026-12-01,market,S&P 500 15m,1011
 month,2026-12-01,market,SHEIN 1d,66
-month,2026-12-01,market,SKHY 15m,674
+month,2026-12-01,market,SKHY 15m,699
 month,2026-12-01,market,SKHY 1d,89
-month,2026-12-01,market,SNDK 15m,956
-month,2026-12-01,market,SPCX 15m,1984
-month,2026-12-01,market,SSE Composite 1d,236
-month,2026-12-01,market,TSM 15m,773
-month,2026-12-01,market,Unitree 15m,489
+month,2026-12-01,market,SNDK 15m,985
+month,2026-12-01,market,SPCX 15m,2040
+month,2026-12-01,market,SSE Composite 1d,240
+month,2026-12-01,market,TSM 15m,806
+month,2026-12-01,market,Unitree 15m,499
 month,2026-12-01,market,Unitree 1d,129
-month,2026-12-01,market,WTI Oil 15m,2289
-month,2026-12-01,market,Zhipu 15m,415
-month,2026-12-01,total,All,89670
-month,2026-12-01,type,Up/Down,89670
+month,2026-12-01,market,WTI Oil 15m,2349
+month,2026-12-01,market,Zhipu 15m,424
+month,2026-12-01,total,All,91176
+month,2026-12-01,type,Up/Down,91176
 week,2025-11-24,asset,AAPL,2
 week,2025-11-24,class,Equities,2
 week,2025-11-24,duration,1d,2
@@ -13379,73 +13449,73 @@ week,2026-12-21,market,WTI Oil 15m,521
 week,2026-12-21,market,Zhipu 15m,110
 week,2026-12-21,total,All,41637
 week,2026-12-21,type,Up/Down,41637
-week,2026-12-28,asset,AMZN,326
-week,2026-12-28,asset,AVGO,223
-week,2026-12-28,asset,BNB,2474
-week,2026-12-28,asset,BTC,18226
-week,2026-12-28,asset,CXMT,46
-week,2026-12-28,asset,ETH,3891
-week,2026-12-28,asset,GOOGL,261
-week,2026-12-28,asset,Gold,778
-week,2026-12-28,asset,Hang Seng,12
-week,2026-12-28,asset,KOSPI,21
-week,2026-12-28,asset,META,625
-week,2026-12-28,asset,MSFT,273
-week,2026-12-28,asset,MU,256
-week,2026-12-28,asset,NVDA,1314
-week,2026-12-28,asset,Nasdaq 100,667
-week,2026-12-28,asset,S&P 500,244
+week,2026-12-28,asset,AMZN,426
+week,2026-12-28,asset,AVGO,283
+week,2026-12-28,asset,BNB,3116
+week,2026-12-28,asset,BTC,21827
+week,2026-12-28,asset,CXMT,53
+week,2026-12-28,asset,ETH,4780
+week,2026-12-28,asset,GOOGL,328
+week,2026-12-28,asset,Gold,1021
+week,2026-12-28,asset,Hang Seng,21
+week,2026-12-28,asset,KOSPI,23
+week,2026-12-28,asset,META,896
+week,2026-12-28,asset,MSFT,343
+week,2026-12-28,asset,MU,331
+week,2026-12-28,asset,NVDA,1893
+week,2026-12-28,asset,Nasdaq 100,727
+week,2026-12-28,asset,S&P 500,319
 week,2026-12-28,asset,SHEIN,21
-week,2026-12-28,asset,SKHY,125
-week,2026-12-28,asset,SNDK,200
-week,2026-12-28,asset,SPCX,257
-week,2026-12-28,asset,SSE Composite,69
-week,2026-12-28,asset,TSM,196
-week,2026-12-28,asset,Unitree,120
-week,2026-12-28,asset,WTI Oil,760
-week,2026-12-28,asset,Zhipu,70
-week,2026-12-28,class,Commodities,1245
-week,2026-12-28,class,Crypto,18810
-week,2026-12-28,class,Equities,2040
-week,2026-12-28,duration,15m,6187
-week,2026-12-28,duration,1d,923
-week,2026-12-28,duration,1h,2374
-week,2026-12-28,duration,5m,17427
-week,2026-12-28,market,AMZN 15m,326
-week,2026-12-28,market,AVGO 15m,223
-week,2026-12-28,market,BNB 15m,557
-week,2026-12-28,market,BNB 1d,142
-week,2026-12-28,market,BNB 1h,301
-week,2026-12-28,market,BNB 5m,2173
-week,2026-12-28,market,BTC 15m,4307
-week,2026-12-28,market,BTC 1d,713
-week,2026-12-28,market,BTC 1h,2099
-week,2026-12-28,market,BTC 5m,16853
-week,2026-12-28,market,CXMT 1d,46
-week,2026-12-28,market,ETH 15m,1422
-week,2026-12-28,market,ETH 1d,254
-week,2026-12-28,market,ETH 1h,706
-week,2026-12-28,market,ETH 5m,3242
-week,2026-12-28,market,GOOGL 15m,261
-week,2026-12-28,market,Gold 15m,778
-week,2026-12-28,market,Hang Seng 1d,12
-week,2026-12-28,market,KOSPI 1d,21
-week,2026-12-28,market,META 15m,625
-week,2026-12-28,market,MSFT 15m,273
-week,2026-12-28,market,MU 15m,256
-week,2026-12-28,market,NVDA 15m,1314
-week,2026-12-28,market,Nasdaq 100 15m,667
-week,2026-12-28,market,S&P 500 15m,244
+week,2026-12-28,asset,SKHY,159
+week,2026-12-28,asset,SNDK,246
+week,2026-12-28,asset,SPCX,319
+week,2026-12-28,asset,SSE Composite,80
+week,2026-12-28,asset,TSM,242
+week,2026-12-28,asset,Unitree,142
+week,2026-12-28,asset,WTI Oil,858
+week,2026-12-28,asset,Zhipu,88
+week,2026-12-28,class,Commodities,1518
+week,2026-12-28,class,Crypto,22731
+week,2026-12-28,class,Equities,2741
+week,2026-12-28,duration,15m,7741
+week,2026-12-28,duration,1d,1159
+week,2026-12-28,duration,1h,2895
+week,2026-12-28,duration,5m,21045
+week,2026-12-28,market,AMZN 15m,426
+week,2026-12-28,market,AVGO 15m,283
+week,2026-12-28,market,BNB 15m,689
+week,2026-12-28,market,BNB 1d,179
+week,2026-12-28,market,BNB 1h,367
+week,2026-12-28,market,BNB 5m,2766
+week,2026-12-28,market,BTC 15m,5275
+week,2026-12-28,market,BTC 1d,903
+week,2026-12-28,market,BTC 1h,2564
+week,2026-12-28,market,BTC 5m,20134
+week,2026-12-28,market,CXMT 1d,53
+week,2026-12-28,market,ETH 15m,1779
+week,2026-12-28,market,ETH 1d,313
+week,2026-12-28,market,ETH 1h,876
+week,2026-12-28,market,ETH 5m,4023
+week,2026-12-28,market,GOOGL 15m,328
+week,2026-12-28,market,Gold 15m,1021
+week,2026-12-28,market,Hang Seng 1d,21
+week,2026-12-28,market,KOSPI 1d,23
+week,2026-12-28,market,META 15m,896
+week,2026-12-28,market,MSFT 15m,343
+week,2026-12-28,market,MU 15m,331
+week,2026-12-28,market,NVDA 15m,1893
+week,2026-12-28,market,Nasdaq 100 15m,727
+week,2026-12-28,market,S&P 500 15m,319
 week,2026-12-28,market,SHEIN 1d,21
-week,2026-12-28,market,SKHY 15m,111
-week,2026-12-28,market,SKHY 1d,14
-week,2026-12-28,market,SNDK 15m,200
-week,2026-12-28,market,SPCX 15m,257
-week,2026-12-28,market,SSE Composite 1d,69
-week,2026-12-28,market,TSM 15m,196
-week,2026-12-28,market,Unitree 15m,84
-week,2026-12-28,market,Unitree 1d,39
-week,2026-12-28,market,WTI Oil 15m,760
-week,2026-12-28,market,Zhipu 15m,70
-week,2026-12-28,total,All,19229
-week,2026-12-28,type,Up/Down,19229
+week,2026-12-28,market,SKHY 15m,145
+week,2026-12-28,market,SKHY 1d,15
+week,2026-12-28,market,SNDK 15m,246
+week,2026-12-28,market,SPCX 15m,319
+week,2026-12-28,market,SSE Composite 1d,80
+week,2026-12-28,market,TSM 15m,242
+week,2026-12-28,market,Unitree 15m,102
+week,2026-12-28,market,Unitree 1d,44
+week,2026-12-28,market,WTI Oil 15m,858
+week,2026-12-28,market,Zhipu 15m,88
+week,2026-12-28,total,All,23265
+week,2026-12-28,type,Up/Down,23265
