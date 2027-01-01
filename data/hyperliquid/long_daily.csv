@@ -467,8 +467,8 @@ d,asset,asset_class,horizon,notional,cash
 2026-12-31,Single stocks,Equities,1w,895.0,381.27
 2026-12-31,WTI Oil,Commodities,1m,10502.0,726.74
 2026-12-31,ZEC,Crypto,1w,1050.0,1010.82
-2027-01-01,BTC,Crypto,1m,11802.0,4798.48
-2027-01-01,Gold,Commodities,1m,40141.0,20655.1
-2027-01-01,HYPE,Crypto,1m,23369.0,14041.83
+2027-01-01,BTC,Crypto,1m,13093.0,5459.1
+2027-01-01,Gold,Commodities,1m,40801.0,21041.64
+2027-01-01,HYPE,Crypto,1m,26278.0,15651.62
 2027-01-01,S&P 500,Equities,1m,35461.0,20204.51
-2027-01-01,WTI Oil,Commodities,1m,65152.0,42680.04
+2027-01-01,WTI Oil,Commodities,1m,67541.0,44167.15
