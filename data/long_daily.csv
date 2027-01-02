@@ -33771,6 +33771,47 @@ polymarket,2026-12-31,XRP,Crypto,1m,4115,1017
 polymarket,2026-12-31,XRP,Crypto,1w,702,73
 polymarket,2026-12-31,XRP,Crypto,1y,4940,4256
 polymarket,2026-12-31,ZEC,Crypto,1y,1034,956
+polymarket,2027-01-01,ANSEM,Crypto,1y,230,230
+polymarket,2027-01-01,ASTER,Crypto,1y,189,189
+polymarket,2027-01-01,AVAX,Crypto,1y,1463,1440
+polymarket,2027-01-01,BTC,Crypto,1m,686748,344121
+polymarket,2027-01-01,BTC,Crypto,1w,373078,187274
+polymarket,2027-01-01,BTC,Crypto,1y,36186,27169
+polymarket,2027-01-01,DOGE,Crypto,1m,35,29
+polymarket,2027-01-01,DOGE,Crypto,1y,230,229
+polymarket,2027-01-01,ETH,Crypto,1m,106101,54517
+polymarket,2027-01-01,ETH,Crypto,1w,84585,25340
+polymarket,2027-01-01,ETH,Crypto,1y,3569,3458
+polymarket,2027-01-01,EUR/USD,FX & Rates,1y,70,69
+polymarket,2027-01-01,GBP/USD,FX & Rates,1y,157,126
+polymarket,2027-01-01,Gold,Commodities,1m,6679,4734
+polymarket,2027-01-01,Gold,Commodities,1y,541,483
+polymarket,2027-01-01,HYPE,Crypto,1m,205,198
+polymarket,2027-01-01,HYPE,Crypto,1y,2277,1259
+polymarket,2027-01-01,KOSPI,Equities,1y,1145,940
+polymarket,2027-01-01,LINK,Crypto,1m,84,62
+polymarket,2027-01-01,LINK,Crypto,1y,1299,1276
+polymarket,2027-01-01,LIT,Crypto,1y,121,121
+polymarket,2027-01-01,Nat Gas,Commodities,1m,775,470
+polymarket,2027-01-01,PUMP,Crypto,1y,2168,2166
+polymarket,2027-01-01,SOL,Crypto,1m,7233,4431
+polymarket,2027-01-01,SOL,Crypto,1w,2842,2425
+polymarket,2027-01-01,SOL,Crypto,1y,1205,925
+polymarket,2027-01-01,SUI,Crypto,1y,231,231
+polymarket,2027-01-01,Silver,Commodities,1m,1975,1381
+polymarket,2027-01-01,Single stocks,Equities,1m,5954,3945
+polymarket,2027-01-01,UNI,Crypto,1y,133,133
+polymarket,2027-01-01,USD/BRL,FX & Rates,1y,512,511
+polymarket,2027-01-01,USD/CAD,FX & Rates,1y,44,44
+polymarket,2027-01-01,USD/JPY,FX & Rates,1y,2524,2478
+polymarket,2027-01-01,USD/KRW,FX & Rates,1y,290,290
+polymarket,2027-01-01,UST Yields,FX & Rates,1y,23200,16446
+polymarket,2027-01-01,WLFI,Crypto,1m,495,493
+polymarket,2027-01-01,WTI Oil,Commodities,1m,188692,73463
+polymarket,2027-01-01,WTI Oil,Commodities,1y,185588,62359
+polymarket,2027-01-01,XRP,Crypto,1m,12211,9316
+polymarket,2027-01-01,XRP,Crypto,1w,5559,2685
+polymarket,2027-01-01,XRP,Crypto,1y,541,340
 predict,2025-12-05,BTC,Crypto,1y,3,2
 predict,2025-12-08,BTC,Crypto,1y,4,2
 predict,2025-12-11,BTC,Crypto,1y,202,101
