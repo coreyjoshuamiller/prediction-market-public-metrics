@@ -1435,19 +1435,19 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2027-01-01,ZEC,Crypto,1d,Strike,0.0,0.0,0.14
 2027-01-02,Anthropic,Equities,1d,Strike,2868.0,1356.68,0.85
 2027-01-02,Anthropic,Equities,1d,Up/Down,8423.0,634.79,2.64
-2027-01-02,BTC,Crypto,15m,Up/Down,77451.0,41024.84,77.27
+2027-01-02,BTC,Crypto,15m,Up/Down,82711.0,44126.65,82.17
 2027-01-02,BTC,Crypto,1d,Range,8.0,4.0,0.08
-2027-01-02,BTC,Crypto,1d,Strike,17439.0,3751.99,6.4
-2027-01-02,BTC,Crypto,1d,Up/Down,34995.0,10620.36,36.24
-2027-01-02,BTC,Crypto,1h,Strike,1179.0,436.33,1.58
-2027-01-02,BTC,Crypto,1h,Up/Down,23396.0,13197.35,14.57
-2027-01-02,BTC,Crypto,4h,Strike,859.0,267.78,1.09
-2027-01-02,BTC,Crypto,5m,Up/Down,8934.0,4312.28,11.53
-2027-01-02,ETH,Crypto,15m,Up/Down,16473.0,7983.32,14.38
-2027-01-02,ETH,Crypto,1d,Strike,485.0,226.78,0.12
-2027-01-02,ETH,Crypto,1d,Up/Down,379.0,157.34,6.17
-2027-01-02,Gold,Commodities,1d,Up/Down,35973.0,10933.25,12.87
-2027-01-02,HYPE,Crypto,15m,Up/Down,4711.0,2250.37,5.9
+2027-01-02,BTC,Crypto,1d,Strike,17911.0,3908.43,6.5
+2027-01-02,BTC,Crypto,1d,Up/Down,37901.0,12498.08,37.07
+2027-01-02,BTC,Crypto,1h,Strike,1495.0,649.26,2.02
+2027-01-02,BTC,Crypto,1h,Up/Down,25474.0,15020.27,17.07
+2027-01-02,BTC,Crypto,4h,Strike,1794.0,997.18,1.12
+2027-01-02,BTC,Crypto,5m,Up/Down,11279.0,5566.1,14.35
+2027-01-02,ETH,Crypto,15m,Up/Down,17456.0,8418.94,15.33
+2027-01-02,ETH,Crypto,1d,Strike,568.0,241.33,0.12
+2027-01-02,ETH,Crypto,1d,Up/Down,416.0,177.76,6.18
+2027-01-02,Gold,Commodities,1d,Up/Down,36155.0,10945.04,12.93
+2027-01-02,HYPE,Crypto,15m,Up/Down,5167.0,2506.56,6.51
 2027-01-02,HYPE,Crypto,1d,Strike,10130.0,1058.31,2.18
 2027-01-02,HYPE,Crypto,1d,Up/Down,50.0,1.0,0.07
 2027-01-02,MU,Equities,1d,Up/Down,13770.0,758.79,3.39
@@ -1460,7 +1460,7 @@ d,asset,asset_class,dur,ctype,notional,cash,fees
 2027-01-02,SPCX,Equities,1d,Up/Down,42677.0,3609.67,17.92
 2027-01-02,Silver,Commodities,1d,Up/Down,13177.0,1255.36,2.86
 2027-01-02,WTI Oil,Commodities,1d,Up/Down,42350.0,39143.28,15.64
-2027-01-02,WTI Oil,Commodities,1h,Up/Down,13174.0,6726.65,6.3
+2027-01-02,WTI Oil,Commodities,1h,Up/Down,14667.0,7381.24,7.33
 2027-01-02,XYZ100,Equities,1d,Strike,1502.0,622.88,0.3
-2027-01-02,XYZ100,Equities,1d,Up/Down,46601.0,3291.45,20.7
+2027-01-02,XYZ100,Equities,1d,Up/Down,46624.0,3292.48,20.72
 2027-01-02,ZEC,Crypto,1d,Strike,61.0,13.69,0.0
